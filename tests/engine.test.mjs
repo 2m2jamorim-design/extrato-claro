@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   lerMovimentos, lerCotacoes, lerCSV, calcularExtrato, validarLivro, gerarFrases, verificarRastro, idsConhecidosDe,
-  simular, reciboParaLinhas, composicaoSaldo, frasesComposicao, fmtBRL, fmtCentavosBRL, decimalParaInteiro, arredondarCentavos,
+  simular, PARAMETROS_PADRAO, reciboParaLinhas, composicaoSaldo, frasesComposicao, fmtBRL, fmtCentavosBRL, decimalParaInteiro, arredondarCentavos,
 } from "../src/engine.js";
 
 const ler = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
