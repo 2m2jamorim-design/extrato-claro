@@ -182,3 +182,38 @@ test("pedido de autorização hostil: id fora do formato, nome com caracteres de
   assert.ok(!/[<>\u0000\n]/.test(lido.nome) && lido.nome.length <= 40, "nome limpo e curto: " + lido.nome);
   assert.equal((await V.lerPedido(enc({ ...bruto, nome: "   " }))).nome, "Aparelho");
 });
+
+// ---------- duas abas: aba parada não apaga o que a outra salvou (achado A1/A2 das revisões de 02/12/2026) ----------
+test("aba velha abrindo o cofre não apaga a revisão nova salva por outra aba", async () => {
+  St._definirBancoParaTeste(bancoFalso());
+  const { estado, sessao } = await nova();
+  const A = { estado, sessao };
+  await gravarEstado(A, { modo: "substituir" });
+  const velho = structuredClone(estado);                       // o que a aba B carregou quando abriu a página
+  A.sessao.dados.ledger.push(mov("P-1"), mov("P-2"));
+  await persistir(A);                                          // aba A grava a revisão 2
+  const revNova = (await St.ler("estado")).dados.rev;
+  assert.ok(revNova > velho.dados.rev);
+
+  const B = { estado: velho, sessao: null };
+  const r = await V.desbloquear(B.estado, SENHA, { tipo: "master", iter: IT });
+  B.estado = r.estado; B.sessao = r.sessao;
+  await gravarEstado(B, { modo: "seguranca" });                // abrir NÃO pode voltar o cofre para a revisão antiga
+  assert.equal((await St.ler("estado")).dados.rev, revNova, "a revisão nova continua guardada");
+  await persistir(B);                                          // e a aba B passa a enxergar os dados da A
+  const final = await V.desbloquear(await St.ler("estado"), SENHA, { tipo: "master", iter: IT });
+  assert.deepEqual(final.sessao.dados.ledger.map((x) => x.id).sort(), ["P-1", "P-2"]);
+});
+
+test("ação que muda o cofre, feita numa aba velha, é recusada com estado_obsoleto e não sobrescreve", async () => {
+  St._definirBancoParaTeste(bancoFalso());
+  const { estado, sessao } = await nova();
+  const A = { estado, sessao };
+  await gravarEstado(A, { modo: "substituir" });
+  const velho = structuredClone(estado);
+  A.sessao.dados.ledger.push(mov("P-9"));
+  await persistir(A);
+  const guardado = structuredClone(await St.ler("estado"));
+  await falha(() => gravarEstado({ estado: velho }), "estado_obsoleto");
+  assert.deepEqual((await St.ler("estado")).dados, guardado.dados, "nada foi sobrescrito");
+});

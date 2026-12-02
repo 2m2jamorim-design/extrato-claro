@@ -56,6 +56,35 @@ export function lerCSV(texto) {
   return linhas.slice(1).map((l) => Object.fromEntries(cab.map((k, i) => [k, (l[i] ?? "").trim()])));
 }
 
+/**
+ * Confere o CSV antes de importar e devolve os problemas com o número da linha (contando a linha de nomes como 1).
+ * Pega o que a leitura tolerante deixaria passar: aspas abertas e linhas com mais ou menos colunas que o cabeçalho.
+ */
+export function diagnosticarCSV(texto) {
+  const erros = [];
+  const t = String(texto ?? "").replace(/^﻿/, "");
+  const sep = detectarSeparador(t);
+  let aspas = false, aspasDesde = 0, linhaFis = 1, inicio = 1, cols = 1, vazio = true;
+  const registros = [];
+  const fecha = () => { if (!vazio || cols > 1) registros.push({ linha: inicio, cols }); cols = 1; vazio = true; };
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (c === "\n") linhaFis++;
+    if (aspas) { if (c === '"' && t[i + 1] === '"') i++; else if (c === '"') aspas = false; vazio = false; }
+    else if (c === '"') { aspas = true; aspasDesde = linhaFis; vazio = false; }
+    else if (c === sep) { cols++; vazio = false; }
+    else if (c === "\n" || c === "\r") { if (c === "\r" && t[i + 1] === "\n") { i++; linhaFis++; } fecha(); inicio = linhaFis; }
+    else if (c !== " " && c !== "\t") vazio = false;
+  }
+  if (aspas) erros.push(`Na linha ${aspasDesde} há aspas (") abertas e nunca fechadas. Feche as aspas ou tire-as.`);
+  else fecha();
+  if (registros.length) {
+    const esperado = registros[0].cols;
+    for (const r of registros.slice(1)) if (r.cols !== esperado) erros.push(`A linha ${r.linha} tem ${r.cols} colunas, mas o cabeçalho tem ${esperado}. Confira vírgulas ou ponto e vírgula a mais ou a menos.`);
+  }
+  return erros;
+}
+
 /** Número digitado ou colado (10,08 · 1.234,56 · 1 234,56 · 10.08) -> texto com ponto decimal, como o resto do projeto lê. */
 export function normalizarNumero(t) {
   const x = String(t ?? "").trim().replace(/\s/g, "");
@@ -458,7 +487,15 @@ export function simular({ valorBRL, cambioRef, descontoBp = 100, margemBp = 200,
   const cambioAplicado = Math.floor((cambioRef * (10000 + margemBp) + 5000) / 10000); // centésimos, meio acima
   const usd = Math.floor((liquido * 100) / cambioAplicado);                       // centavos de dólar, para baixo
   const usdInvestivel = usd - tarifaUsd;
-  if (usdInvestivel < precoCota) return { ok: false, erro: "O valor não cobre a tarifa e pelo menos uma cota." };
+  if (usdInvestivel < precoCota) {
+    // quanto seria o mínimo com estes números (busca a partir de uma estimativa, em centavos de real)
+    let minimo = Math.ceil(((tarifaUsd + precoCota) * cambioAplicado * 10000) / (100 * (10000 - descontoBp))) - 3;
+    for (let k = 0; k < 12; k++, minimo++) {
+      const liq = minimo - Math.floor((minimo * descontoBp + 5000) / 10000);
+      if (Math.floor((liq * 100) / cambioAplicado) - tarifaUsd >= precoCota) break;
+    }
+    return { ok: false, erro: `O valor não cobre a tarifa fixa e pelo menos uma cota. Com estes números, o mínimo para levar 1 cota é cerca de R$ ${(minimo / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}.` };
+  }
   const cotas = Math.floor(usdInvestivel / precoCota);
   const sobraUsd = usdInvestivel - cotas * precoCota;
   // Partição exata do valor enviado, em u (1/10.000 de real): taxa + tarifa + cotas + sobra = valor enviado.

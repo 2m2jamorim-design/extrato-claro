@@ -202,3 +202,6 @@ select, textarea, input[type="file"] { max-width: 100%; }
 @media (max-width: 30rem) { table.tabela-cartoes td { white-space: normal; } th, td { padding: .4rem .35rem; } }
 .controles > * { flex: 1 1 min(12rem, 100%); min-width: 0; }
 .controles select { width: 100%; }
+
+/* O atributo hidden precisa vencer regras de display (grade, flex) para o campo avançado sumir de verdade no modo Fácil. */
+[hidden] { display: none !important; }

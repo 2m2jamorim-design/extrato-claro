@@ -5,7 +5,7 @@ import { h } from "./dom.js";
 import * as V from "./vault.js";
 import * as St from "./storage.js";
 import { persistir as persistirCore, gravarEstado } from "./persistencia.js";
-import { lerCSV, lerMovimentos, validarLivro, calcularExtrato, exportarCSV, COLUNAS_MOVIMENTOS, decimalParaInteiro, normalizarMovimentoImportado, normalizarNumero } from "./engine.js";
+import { lerCSV, diagnosticarCSV, lerMovimentos, validarLivro, calcularExtrato, exportarCSV, COLUNAS_MOVIMENTOS, decimalParaInteiro, normalizarMovimentoImportado, normalizarNumero } from "./engine.js";
 
 const S = {
   carregado: false, estado: null, sessao: null, chaveAparelho: null, pendente: null,
@@ -83,7 +83,7 @@ function acao(rotulo, fn, { classe = "botao", ocupadoTexto = "Aguarde…" } = {}
     S.ocupado = true; b.disabled = true; b.textContent = ocupadoTexto;
     try { await fn(); }
     catch (e) {
-      if (e instanceof V.ErroCofre) { if (e.estado) { S.estado = e.estado; await gravarEstado(S); } dizer("erro", e.message); }
+      if (e instanceof V.ErroCofre) { if (e.estado) { S.estado = e.estado; await gravarEstado(S, { modo: "seguranca" }); } dizer("erro", e.message); }
       else { dizer("erro", "Algo deu errado: " + (e?.message || e)); }
     } finally {
       S.ocupado = false;
@@ -208,7 +208,7 @@ function passoRestaurar() {
     acao("Restaurar neste aparelho", async () => {
       const novo = V.lerBackupCompleto(val("bk-in"));
       S.estado = novo; S.modo = null;
-      await gravarEstado(S);
+      await gravarEstado(S, { modo: "substituir" });
       dizer("ok", "Backup restaurado. Abra o cofre com a senha mestra ou use “Esqueci a senha” com o código de recuperação.");
     }, { ocupadoTexto: "Restaurando…" }));
 }
@@ -274,7 +274,7 @@ function telaBloqueada() {
         acao("Redefinir", async () => {
           const r = await V.redefinirComRecuperacao(e, val("r-cod"), val("r-nova"));
           S.estado = r.estado; S.sessao = r.sessao; S.recuperacaoNova = r.codigoRecuperacao; S.modo = null;
-          await gravarEstado(S); dizer(null); aposAbrir();
+          await gravarEstado(S, { modo: "substituir" }); dizer(null); aposAbrir();
         }, { ocupadoTexto: "Redefinindo…" }),
         h("button", { type: "button", class: "botao claro", onclick: () => { S.modo = null; dizer(null); ctx.renderizar(); } }, "Voltar")));
   }
@@ -285,8 +285,10 @@ function telaBloqueada() {
     campoTexto("u-seg", ehMaster ? "Senha mestra" : "Código deste aparelho", { tipo: "password", autocomplete: "current-password" }),
     h("div", { class: "acoes" },
       acao("Abrir cofre", async () => {
+        const guardado = await St.ler("estado"); // outra aba pode ter salvo ou trocado a senha desde que esta foi aberta
+        if (guardado && guardado.vaultId === S.estado.vaultId) S.estado = guardado;
         const r = await V.desbloquear(S.estado, val("u-seg"), { tipo: ehMaster ? "master" : "aparelho", chaveAparelho: S.chaveAparelho });
-        S.estado = r.estado; S.sessao = r.sessao; await gravarEstado(S); dizer(null); aposAbrir();
+        S.estado = r.estado; S.sessao = r.sessao; await gravarEstado(S, { modo: "seguranca" }); dizer(null); aposAbrir();
       }, { ocupadoTexto: "Abrindo…" }),
       ehMaster ? h("button", { type: "button", class: "botao claro", onclick: () => { S.modo = "recuperar"; dizer(null); ctx.renderizar(); } }, "Esqueci a senha") : null),
     h("details", {}, h("summary", {}, "Apagar este aparelho"),
@@ -340,6 +342,8 @@ function vMovimentos() {
     h("div", { class: "campo" }, h("label", { for: "imp-arq" }, "…ou escolha o arquivo"), h("input", { id: "imp-arq", type: "file", accept: ".csv,text/csv,text/plain", onchange: async (ev) => { const f = ev.target.files[0]; if (f && f.size < 500000) document.getElementById("imp-csv").value = await f.text(); } })),
     h("details", {}, h("summary", {}, "Ver um exemplo de formato"), h("pre", { class: "codigo" }, MODELO_CSV)),
     acao("Importar", async () => {
+      const problemasCSV = diagnosticarCSV(val("imp-csv"));
+      if (problemasCSV.length) return dizer("erro", "Não importei nada, porque o arquivo tem problema de formato. " + problemasCSV.slice(0, 3).join(" ") + (problemasCSV.length > 3 ? ` (e mais ${problemasCSV.length - 3}.)` : ""));
       const rows = lerCSV(val("imp-csv"));
       if (!rows.length) return dizer("erro", "Não encontrei linhas. Confira se a primeira linha tem os nomes das colunas.");
       if (COLUNAS_MOVIMENTOS.some((c) => !(c in rows[0]))) return dizer("erro", "Faltam colunas. Esperado: " + COLUNAS_MOVIMENTOS.join(", ") + ".");

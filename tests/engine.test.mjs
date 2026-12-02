@@ -229,3 +229,12 @@ test("simulador: valor gigante é barrado com mensagem, não estoura", () => {
   const r = simular({ valorBRL: 99999999999999, cambioRef: 500 });
   assert.equal(r.ok, false); assert.match(r.erro, /limite/);
 });
+
+test("quando o valor é pequeno demais, a mensagem diz o mínimo exato para levar 1 cota", () => {
+  const base = { cambioRef: 500, ...PARAMETROS_PADRAO };
+  const r = simular({ valorBRL: 5000, ...base });
+  assert.equal(r.ok, false);
+  const minimo = Math.round(Number(r.erro.match(/R\$ ([\d.,]+)/)[1].replace(/\./g, "").replace(",", ".")) * 100);
+  assert.equal(simular({ valorBRL: minimo - 1, ...base }).ok, false, "um centavo a menos ainda não basta");
+  assert.equal(simular({ valorBRL: minimo, ...base }).ok, true, "o mínimo informado funciona de fato");
+});

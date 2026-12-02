@@ -66,7 +66,7 @@ function limparPrivado() {
   D.movimentos = D.movimentos.filter((l) => l.perfil !== "meu");
   delete D.extratos.meu;
   D.conhecidos = idsConhecidosDe(D.movimentos, D.cotacoes);
-  if (estado.perfil === "meu") { estado.perfil = "ana"; if (location.hash.includes("perfil=meu")) history.replaceState(null, "", "#/extrato"); }
+  if (estado.perfil === "meu") { estado.perfil = "ana"; if (location.hash.includes("perfil=meu")) { history.replaceState(null, "", "#/extrato"); estado.pediuMeuFechado = true; } }
   if (tinha) renderizar();
 }
 
@@ -148,7 +148,8 @@ function paginaExtrato() {
   const perfilInfo = D.perfis.find((p) => p.id === estado.perfil);
   const topo = h("div", {},
     h("h1", {}, "Meu extrato"),
-    h("p", { class: "suave" }, `${perfilInfo.nome} (fictícia): ${perfilInfo.descricao}`),
+    estado.pediuMeuFechado ? h("div", { class: "aviso", role: "status" }, "Você abriu um link para o seu extrato privado, mas o cofre está fechado. Abra o cofre em ", h("a", { href: "#/cofre" }, "Meu cofre"), " para ver. Enquanto isso, está aparecendo a pessoa fictícia Ana.") : null,
+    h("p", { class: "suave" }, perfilInfo.privado ? `${perfilInfo.nome}: ${perfilInfo.descricao}` : `${perfilInfo.nome} (fictícia): ${perfilInfo.descricao}`),
     h("div", { class: "controles" },
       h("div", {}, h("label", { for: "sel-perfil" }, "Quem"), selPerfil),
       h("div", {}, h("label", { for: "sel-mes" }, "Mês"), selMes)));
@@ -444,7 +445,7 @@ function blocoPonteRecibo(r) {
   return h("section", { "aria-labelledby": "h-ponte" },
     h("h2", { id: "h-ponte" }, "E o valor que você enviou?"),
     h("p", {}, `Você enviou ${brl(b.enviado)}. No extrato aparecem ${brl(b.noExtrato)} (${brl(b.cotas)} em cotas e ${brl(b.custos)} de custos).`,
-      b.sobra > 0 ? ` Os outros ${brl(b.sobra)} são a sobra de ${fmtUSD(r.sobraUsd)}: não viram cota, não são custo e por isso não entram no extrato de cotas. Ficam como saldo em reais, fora das cotas.` : " Não houve sobra."),
+      b.sobra > 0 ? ` Os outros ${brl(b.sobra)} são a sobra de ${fmtUSD(r.sobraUsd)}: não viram cota, não são custo e por isso não entram no extrato de cotas. Nesta demonstração esse valor fica fora do extrato de cotas; não é um saldo que alguém guarda para você.` : " Não houve sobra."),
     h("p", { class: b.fecha ? "selo-ok" : "caixa-erro", role: "status" }, b.fecha ? `✓ ${brl(b.noExtrato)} no extrato + ${brl(b.sobra)} de sobra = ${brl(b.enviado)} enviados` : "Não foi possível conferir a soma do recibo."));
 }
 
@@ -505,7 +506,7 @@ function paginaConfianca() {
     h("ul", {}, D.regras.regras.map((r) => h("li", {}, h("code", {}, r.id), " ", h("strong", {}, r.titulo), ": ", r.texto))),
     h("h2", {}, "O que este site faz e não faz"),
     h("ul", {},
-      h("li", {}, "Não pede cadastro, senha, CPF nem qualquer dado pessoal. Não usa cookies nem rastreadores."),
+      h("li", {}, "O extrato e o simulador não pedem cadastro, CPF nem dado pessoal, e o site não usa cookies nem rastreadores. Só o cofre opcional pede uma senha mestra, que você cria e que fica apenas neste aparelho."),
       h("li", {}, "Calcula tudo no seu navegador, com números inteiros (sem arredondar no meio do caminho)."),
       h("li", {}, "Quando um dado falta ou a conta não fecha, diz \"não foi possível calcular\" e não mostra valor."),
       h("li", {}, "Usa só dados inventados. Não é um produto financeiro, não recomenda investimento e não promete retorno."),
@@ -517,7 +518,7 @@ function paginaConfianca() {
 
 // ---------- API ----------
 function paginaAPI() {
-  const rec = ["regras", "perfis", "glossario", "dicionario", "cotacoes", "movimentos", "gabarito", "simule", ...D.perfis.map((p) => `extrato/${p.id}`)];
+  const rec = ["regras", "perfis", "glossario", "dicionario", "cotacoes", "movimentos", "gabarito", "simule", ...D.perfis.filter((p) => !p.privado).map((p) => `extrato/${p.id}`)];
   return h("div", {},
     h("h1", {}, "Dados abertos para pessoas e para IAs"),
     h("p", {}, "Tudo que o site mostra está disponível em arquivos JSON de leitura. Qualquer pessoa, ou qualquer assistente de IA (ChatGPT, Gemini, Claude e outros), pode ler e conferir os números sem chave nem cadastro."),
@@ -580,7 +581,8 @@ function rota() {
   const bruto = location.hash.replace(/^#\/?/, "");
   const [nome, query = ""] = bruto.split("?");
   const q = new URLSearchParams(query);
-  if (q.get("perfil") && D?.perfis.some((p) => p.id === q.get("perfil"))) estado.perfil = q.get("perfil");
+  if (q.get("perfil") && D?.perfis.some((p) => p.id === q.get("perfil"))) { estado.perfil = q.get("perfil"); estado.pediuMeuFechado = false; }
+  else if (q.get("perfil") === "meu") estado.pediuMeuFechado = true; // link para o extrato privado, mas o cofre está fechado
   if (q.get("mes") && /^\d{4}-\d{2}$/.test(q.get("mes"))) estado.mes = q.get("mes");
   return nome || "inicio";
 }

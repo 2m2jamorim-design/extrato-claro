@@ -270,3 +270,19 @@ test("exportar CSV: texto que começa com = + - @ tab é neutralizado; números 
   assert.ok(cel.every((c) => !/^[=+\-@\t\r]/.test(c) || /^-?\d+([.,]\d+)?$/.test(c)), JSON.stringify(cel));
   assert.equal(lerCSV(out)[0].valor, "-12.50");
 });
+
+// ---------- CSV importado: aspas abertas e colunas a mais/menos (achado A5) ----------
+import { diagnosticarCSV } from "../src/engine.js";
+test("diagnosticarCSV aponta aspas abertas e linha com número de colunas diferente do cabeçalho, com o número da linha", () => {
+  const cab = "id,perfil,data,tipo,quantidade,preco_unitario,moeda,cambio_aplicado,tarifa";
+  assert.deepEqual(diagnosticarCSV(cab + "\nP-1,meu,2025-08-15,aporte,10,10.00,USD,5.00,10.00\n"), []);
+  assert.deepEqual(diagnosticarCSV(cab + "\r\nP-1,meu,2025-08-15,aporte,10,10.00,USD,5.00,10.00\r\n"), []);
+  const aberto = diagnosticarCSV(cab + '\nP-1,meu,2025-08-15,aporte,10,10.00,USD,5.00,"10.00');
+  assert.equal(aberto.length, 1); assert.match(aberto[0], /linha 2.*aspas/);
+  const curta = diagnosticarCSV(cab + "\nP-1,meu,2025-08-15,aporte,10\n");
+  assert.match(curta[0], /linha 2 tem 5 colunas, mas o cabeçalho tem 9/);
+  const longa = diagnosticarCSV(cab + "\nP-1,meu,2025-08-15,aporte,10,10.00,USD,5.00,10.00,extra\n");
+  assert.match(longa[0], /linha 2 tem 10 colunas/);
+  assert.deepEqual(diagnosticarCSV(cab.replaceAll(",", ";") + "\nP-1;meu;2025-08-15;aporte;10;10,00;USD;5,00;10,00\n"), []);
+  assert.deepEqual(diagnosticarCSV(cab + '\nP-1,meu,2025-08-15,aporte,10,"10,00",USD,"5,00",10.00\n'), [], "vírgula dentro de aspas conta como um campo só");
+});
