@@ -121,9 +121,9 @@ input[type="password"], input[type="text"] { width: 100%; max-width: 30rem; }
 .destaque-passo { border: 2px solid var(--marca); }
 @media (min-width: 46rem) {
   /* cinco respostas: três em cima, duas embaixo (sem um cartão sozinho na segunda linha) */
-  .cartoes.cinco { grid-template-columns: repeat(6, 1fr); }
-  .cartoes.cinco > .cartao { grid-column: span 2; }
-  .cartoes.cinco > .cartao:nth-child(n+4) { grid-column: span 3; }
+  .cartoes.cinco, .cartoes.soma { grid-template-columns: repeat(6, 1fr); }
+  .cartoes.cinco > .cartao, .cartoes.soma > .cartao { grid-column: span 2; }
+  .cartoes.cinco > .cartao:nth-child(n+4), .cartoes.soma > .cartao:nth-child(n+4) { grid-column: span 3; }
 }
 .cartoes.duplo { grid-template-columns: repeat(auto-fit, minmax(min(15rem, 100%), 1fr)); }
 .caixa-ok { border: 1px solid var(--positivo); background: var(--ok-fundo); border-radius: var(--raio); padding: .7rem 1rem; margin: .8rem 0; }
@@ -227,4 +227,31 @@ select, textarea, input[type="file"] { max-width: 100%; }
   .recon td { padding: .55rem .25rem; }
   .fonte { line-height: 1.9; }
   details > summary { padding: .7rem .8rem; }
+}
+
+/* ---------- Painel interativo do extrato ---------- */
+.navegar-mes { display: flex; flex-wrap: wrap; gap: .5rem; margin: .6rem 0; }
+.navegar-mes .botao { flex: 1 1 9rem; }
+.botao:disabled { opacity: .45; cursor: not-allowed; }
+.segmentos.periodo { margin: .4rem 0 1rem; }
+.cartao .delta { margin-top: .35rem; font-size: .8rem; color: var(--suave); }
+.cartao .ver-grafico { margin-top: .6rem; min-height: 44px; padding: 0 .9rem; border: 1px solid var(--marca); border-radius: 22px; background: transparent; color: var(--marca); font: inherit; font-weight: 600; cursor: pointer; }
+.cartao .ver-grafico:hover { background: var(--marca); color: #fff; }
+.cartao .ver-grafico.ativo { background: var(--marca); color: #fff; }
+.cartao.destacado { border-color: var(--marca); box-shadow: 0 0 0 2px var(--marca) inset; }
+.leitura-mes { font-weight: 700; font-size: 1.15rem; margin: .4rem 0; font-variant-numeric: tabular-nums; }
+.grafico .faixa-periodo { fill: var(--marca); opacity: .09; }
+.grafico .hit { fill: transparent; cursor: pointer; }
+.grafico .hit:hover { fill: var(--marca); opacity: .08; }
+.grafico .hit:focus-visible { outline: 3px solid var(--foco); outline-offset: -3px; }
+.grafico .linha-serie { fill: none; stroke: #3a7d9a; stroke-width: 2.5; }
+.grafico .ponto { fill: #3a7d9a; }
+.grafico .ponto.selecionado { stroke: var(--tinta); stroke-width: 2; }
+.grafico text.mes-sel { font-weight: 700; }
+table.mercado th, table.mercado td { white-space: nowrap; }
+table.mercado td { text-align: right; font-variant-numeric: tabular-nums; }
+@media (prefers-color-scheme: dark) {
+  .grafico .linha-serie { stroke: #5aa6c4; } .grafico .ponto { fill: #5aa6c4; } .grafico .ponto.selecionado { stroke: #e8edf2; }
+  .cartao .ver-grafico { color: #8fd0d6; border-color: #8fd0d6; } .cartao .ver-grafico.ativo, .cartao .ver-grafico:hover { background: #8fd0d6; color: #0b1217; }
+  .cartao.destacado { border-color: #8fd0d6; box-shadow: 0 0 0 2px #8fd0d6 inset; }
 }

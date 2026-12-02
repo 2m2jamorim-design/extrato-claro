@@ -238,3 +238,19 @@ test("quando o valor é pequeno demais, a mensagem diz o mínimo exato para leva
   assert.equal(simular({ valorBRL: minimo - 1, ...base }).ok, false, "um centavo a menos ainda não basta");
   assert.equal(simular({ valorBRL: minimo, ...base }).ok, true, "o mínimo informado funciona de fato");
 });
+
+test("variacaoDecimos e fmtDecimosPct: percentuais só com inteiros, sem base zero", async () => {
+  const { variacaoDecimos, fmtDecimosPct } = await import("../src/engine.js");
+  assert.equal(variacaoDecimos(1100, 1000), 100);   // +10,0%
+  assert.equal(variacaoDecimos(1086, 1000), 86);    // +8,6%
+  assert.equal(variacaoDecimos(975, 1000), -25);    // −2,5%
+  assert.equal(variacaoDecimos(1000, 1000), 0);
+  assert.equal(variacaoDecimos(5, 0), null);
+  assert.equal(variacaoDecimos(1.5, 10), null);
+  assert.equal(variacaoDecimos(-50, -100), 500);    // de −100 para −50: +50 sobre |base|
+  assert.equal(fmtDecimosPct(86), "+ 8,6%");
+  assert.equal(fmtDecimosPct(-25), "− 2,5%");
+  assert.equal(fmtDecimosPct(0), "0,0%");
+  assert.equal(fmtDecimosPct(null), "sem base de comparação");
+  assert.equal(fmtDecimosPct(1234, { sinal: false }), "123,4%");
+});

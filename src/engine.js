@@ -249,6 +249,23 @@ export function fmtUSD(cents, { sinal = false } = {}) {
 export function fmtCambio(h) {
   return fmtNum(h, 2).replace(".", ",");
 }
+/**
+ * Variação percentual em décimos de ponto percentual (inteiro), arredondada para o mais próximo (meio acima, em módulo).
+ * Devolve null quando a base é zero (não existe percentual). Só aritmética inteira.
+ */
+export function variacaoDecimos(novo, base) {
+  if (!Number.isInteger(novo) || !Number.isInteger(base) || base === 0) return null;
+  const dif = novo - base, den = Math.abs(base);
+  const q = Math.floor((Math.abs(dif) * 1000 + Math.floor(den / 2)) / den);
+  return dif < 0 ? -q : q;
+}
+/** 86 -> "+ 8,6%", -25 -> "− 2,5%", 0 -> "0,0%", null -> "sem base de comparação". */
+export function fmtDecimosPct(d, { sinal = true } = {}) {
+  if (d === null || d === undefined) return "sem base de comparação";
+  const abs = Math.abs(d), txt = `${Math.floor(abs / 10)},${abs % 10}%`;
+  if (!sinal || d === 0) return d === 0 ? "0,0%" : txt;
+  return `${d < 0 ? "−" : "+"} ${txt}`;
+}
 export const NOMES_MES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 export function nomeMes(mes) {
   const [a, m] = mes.split("-").map(Number);

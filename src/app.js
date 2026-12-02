@@ -3,7 +3,7 @@
 import {
   lerCotacoes, lerMovimentos, validarLivro, calcularExtrato, gerarFrases, verificarRastro, idsConhecidosDe,
   simular, reciboParaLinhas, reciboReconciliacao, composicaoSaldo, frasesComposicao, PARAMETROS_PADRAO, decimalParaInteiro,
-  fmtCentavosBRL, fmtUSD, fmtCambio, nomeMes, exportarCSV, COLUNAS_MOVIMENTOS,
+  fmtCentavosBRL, fmtUSD, fmtCambio, nomeMes, exportarCSV, COLUNAS_MOVIMENTOS, variacaoDecimos, fmtDecimosPct,
 } from "./engine.js";
 
 import { h } from "./dom.js";
@@ -27,7 +27,7 @@ function s(tag, attrs = {}, ...filhos) {
 }
 
 // ---------- dados ----------
-const estado = { carregado: false, perfil: "ana", mes: "2025-12", nivel: "facil" };
+const estado = { carregado: false, perfil: "ana", mes: "2025-12", nivel: "facil", serie: "resultado", periodo: "ano" };
 let D = null;
 
 async function carregar() {
@@ -95,16 +95,45 @@ document.addEventListener("keydown", (e) => {
   ultimo.focus();
 });
 
-function cartao(titulo, chave, valor, sub, classeValor = "") {
+function cartao(titulo, chave, valor, sub, classeValor = "", extra = {}) {
   const a = ajuda(chave);
-  return h("article", { class: "cartao" },
+  const verGraf = extra.serie ? h("button", { type: "button", class: "ver-grafico" + (estado.serie === extra.serie ? " ativo" : ""), "aria-pressed": String(estado.serie === extra.serie), onclick: () => { estado.serie = extra.serie; atualizarHash(); atualizarExtrato("h-graf"); } }, estado.serie === extra.serie ? "No gráfico ↓" : "Ver no gráfico ↓") : null;
+  return h("article", { class: "cartao" + (extra.serie && estado.serie === extra.serie ? " destacado" : "") },
     h("div", { class: "cab" }, h("h3", {}, titulo), a.btn),
     h("div", { class: "valor " + classeValor }, valor),
     h("div", { class: "sub" }, sub),
+    extra.delta ? h("div", { class: "delta" }, extra.delta) : null,
+    verGraf,
     a.painel);
 }
+/** Recarrega a página do extrato mantendo a rolagem; se vier um id, leva a tela até aquela seção. */
+function atualizarExtrato(irPara) {
+  const y = window.scrollY;
+  renderizar();
+  if (irPara) document.getElementById(irPara)?.scrollIntoView({ block: "start" });
+  else window.scrollTo(0, y);
+}
+function selecionarMes(mes) { estado.mes = mes; atualizarHash(); atualizarExtrato(); }
 const sinalClasse = (v) => (v > 0 ? "positivo" : v < 0 ? "negativo" : "");
 const brl = (c, o) => fmtCentavosBRL(c, o);
+
+/** O que o gráfico pode mostrar. v = valor do mês; fmt = como escrever; eixo = como escrever no eixo; linha = linha em vez de barras. */
+const SERIES = {
+  resultado: { rot: "Resultado líquido de cada mês", curto: "Resultado", v: (m) => m.exibicao.resultadoLiquido, fmt: (v) => brl(v, { sinal: true }), eixo: (v) => brl(v).replace("R$ ", ""), nota: "Valores em reais (R$). Barras para baixo e sinal − indicam resultado negativo no mês. A tabela abaixo traz os mesmos números." },
+  saldo: { rot: "Saldo no fim de cada mês", curto: "Saldo", v: (m) => m.exibicao.saldoFinal, fmt: (v) => brl(v), eixo: (v) => brl(v).replace("R$ ", ""), nota: "Valores em reais (R$). Cada barra é o saldo no último dia do mês." },
+  colocou: { rot: "O que você colocou em cada mês", curto: "Colocou", v: (m) => m.exibicao.entradas, fmt: (v) => brl(v), eixo: (v) => brl(v).replace("R$ ", ""), nota: "Valores em reais (R$): cotas compradas mais as taxas e tarifas de entrada." },
+  retirou: { rot: "O que você retirou em cada mês", curto: "Retirou", v: (m) => m.exibicao.saidas, fmt: (v) => brl(v), eixo: (v) => brl(v).replace("R$ ", ""), nota: "Valores em reais (R$): o que saiu das cotas menos a tarifa de saída." },
+  custos: { rot: "Custos de cada mês", curto: "Custos", v: (m) => m.exibicao.custos, fmt: (v) => brl(v), eixo: (v) => brl(v).replace("R$ ", ""), nota: "Valores em reais (R$): taxas de entrada, tarifas e cobranças avulsas." },
+  cota: { rot: "Preço da cota no fim de cada mês", curto: "Cota", v: (m) => m.precoFim, fmt: (v) => fmtUSD(v), eixo: (v) => fmtUSD(v).replace("US$ ", ""), linha: true, nota: "Dólares americanos (US$) por cota, no último dia do mês." },
+  dolar: { rot: "Dólar no fim de cada mês", curto: "Dólar", v: (m) => m.cambioFim, fmt: (v) => `R$ ${fmtCambio(v)}`, eixo: (v) => fmtCambio(v), linha: true, nota: "Reais (R$) por dólar, no último dia do mês." },
+};
+const PERIODOS = [["mes", "Só este mês"], ["tri", "3 meses até aqui"], ["ano", "Do início até aqui"]];
+/** Meses que entram no período escolhido, sempre terminando no mês selecionado. */
+function mesesDoPeriodo(meses, mes, periodo) {
+  const i = Math.max(0, meses.findIndex((m) => m.mes === mes));
+  const ini = periodo === "mes" ? i : periodo === "tri" ? Math.max(0, i - 2) : 0;
+  return meses.slice(ini, i + 1);
+}
 
 function termoComAjuda(texto, chave) {
   const a = ajuda(chave);
@@ -131,10 +160,10 @@ function paginaInicio() {
 }
 
 function ligar(selectPerfil, selectMes) {
-  selectPerfil.addEventListener("change", () => { estado.perfil = selectPerfil.value; atualizarHash(); renderizar(); });
-  selectMes.addEventListener("change", () => { estado.mes = selectMes.value; atualizarHash(); renderizar(); });
+  selectPerfil.addEventListener("change", () => { estado.perfil = selectPerfil.value; atualizarHash(); atualizarExtrato(); });
+  selectMes.addEventListener("change", () => selecionarMes(selectMes.value));
 }
-function atualizarHash() { history.replaceState(null, "", `#/extrato?perfil=${estado.perfil}&mes=${estado.mes}`); }
+function atualizarHash() { history.replaceState(null, "", `#/extrato?perfil=${estado.perfil}&mes=${estado.mes}&serie=${estado.serie}&periodo=${estado.periodo}`); }
 
 function paginaExtrato() {
   if (!D.valid.ok) {
@@ -153,22 +182,37 @@ function paginaExtrato() {
     h("p", { class: "suave" }, perfilInfo.privado ? `${perfilInfo.nome}: ${perfilInfo.descricao}` : `${perfilInfo.nome} (fictícia): ${perfilInfo.descricao}`),
     h("div", { class: "controles" },
       h("div", {}, h("label", { for: "sel-perfil" }, "Quem"), selPerfil),
-      h("div", {}, h("label", { for: "sel-mes" }, "Mês"), selMes)));
+      h("div", {}, h("label", { for: "sel-mes" }, "Mês"), selMes)),
+    h("div", { class: "navegar-mes", role: "group", "aria-label": "Trocar de mês" },
+      h("button", { type: "button", class: "botao claro", id: "mes-ant", disabled: mesesDisp.indexOf(estado.mes) <= 0, onclick: () => selecionarMes(mesesDisp[mesesDisp.indexOf(estado.mes) - 1]) }, "← Mês anterior"),
+      h("button", { type: "button", class: "botao claro", id: "mes-seg", disabled: mesesDisp.indexOf(estado.mes) >= mesesDisp.length - 1, onclick: () => selecionarMes(mesesDisp[mesesDisp.indexOf(estado.mes) + 1]) }, "Próximo mês →")));
   if (!r.ok) return h("div", {}, topo, h("div", { class: "caixa-erro", role: "alert" }, h("strong", {}, "Não foi possível calcular. "), r.erro));
   const m = r.meses.find((x) => x.mes === estado.mes);
-  return h("div", {}, topo, blocoCinco(m), blocoReconciliacao(m), blocoFrases(m), blocoGrafico(r.meses), blocoComposicao(r.meses), blocoTabela(r.meses), blocoConta(m), blocoLinhas(m), blocoExportar(r.meses));
+  const idx = r.meses.findIndex((x) => x.mes === estado.mes);
+  const anterior = idx > 0 ? r.meses[idx - 1] : null;
+  const periodoMeses = mesesDoPeriodo(r.meses, estado.mes, estado.periodo);
+  return h("div", {}, topo, blocoCinco(m, anterior), blocoPeriodo(periodoMeses), blocoGrafico(r.meses, periodoMeses), blocoMercado(m, anterior), blocoReconciliacao(m), blocoFrases(m), blocoComposicao(periodoMeses), blocoTabela(r.meses), blocoConta(m), blocoLinhas(m), blocoExportar(r.meses));
 }
 
-function blocoCinco(m) {
+function blocoCinco(m, ant) {
   const e = m.exibicao;
+  const vs = (atual, antes, { pct = false, sinal = false } = {}) => {
+    if (!ant) return "Primeiro mês do extrato: não há mês anterior para comparar.";
+    const dif = atual - antes;
+    const parte = dif === 0 ? "igual" : `${brl(dif, { sinal: true })}${pct ? ` (${fmtDecimosPct(variacaoDecimos(atual, antes))})` : ""}`;
+    void sinal;
+    return `Mês anterior: ${brl(antes)} · ${parte}`;
+  };
+  const a = ant?.exibicao;
   return h("section", { "aria-labelledby": "h-cinco" },
     h("h2", { id: "h-cinco" }, `${nomeMes(m.mes)[0].toUpperCase() + nomeMes(m.mes).slice(1)} em cinco respostas`),
+    h("p", { class: "pequeno suave" }, "Toque em “Ver no gráfico” para acompanhar qualquer um destes números mês a mês."),
     h("div", { class: "cartoes cinco" },
-      cartao("Quanto eu tenho?", "saldo_final", brl(e.saldoFinal), `${m.qtdFinal} cotas × ${fmtUSD(m.precoFim)} = ${fmtUSD(m.qtdFinal * m.precoFim)}, a R$ ${fmtCambio(m.cambioFim)} por dólar (cotação do fim do mês)`),
-      cartao("Quanto eu coloquei?", "aporte", brl(e.entradas), m.ids.aportes.length || e.custosEntrada ? `${brl(e.aportes)} em cotas + ${brl(e.custosEntrada)} de custos` : "Nenhum aporte neste mês"),
-      cartao("Quanto eu retirei?", "resgate", brl(e.saidas), m.ids.resgates.length ? `${brl(e.resgatesBrutos)} em cotas − ${brl(e.custosSaida)} de tarifa` : "Nenhum resgate neste mês"),
-      cartao("O que mudou?", "resultado_liquido", brl(e.resultadoLiquido, { sinal: true }), `Ativo ${brl(e.efeitoAtivo, { sinal: true })} · câmbio ${brl(e.efeitoCambio, { sinal: true })} · custos − ${brl(e.custos)}`, sinalClasse(e.resultadoLiquido)),
-      cartao("Quanto isso custou?", "custos", brl(e.custos), e.custos ? "Tarifas e taxas do mês" : "Sem custos neste mês")));
+      cartao("Quanto eu tenho?", "saldo_final", brl(e.saldoFinal), `${m.qtdFinal} cotas × ${fmtUSD(m.precoFim)} = ${fmtUSD(m.qtdFinal * m.precoFim)}, a R$ ${fmtCambio(m.cambioFim)} por dólar (cotação do fim do mês)`, "", { serie: "saldo", delta: vs(e.saldoFinal, a?.saldoFinal, { pct: true }) }),
+      cartao("Quanto eu coloquei?", "aporte", brl(e.entradas), m.ids.aportes.length || e.custosEntrada ? `${brl(e.aportes)} em cotas + ${brl(e.custosEntrada)} de custos` : "Nenhum aporte neste mês", "", { serie: "colocou", delta: vs(e.entradas, a?.entradas) }),
+      cartao("Quanto eu retirei?", "resgate", brl(e.saidas), m.ids.resgates.length ? `${brl(e.resgatesBrutos)} em cotas − ${brl(e.custosSaida)} de tarifa` : "Nenhum resgate neste mês", "", { serie: "retirou", delta: vs(e.saidas, a?.saidas) }),
+      cartao("O que mudou?", "resultado_liquido", brl(e.resultadoLiquido, { sinal: true }), `Ativo ${brl(e.efeitoAtivo, { sinal: true })} · câmbio ${brl(e.efeitoCambio, { sinal: true })} · custos − ${brl(e.custos)}`, sinalClasse(e.resultadoLiquido), { serie: "resultado", delta: vs(e.resultadoLiquido, a?.resultadoLiquido) }),
+      cartao("Quanto isso custou?", "custos", brl(e.custos), e.custos ? "Tarifas e taxas do mês" : "Sem custos neste mês", "", { serie: "custos", delta: vs(e.custos, a?.custos) })));
 }
 
 function blocoReconciliacao(m) {
@@ -200,49 +244,109 @@ function blocoFrases(m) {
   return h("section", { "aria-labelledby": "h-frases" }, h("h2", { id: "h-frases" }, "Em palavras"), h("ul", { class: "frases" }, itens));
 }
 
-function blocoGrafico(meses) {
-  const serie = h("select", { id: "sel-serie" },
-    h("option", { value: "resultado" }, "Resultado líquido de cada mês"),
-    h("option", { value: "saldo" }, "Saldo no fim de cada mês"));
-  const area = h("div", {});
-  const desenhar = () => {
-    area.replaceChildren(grafico(meses, serie.value));
-    const rot = h("p", { class: "pequeno suave" }, serie.value === "resultado" ? "Valores em reais (R$). Barras para baixo e sinal − indicam resultado negativo no mês. A tabela abaixo traz os mesmos números." : "Valores em reais (R$). A tabela abaixo traz os mesmos números.");
-    area.append(rot);
-  };
-  serie.addEventListener("change", desenhar);
-  desenhar();
-  return h("section", { "aria-labelledby": "h-graf" }, h("h2", { id: "h-graf" }, "Os 12 meses"),
-    h("div", { class: "controles" }, h("div", {}, h("label", { for: "sel-serie" }, "O que mostrar"), serie)), area);
+function blocoGrafico(meses, periodoMeses) {
+  const serie = h("select", { id: "sel-serie" }, Object.entries(SERIES).map(([k, x]) => h("option", { value: k, selected: k === estado.serie }, x.rot)));
+  serie.addEventListener("change", () => { estado.serie = serie.value; atualizarHash(); atualizarExtrato(); });
+  const S = SERIES[estado.serie];
+  const sel = meses.find((m) => m.mes === estado.mes);
+  const noMes = h("p", { class: "leitura-mes", role: "status" }, `${nomeMes(estado.mes)}: ${S.fmt(S.v(sel))}`);
+  return h("section", { "aria-labelledby": "h-graf" }, h("h2", { id: "h-graf", tabindex: "-1" }, "Os 12 meses"),
+    h("p", { class: "pequeno suave" }, "Toque numa coluna para ver aquele mês em todo o extrato. A faixa clara marca o período escolhido lá em cima."),
+    h("div", { class: "controles" }, h("div", {}, h("label", { for: "sel-serie" }, "O que mostrar"), serie)),
+    noMes,
+    grafico(meses, estado.serie, periodoMeses),
+    h("p", { class: "pequeno suave" }, S.nota));
 }
 
-function grafico(meses, tipo) {
+function grafico(meses, chave, periodoMeses = []) {
+  const S = SERIES[chave];
   const estreito = window.innerWidth < 600; // no celular o desenho usa o tamanho real da tela, para as letras não encolherem
   const L = estreito ? 340 : 720, A = estreito ? 250 : 280, mE = estreito ? 68 : 56, mD = 12, mT = 22, mB = 38;
-  const valores = meses.map((m) => (tipo === "saldo" ? m.exibicao.saldoFinal : m.exibicao.resultadoLiquido));
-  const max = Math.max(0, ...valores), min = Math.min(0, ...valores);
+  const valores = meses.map(S.v);
+  let max = Math.max(...valores), min = Math.min(...valores);
+  if (S.linha) { const folga = Math.max(1, Math.round((max - min) * 0.15)); max += folga; min -= folga; }
+  else { max = Math.max(0, max); min = Math.min(0, min); }
   const faixa = max - min || 1;
   const y = (v) => mT + ((max - v) / faixa) * (A - mT - mB);
   const largura = (L - mE - mD) / meses.length;
-  const titulo = tipo === "saldo" ? "Saldo no fim de cada mês" : "Resultado líquido de cada mês";
-  const resumo = `${titulo}, de ${nomeMes(meses[0].mes)} a ${nomeMes(meses[meses.length - 1].mes)}. Os valores exatos estão na tabela logo abaixo.`;
-  const g = s("svg", { class: "grafico", viewBox: `0 0 ${L} ${A}`, role: "img", "aria-label": resumo });
-  g.append(s("title", {}, titulo));
-  for (const t of [max, 0, min].filter((v, i, a) => a.indexOf(v) === i)) {
+  const resumo = `${S.rot}, de ${nomeMes(meses[0].mes)} a ${nomeMes(meses[meses.length - 1].mes)}. Cada coluna é um botão: ative para ver aquele mês. Os valores exatos estão na tabela logo abaixo.`;
+  const g = s("svg", { class: "grafico", viewBox: `0 0 ${L} ${A}`, role: "group", "aria-label": resumo });
+  g.append(s("title", {}, S.rot));
+  const noPeriodo = new Set(periodoMeses.map((m) => m.mes));
+  meses.forEach((m, i) => { if (noPeriodo.has(m.mes) && periodoMeses.length > 1) g.append(s("rect", { class: "faixa-periodo", x: mE + i * largura, y: mT - 6, width: largura, height: A - mT - mB + 6 })); });
+  for (const t of [max, 0, min].filter((v, i, a) => a.indexOf(v) === i && (S.linha ? v !== 0 : true))) {
     g.append(s("line", { class: "eixo", x1: mE, x2: L - mD, y1: y(t), y2: y(t) }));
-    g.append(s("text", { x: mE - 6, y: y(t) + 4, "text-anchor": "end" }, fmtCentavosBRL(t).replace("R$ ", "")));
+    g.append(s("text", { x: mE - 6, y: y(t) + 4, "text-anchor": "end" }, S.eixo(t)));
+  }
+  if (S.linha) {
+    g.append(s("polyline", { class: "linha-serie", points: meses.map((m, i) => `${mE + i * largura + largura / 2},${y(valores[i])}`).join(" ") }));
   }
   meses.forEach((m, i) => {
-    const v = valores[i];
+    const v = valores[i], selecionado = m.mes === estado.mes;
     const x = mE + i * largura + largura * 0.15, w = largura * 0.7;
-    const top = Math.min(y(v), y(0)), alt = Math.max(Math.abs(y(v) - y(0)), 1);
-    const cls = tipo === "saldo" ? "barra-neutra" : v < 0 ? "barra-neg" : "barra-pos";
-    g.append(s("rect", { class: cls + (m.mes === estado.mes ? " selecionado" : ""), x, y: top, width: w, height: alt }, s("title", {}, `${nomeMes(m.mes)}: ${fmtCentavosBRL(v, { sinal: tipo !== "saldo" })}`)));
+    if (S.linha) {
+      g.append(s("circle", { class: "ponto" + (selecionado ? " selecionado" : ""), cx: mE + i * largura + largura / 2, cy: y(v), r: selecionado ? 6 : 3.5 }));
+    } else {
+      const top = Math.min(y(v), y(0)), alt = Math.max(Math.abs(y(v) - y(0)), 1);
+      const cls = chave === "resultado" ? (v < 0 ? "barra-neg" : "barra-pos") : "barra-neutra";
+      g.append(s("rect", { class: cls + (selecionado ? " selecionado" : ""), x, y: top, width: w, height: alt }));
+    }
     const rotulo = nomeMes(m.mes).slice(0, 3);
-    g.append(s("text", { x: x + w / 2, y: A - 20, "text-anchor": "middle" }, rotulo));
+    g.append(s("text", { x: x + w / 2, y: A - 20, "text-anchor": "middle", class: selecionado ? "mes-sel" : "" }, rotulo));
     if (i === 0 || m.mes.endsWith("-01")) g.append(s("text", { x: x + w / 2, y: A - 7, "text-anchor": "middle" }, m.mes.slice(0, 4)));
+    // área de toque da coluna inteira (fácil de acertar com o dedo e com o teclado)
+    const hit = s("rect", { class: "hit", id: `col-${m.mes}`, x: mE + i * largura, y: mT - 6, width: largura, height: A - mT - mB + 6 + 30, tabindex: "0", role: "button", "aria-pressed": String(selecionado), "aria-label": `${nomeMes(m.mes)}: ${S.fmt(v)}. Ver este mês` }, s("title", {}, `${nomeMes(m.mes)}: ${S.fmt(v)}`));
+    hit.addEventListener("click", () => selecionarMes(m.mes));
+    hit.addEventListener("keydown", (ev) => { if (ev.key === "Enter" || ev.key === " ") { ev.preventDefault(); selecionarMes(m.mes); } });
+    g.append(hit);
   });
   return g;
+}
+
+/** Cota e dólar: de onde vêm o "efeito do ativo" e o "efeito do câmbio" do mês, com números do próprio mês. */
+function blocoMercado(m, ant) {
+  const e = m.exibicao;
+  const linha = (rot, de, para, fmt, d) => h("tr", {}, h("th", { scope: "row" }, rot), h("td", {}, fmt(de)), h("td", {}, fmt(para)), h("td", {}, d === null ? "—" : fmtDecimosPct(d)));
+  return h("section", { "aria-labelledby": "h-merc" },
+    h("h2", { id: "h-merc" }, "O que mexeu: a cota, o dólar e a quantidade"),
+    h("p", { class: "suave" }, `Em ${nomeMes(m.mes)}, o efeito da cota foi ${brl(e.efeitoAtivo, { sinal: true })} e o do dólar foi ${brl(e.efeitoCambio, { sinal: true })}. Aqui estão os números de onde eles vêm:`),
+    h("div", { class: "rolagem" }, h("table", { class: "passos mercado" },
+      h("caption", {}, `Do início ao fim de ${nomeMes(m.mes)}`),
+      h("thead", {}, h("tr", {}, ["", "Início do mês", "Fim do mês", "Variação"].map((c) => h("th", { scope: "col" }, c)))),
+      h("tbody", {},
+        linha("Preço da cota", m.precoIni, m.precoFim, (v) => fmtUSD(v), variacaoDecimos(m.precoFim, m.precoIni)),
+        linha("Dólar (R$ por US$)", m.cambioIni, m.cambioFim, (v) => `R$ ${fmtCambio(v)}`, variacaoDecimos(m.cambioFim, m.cambioIni)),
+        linha("Cotas que você tem", m.qtdInicial, m.qtdFinal, (v) => String(v), variacaoDecimos(m.qtdFinal, m.qtdInicial))))),
+    h("p", { class: "pequeno suave" }, ant ? "Para ver a cota ou o dólar em todos os meses, escolha “Cota” ou “Dólar” em “O que mostrar”, no gráfico acima." : "Primeiro mês: o início do mês é a posição de abertura."));
+}
+
+function seletorPeriodo() {
+  return h("fieldset", { class: "segmentos periodo" }, h("legend", {}, "Quantos meses somar nos blocos abaixo"),
+    PERIODOS.map(([v, rot]) => h("label", {}, h("input", { type: "radio", name: "periodo", value: v, checked: v === estado.periodo, onchange: () => { estado.periodo = v; atualizarHash(); atualizarExtrato("h-per"); } }), h("span", {}, rot))));
+}
+
+/** Soma do período escolhido (Só este mês, 3 meses ou do início até aqui). Só aparece quando há mais de um mês. */
+function blocoPeriodo(meses) {
+  if (meses.length < 2) {
+    return h("section", { "aria-labelledby": "h-per" }, h("h2", { id: "h-per", tabindex: "-1" }, "Somando vários meses"), seletorPeriodo(),
+      h("p", { class: "suave" }, "Escolha “3 meses até aqui” ou “Do início até aqui” lá em cima para ver quanto você colocou, retirou, pagou de custos e quanto o saldo variou no período."));
+  }
+  const c = composicaoSaldo(meses);
+  if (!c.ok) return h("section", {}, h("h2", {}, "Somando vários meses"), h("div", { class: "caixa-erro", role: "alert" }, c.erro));
+  const e = c.exibicao, t = c.totais;
+  const resultado = e.ativo + e.cambio - e.custos;
+  const variacao = e.saldoFinal - e.saldoInicial;
+  const custoPor100 = e.entradas > 0 ? Math.round((e.custos * 10000) / e.entradas) : null; // centavos para cada R$ 100,00 colocados
+  void t;
+  const item = (rot, v, sub, classe = "") => h("article", { class: "cartao" }, h("div", { class: "cab" }, h("h3", {}, rot)), h("div", { class: "valor " + classe }, v), h("div", { class: "sub" }, sub));
+  return h("section", { "aria-labelledby": "h-per" },
+    h("h2", { id: "h-per", tabindex: "-1" }, `Somando ${meses.length} meses: ${nomeMes(c.primeiroMes)} a ${nomeMes(c.ultimoMes)}`), seletorPeriodo(),
+    h("div", { class: "cartoes soma" },
+      item("Você colocou", brl(e.entradas), `Somando os ${meses.length} meses`),
+      item("Você retirou", brl(e.saidas), e.saidas ? "Somando os meses com resgate" : "Nenhum resgate no período"),
+      item("Resultado do período", brl(resultado, { sinal: true }), `Cota ${brl(e.ativo, { sinal: true })} · dólar ${brl(e.cambio, { sinal: true })} · custos − ${brl(e.custos)}`, sinalClasse(resultado)),
+      item("Custos do período", brl(e.custos), custoPor100 === null ? "Sem aportes no período" : `Cerca de ${brl(custoPor100)} para cada R$ 100,00 colocados`),
+      item("Saldo no fim", brl(e.saldoFinal), `Variou ${brl(variacao, { sinal: true })} desde ${brl(e.saldoInicial)}${e.saldoInicial ? ` (${fmtDecimosPct(variacaoDecimos(e.saldoFinal, e.saldoInicial))})` : ""}. Inclui o que você colocou: não é rentabilidade.`)));
 }
 
 function blocoComposicao(meses) {
@@ -278,9 +382,9 @@ function blocoComposicao(meses) {
   const frases = frasesComposicao(c);
   return h("section", { "aria-labelledby": "h-comp" },
     h("h2", { id: "h-comp" }, "De onde vem o seu saldo?"),
-    h("p", { class: "suave" }, `Somando os ${meses.length} meses (${nomeMes(c.primeiroMes)} a ${nomeMes(c.ultimoMes)}), do saldo que você tinha ao saldo de hoje.`),
+    h("p", { class: "suave" }, meses.length === 1 ? `Em ${nomeMes(c.primeiroMes)}, do saldo que você tinha no início do mês ao saldo do fim do mês.` : `Somando os ${meses.length} meses (${nomeMes(c.primeiroMes)} a ${nomeMes(c.ultimoMes)}), do saldo que você tinha no começo ao saldo do fim.`),
     g,
-    h("ul", { class: "frases" }, frases.map((f) => h("li", {}, f.texto))),
+    h("ul", { class: "frases" }, (meses.length === 1 ? frases.slice(0, 1) : frases).map((f) => h("li", {}, f.texto))),
     h("table", { class: "recon" }, h("caption", {}, "Mesmos números, em ordem"),
       h("tbody", {}, pos.map((p) => h("tr", { class: p.tipo === "total" && p.nome === "Saldo final" ? "total" : "" }, h("td", {}, p.nome), h("td", { class: p.tipo === "total" ? "" : sinalClasse(p.v) }, brl(p.v, { sinal: p.tipo !== "total" })))))),
     h("p", { class: "selo-ok", role: "status" }, "✓ A soma fecha ao centavo"));
@@ -597,6 +701,8 @@ function rota() {
   if (q.get("perfil") && D?.perfis.some((p) => p.id === q.get("perfil"))) { estado.perfil = q.get("perfil"); estado.pediuMeuFechado = false; }
   else if (q.get("perfil") === "meu") estado.pediuMeuFechado = true; // link para o extrato privado, mas o cofre está fechado
   if (q.get("mes") && /^\d{4}-\d{2}$/.test(q.get("mes"))) estado.mes = q.get("mes");
+  if (q.get("serie") && Object.hasOwn(SERIES, q.get("serie"))) estado.serie = q.get("serie");
+  if (["mes", "tri", "ano"].includes(q.get("periodo"))) estado.periodo = q.get("periodo");
   return nome || "inicio";
 }
 
