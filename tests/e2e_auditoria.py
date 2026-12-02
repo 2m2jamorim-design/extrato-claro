@@ -24,7 +24,7 @@ cab, ana = linhas[0], [l for l in linhas[1:] if l.split(",")[1] == "ana"]
 csv = cab + "\n" + "\n".join(("ZZ-SEGREDO-" + l.split(",")[0][2:] + "," + ",".join(["meu"] + l.split(",")[2:])) for l in ana)
 
 def abrir_cofre_novo(pg):
-    pg.goto(B + "#/cofre"); pg.wait_for_timeout(500)
+    pg.goto(B + "#/cofre?extras=1"); pg.wait_for_timeout(500)
     pg.click("text=Criar meu cofre"); pg.fill("#c-nome", "Notebook"); pg.fill("#c-senha", SENHA); pg.fill("#c-senha2", SENHA); pg.click("button:has-text('Criar cofre')")
     pg.wait_for_selector("#cod-rec", timeout=20000); rec = pg.inner_text("#cod-rec")
     pg.check("#anotei"); pg.click("button:has-text('Continuar')"); pg.wait_for_timeout(300)
@@ -49,7 +49,7 @@ with sync_playwright() as p:
     base_oa = oa["servers"][0]["url"]
     ok(base_oa.startswith(SITE), "servers do OpenAPI aponta para o endereço publicado: " + base_oa)
     ok(all(urllib.request.urlopen(B + base_oa[len(SITE):] + caminho).status == 200 for caminho in oa["paths"]), "todos os caminhos do OpenAPI existem a partir do servers")
-    pg.goto(B + "#/api"); pg.wait_for_selector(".lista-api a")
+    pg.goto(B + "#/api?extras=1"); pg.wait_for_selector(".lista-api a")
     hrefs = pg.eval_on_selector_all(".lista-api a", "els => els.map(e => e.href)")
     ok(all(urllib.request.urlopen(h).status == 200 for h in hrefs), f"os {len(hrefs)} links da página API abrem")
 
@@ -107,7 +107,7 @@ with sync_playwright() as p:
     print("5) navegador que não guarda: aviso claro e backup continua disponível")
     ctx2 = br.new_context(viewport={"width": 1100, "height": 900}); semdb = ctx2.new_page(); observar(semdb, "sem-armazenamento")
     semdb.add_init_script("Object.defineProperty(window, 'indexedDB', { value: undefined, configurable: true });")
-    semdb.goto(B + "#/cofre"); semdb.wait_for_timeout(700)
+    semdb.goto(B + "#/cofre?extras=1"); semdb.wait_for_timeout(700)
     ok(semdb.locator("#aviso-memoria").count() == 1 and "não está guardando" in semdb.inner_text("#aviso-memoria"), "sem IndexedDB: aviso 'este navegador não está guardando o cofre' já na tela inicial")
     semdb.click("text=Criar meu cofre"); semdb.fill("#c-nome", "Aba privada"); semdb.fill("#c-senha", SENHA); semdb.fill("#c-senha2", SENHA); semdb.click("button:has-text('Criar cofre')")
     semdb.wait_for_selector("#cod-rec", timeout=20000); semdb.check("#anotei"); semdb.click("button:has-text('Continuar')"); semdb.wait_for_timeout(300)
@@ -121,7 +121,7 @@ with sync_playwright() as p:
     ok("uso único" not in t.lower(), "a tela de convite não promete 'uso único'")
     ok("nada impede que o mesmo convite" in t.replace("\n", " "), "a tela explica que, sem servidor, o convite pode ser reaproveitado")
     ok("master" not in pg.inner_text("main").lower().replace("senha mestra", ""), "sem o termo 'master' na tela de aparelhos")
-    pg.goto(B + "#/privacidade"); t = pg.inner_text("main").replace("\n", " ")
+    pg.goto(B + "#/privacidade?extras=1"); t = pg.inner_text("main").replace("\n", " ")
     ok("não é garantia absoluta" in t, "a página Privacidade não promete bloqueio absoluto")
 
     br.close()

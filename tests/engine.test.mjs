@@ -254,3 +254,13 @@ test("variacaoDecimos e fmtDecimosPct: percentuais só com inteiros, sem base ze
   assert.equal(fmtDecimosPct(null), "sem base de comparação");
   assert.equal(fmtDecimosPct(1234, { sinal: false }), "123,4%");
 });
+
+test("avaliarSimulacao: régua só de custo e sobra, e o dobro melhora o custo", async () => {
+  const { simular, avaliarSimulacao } = await import("../src/engine.js");
+  const grande = avaliarSimulacao(simular({ valorBRL: 1020000, cambioRef: 500 }));
+  assert.equal(grande.nivel, "bom"); assert.equal(grande.comDobro, null);
+  const pequeno = avaliarSimulacao(simular({ valorBRL: 30000, cambioRef: 500 }));
+  assert.equal(pequeno.nivel, "alto"); assert.equal(pequeno.custoDecimos, 180); assert.ok(pequeno.sobraGrande);
+  assert.ok(pequeno.comDobro.custoDecimos < pequeno.custoDecimos, "com o dobro o custo percentual cai (tarifa fixa)");
+  assert.equal(avaliarSimulacao({ ok: false }), null);
+});

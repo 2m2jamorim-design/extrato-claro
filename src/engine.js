@@ -266,6 +266,27 @@ export function fmtDecimosPct(d, { sinal = true } = {}) {
   if (!sinal || d === 0) return d === 0 ? "0,0%" : txt;
   return `${d < 0 ? "−" : "+"} ${txt}`;
 }
+/**
+ * Régua desta demonstração para dizer se uma simulação está "boa": olha só o CUSTO (taxa de entrada + tarifa) e a SOBRA em relação ao valor enviado.
+ * Não diz se o investimento vai render e não é recomendação. Limites em décimos de ponto percentual (30 = 3,0%).
+ */
+export const REGUA = { custoBomAte: 30, custoMedioAte: 80, sobraGrandeAcima: 50 };
+const pctDecimos = (parte, todo) => Math.floor((parte * 1000 + Math.floor(todo / 2)) / todo);
+export function avaliarSimulacao(r) {
+  if (!r || !r.ok) return null;
+  const valor = r.entrada.valorBRL;
+  const custoDecimos = pctDecimos(r.custoEfetivoBRL, valor);
+  const sobraDecimos = pctDecimos(r.sobraBRL, valor);
+  const sobraGrande = sobraDecimos > REGUA.sobraGrandeAcima;
+  let nivel = custoDecimos <= REGUA.custoBomAte ? "bom" : custoDecimos <= REGUA.custoMedioAte ? "medio" : "alto";
+  if (nivel === "bom" && sobraGrande) nivel = "medio";
+  let comDobro = null;
+  if (nivel !== "bom" && valor * 2 <= 1000000000) {
+    const r2 = simular({ ...r.entrada, valorBRL: valor * 2 });
+    if (r2.ok) comDobro = { valorBRL: valor * 2, cotas: r2.cotas, custoDecimos: pctDecimos(r2.custoEfetivoBRL, valor * 2) };
+  }
+  return { nivel, custoDecimos, sobraDecimos, sobraGrande, comDobro };
+}
 export const NOMES_MES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
 export function nomeMes(mes) {
   const [a, m] = mes.split("-").map(Number);

@@ -32,7 +32,7 @@ with sync_playwright() as p:
     m = A.new_page(); d = Bc.new_page(); observar(m, "master"); observar(d, "celular")
 
     print("1) master cria o cofre")
-    m.goto(B + "#/cofre"); m.wait_for_timeout(600)
+    m.goto(B + "#/cofre?extras=1"); m.wait_for_timeout(600)
     m.click("text=Criar meu cofre"); m.fill("#c-nome", "Notebook"); m.fill("#c-senha", "curta"); m.fill("#c-senha2", "curta"); m.click("text=Criar cofre"); m.wait_for_timeout(500)
     ok("pelo menos 15" in m.inner_text("main"), "senha curta é recusada com explicação")
     m.fill("#c-senha", SENHA); m.fill("#c-senha2", SENHA); m.click("text=Criar cofre"); m.wait_for_selector("#cod-rec", timeout=20000)
@@ -53,12 +53,12 @@ with sync_playwright() as p:
     m.screenshot(path="/tmp/shots/extrato_privado.png", full_page=True)
 
     print("3) celular pede autorização")
-    d.goto(B + "#/cofre"); d.wait_for_timeout(600); d.click("text=Pedir autorização"); d.fill("#p-nome", "Celular do Marcos"); d.click("text=Gerar pedido"); d.wait_for_selector("#ped-texto")
+    d.goto(B + "#/cofre?extras=1"); d.wait_for_timeout(600); d.click("text=Pedir autorização"); d.fill("#p-nome", "Celular do Marcos"); d.click("text=Gerar pedido"); d.wait_for_selector("#ped-texto")
     pedido = d.input_value("#ped-texto"); conf_d = d.inner_text(".codigo-grande"); ok(pedido.startswith("EC1."), "pedido gerado; conferência no celular: " + conf_d)
     d.screenshot(path="/tmp/shots/cofre_celular_pedido.png", full_page=True)
 
     print("4) master confere o código e autoriza")
-    m.goto(B + "#/cofre"); m.wait_for_timeout(500); aba(m, "Aparelhos"); m.fill("#ap-pedido", pedido); m.click("text=Ler pedido"); m.wait_for_timeout(300)
+    m.goto(B + "#/cofre?extras=1"); m.wait_for_timeout(500); aba(m, "Aparelhos"); m.fill("#ap-pedido", pedido); m.click("text=Ler pedido"); m.wait_for_timeout(300)
     conf_m = m.locator(".conferencia .codigo-grande").inner_text(); ok(conf_m == conf_d, "o código de conferência é o mesmo nos dois aparelhos")
     m.fill("#ap-senha", "senha errada de teste 123"); m.click("text=os códigos são iguais"); m.wait_for_timeout(2500); ok("incorreta" in m.inner_text("main"), "senha mestra errada impede a autorização")
     m.fill("#ap-senha", SENHA); m.click("text=os códigos são iguais"); m.wait_for_selector("#ap-aut", timeout=20000)
@@ -78,7 +78,7 @@ with sync_playwright() as p:
     ok(d.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1"), "celular sem rolagem lateral")
 
     print("6) reabrir o celular exige o código do aparelho")
-    d.goto(B + "#/cofre"); d.reload(); d.wait_for_timeout(700)
+    d.goto(B + "#/cofre?extras=1"); d.reload(); d.wait_for_timeout(700)
     ok("Cofre bloqueado" in d.inner_text("main"), "depois de recarregar, o cofre está bloqueado")
     d.fill("#u-seg", "codigo errado 000"); d.click("text=Abrir cofre"); d.wait_for_timeout(1500); ok("incorreto" in d.inner_text("main"), "código errado não abre")
     d.fill("#u-seg", CODIGO_APARELHO); d.click("text=Abrir cofre"); d.wait_for_selector("text=Cofre aberto", timeout=20000); ok(True, "código certo abre")
@@ -91,17 +91,17 @@ with sync_playwright() as p:
     ok(all(r[2].startswith(B) or r[2].startswith("data:") for r in reqs), "todas as requisições foram para o próprio site (" + str(len(reqs)) + " no total)")
 
     print("8) revogar e bloquear")
-    m.goto(B + "#/cofre"); m.wait_for_timeout(500); aba(m, "Aparelhos"); m.locator("details", has_text="Revogar").first.locator("summary").click()
+    m.goto(B + "#/cofre?extras=1"); m.wait_for_timeout(500); aba(m, "Aparelhos"); m.locator("details", has_text="Revogar").first.locator("summary").click()
     m.locator("input[id^=rv-]").first.fill(SENHA); m.click("text=Revogar este aparelho"); m.wait_for_selector("text=Anote seu código de recuperação", timeout=20000); ok(True, "revogação gera novo código de recuperação")
     m.check("#anotei"); m.click("text=Continuar"); m.wait_for_timeout(300); aba(m, "Aparelhos"); ok("revogado" in m.inner_text("main"), "aparelho aparece como revogado")
     aba(m, "Histórico"); ok("Aparelho revogado" in m.inner_text("main") and "Aparelho autorizado" in m.inner_text("main"), "histórico cifrado registra autorização e revogação")
     m.click("text=Bloquear agora"); m.wait_for_timeout(400); ok("Cofre bloqueado" in m.inner_text("main"), "bloquear agora")
     m.goto(B + "#/extrato?perfil=meu"); m.wait_for_timeout(600); ok(m.locator("#escolha-perfil label", has_text="Meu cofre").count() == 0, "com o cofre fechado, os dados privados somem da memória e do extrato")
-    m.goto(B + "#/cofre"); m.wait_for_timeout(300); m.fill("#u-seg", SENHA); m.click("text=Abrir cofre"); m.wait_for_selector("text=Cofre aberto", timeout=20000); ok(True, "master reabre com a senha mestra depois da revogação")
+    m.goto(B + "#/cofre?extras=1"); m.wait_for_timeout(300); m.fill("#u-seg", SENHA); m.click("text=Abrir cofre"); m.wait_for_selector("text=Cofre aberto", timeout=20000); ok(True, "master reabre com a senha mestra depois da revogação")
 
     print("9) privacidade e telas")
     for nome, pg in (("master", m),):
-        pg.goto(B + "#/privacidade"); pg.wait_for_timeout(400); pg.click("text=Mostrar o que esta página pediu"); pg.wait_for_timeout(200)
+        pg.goto(B + "#/privacidade?extras=1"); pg.wait_for_timeout(400); pg.click("text=Mostrar o que esta página pediu"); pg.wait_for_timeout(200)
         ok("de outros endereços" in pg.inner_text("#lista-recursos") and " 0 de outros" in pg.inner_text("#lista-recursos"), "página Privacidade confirma 0 arquivos de outros endereços")
         pg.screenshot(path="/tmp/shots/privacidade.png", full_page=True)
     escuro = br.new_context(viewport={"width": 1100, "height": 900}, color_scheme="dark"); e = escuro.new_page(); observar(e, "escuro")

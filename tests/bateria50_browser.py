@@ -48,7 +48,7 @@ def novo_contexto(br, **kw):
     pg.on("dialog", lambda d: (erros.append("DIALOGO: " + d.message), d.dismiss()))
     return ctx, pg, erros
 
-ROTAS = ["#/", "#/extrato", "#/simule", "#/confianca", "#/privacidade", "#/api", "#/cofre"]
+ROTAS = ["#/", "#/extrato", "#/simule", "#/confianca", "#/privacidade?extras=1", "#/api?extras=1", "#/cofre?extras=1"]
 HOSTIS = ["#/naoexiste", "#/<img src=x onerror=window.__xss=1>", "#/extrato?perfil=<script>window.__xss=1</script>&mes=9999-99", "#/extrato?perfil=zzz&mes=abc", "#/../../etc/passwd", "#/extrato?perfil=ana&mes=2030-01", "#/extrato?perfil=ana&mes=2025-00", "#/simule?valor=-1&cambio=abc", "#/%00%ff", "#/" + "a" * 5000]
 
 with sync_playwright() as p:
@@ -171,7 +171,7 @@ with sync_playwright() as p:
     def _():
         ctx, pg, erros = novo_contexto(br); reqs = []
         pg.on("request", lambda r: reqs.append((r.method, r.url)))
-        pg.goto(B + "#/cofre"); pg.wait_for_timeout(500); pg.click("text=Criar meu cofre")
+        pg.goto(B + "#/cofre?extras=1"); pg.wait_for_timeout(500); pg.click("text=Criar meu cofre")
         mau = "<img src=x onerror=window.__xss=1>Notebook"
         pg.fill("#c-nome", mau); pg.fill("#c-senha", SENHA); pg.fill("#c-senha2", SENHA); pg.click("button:has-text('Criar cofre')")
         pg.wait_for_selector("#cod-rec", timeout=20000); rec = pg.inner_text("#cod-rec"); pg.check("#anotei"); pg.click("button:has-text('Continuar')"); pg.wait_for_timeout(300)
@@ -187,7 +187,7 @@ with sync_playwright() as p:
         pg.click("button:has-text('Bloquear agora')"); pg.wait_for_timeout(500)
         tela = pg.content()
         assert "ZZ-SEGREDO" not in tela and "Notebook" not in pg.inner_text("main"), "dados privados continuam no DOM depois de bloquear"
-        armaz = pg.evaluate("() => ({ ls: localStorage.length, ss: sessionStorage.length, ck: document.cookie })")
+        armaz = pg.evaluate("() => ({ ls: localStorage.length, ss: Object.keys(sessionStorage).filter((k) => k !== 'saldo_extras').length, ck: document.cookie })")
         assert armaz["ls"] == 0 and armaz["ss"] == 0 and armaz["ck"] == "", str(armaz)
         dump = pg.evaluate("""async () => { const out = []; const dbs = await indexedDB.databases(); for (const d of dbs) { const db = await new Promise((r) => { const q = indexedDB.open(d.name); q.onsuccess = () => r(q.result); }); for (const n of db.objectStoreNames) { const st = db.transaction(n).objectStore(n); const all = await new Promise((r) => { const q = st.getAll(); q.onsuccess = () => r(q.result); }); out.push(JSON.stringify(all)); } db.close(); } return out.join('\\n'); }""")
         for proibido in ["ZZ-SEGREDO", SENHA, rec, "Notebook", "onerror"]: assert proibido not in dump, f"IndexedDB legível: {proibido}"

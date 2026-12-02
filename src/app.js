@@ -3,10 +3,11 @@
 import {
   lerCotacoes, lerMovimentos, validarLivro, calcularExtrato, gerarFrases, verificarRastro, idsConhecidosDe,
   simular, reciboParaLinhas, reciboReconciliacao, composicaoSaldo, frasesComposicao, PARAMETROS_PADRAO, decimalParaInteiro,
-  fmtCentavosBRL, fmtUSD, fmtCambio, nomeMes, exportarCSV, COLUNAS_MOVIMENTOS, variacaoDecimos, fmtDecimosPct,
+  fmtCentavosBRL, fmtUSD, fmtCambio, nomeMes, exportarCSV, COLUNAS_MOVIMENTOS, variacaoDecimos, fmtDecimosPct, avaliarSimulacao, REGUA,
 } from "./engine.js";
 
 import { h } from "./dom.js";
+import { boneco, ligarFala, linhaDoBoneco } from "./bonecos.js";
 import { iniciarCofre, paginaCofre, cofreAberto } from "./cofre.js";
 
 const NS = "http://www.w3.org/2000/svg";
@@ -66,7 +67,7 @@ function limparPrivado() {
   D.movimentos = D.movimentos.filter((l) => l.perfil !== "meu");
   delete D.extratos.meu;
   D.conhecidos = idsConhecidosDe(D.movimentos, D.cotacoes);
-  if (estado.perfil === "meu") { estado.perfil = "ana"; if (location.hash.includes("perfil=meu")) { history.replaceState(null, "", "#/extrato"); estado.pediuMeuFechado = true; } }
+  if (estado.perfil === "meu") { estado.perfil = "ana"; if (location.hash.includes("perfil=meu")) { history.replaceState(null, "", "#/extrato"); estado.pediuMeuFechado = extrasLigados(); } }
   if (tinha) renderizar();
 }
 
@@ -77,17 +78,13 @@ function ajuda(chave) {
   if (!t) return { btn: null, painel: null };
   const id = "ajuda-" + ++seqAjuda;
   const painel = h("div", { id, class: "ajuda-painel", role: "note", hidden: true }, h("strong", {}, t.titulo + ": "), t.curto + " " + t.longo);
-  const btn = h("button", { type: "button", class: "ajuda-btn", "aria-expanded": "false", "aria-controls": id, "aria-label": `O que é ${t.titulo}?` });
-  btn.addEventListener("click", () => {
-    const aberto = btn.getAttribute("aria-expanded") === "true";
-    btn.setAttribute("aria-expanded", String(!aberto));
-    painel.hidden = aberto;
-  });
+  const btn = h("button", { type: "button", class: "ajuda-btn", "aria-expanded": "false", "aria-controls": id, "aria-label": `O que é ${t.titulo}? Toque no boneco para ouvir a explicação.` }, boneco("duvida"));
+  ligarFala(btn, painel);
   return { btn, painel };
 }
 document.addEventListener("keydown", (e) => {
   if (e.key !== "Escape") return;
-  const abertos = [...document.querySelectorAll('.ajuda-btn[aria-expanded="true"]')];
+  const abertos = [...document.querySelectorAll('.boneco-btn[aria-expanded="true"]')];
   if (!abertos.length) return;
   const ultimo = abertos[abertos.length - 1];
   ultimo.setAttribute("aria-expanded", "false");
@@ -315,9 +312,44 @@ function blocoGrafico(meses, periodoMeses) {
   return h("section", { "aria-labelledby": "h-graf" }, h("h2", { id: "h-graf", tabindex: "-1" }, "Os 12 meses"),
     h("p", { class: "pequeno suave" }, "Toque numa coluna para ver aquele mês em todo o extrato. A faixa clara marca o período escolhido lá em cima."),
     h("div", { class: "controles" }, h("div", {}, h("label", { for: "sel-serie" }, "O que mostrar"), serie)),
+    linhaDoBoneco({ tipo: "grafico", rotulo: "Boneco do gráfico: toque para ouvir a explicação dos números do gráfico", convite: "Toque em mim e eu explico os números deste gráfico.", conteudo: () => explicarGrafico(meses, periodoMeses) }),
     noMes,
     grafico(meses, estado.serie, periodoMeses),
     h("p", { class: "pequeno suave" }, S.nota));
+}
+
+/** O que o boneco do gráfico diz. Todo número vem da própria série desenhada; nada é estimado. */
+function explicarGrafico(meses, periodoMeses) {
+  const S = SERIES[estado.serie];
+  const valores = meses.map((m) => ({ mes: m.mes, v: S.v(m) }));
+  const maior = valores.reduce((a, b) => (b.v > a.v ? b : a)), menor = valores.reduce((a, b) => (b.v < a.v ? b : a));
+  const idx = meses.findIndex((m) => m.mes === estado.mes), atual = valores[idx], ant = idx > 0 ? valores[idx - 1] : null;
+  const como = {
+    resultado: "Cada barra é o que o mês deu depois dos custos. Barra para cima: ganho. Barra para baixo: perda. O dinheiro que você colocou ou retirou não entra aqui.",
+    saldo: "Cada barra é quanto você tinha no último dia do mês. Ela sobe quando você coloca dinheiro ou quando a cota e o dólar sobem, e cai quando você retira ou quando eles caem.",
+    colocou: "Cada barra é o dinheiro que saiu do seu bolso naquele mês para comprar cotas, com os custos pagos junto. Mês sem barra: você não colocou nada.",
+    retirou: "Cada barra é o que você retirou naquele mês, já sem a tarifa de saída. Mês sem barra: nenhuma retirada.",
+    custos: "Cada barra é o que você pagou em taxas e tarifas naquele mês. Mês sem barra: nenhum custo.",
+    cota: "A linha mostra o preço de uma cota, em dólar, no fim de cada mês. Quando a linha sobe, as suas cotas valem mais.",
+    dolar: "A linha mostra quantos reais valia um dólar no fim de cada mês. Quando o dólar sobe, o seu saldo em reais sobe, mesmo que a cota fique parada.",
+  }[estado.serie];
+  const partes = [h("p", {}, h("strong", {}, S.rot + ". "), como)];
+  if (maior.v === menor.v) partes.push(h("p", {}, `Nestes 12 meses o valor é sempre ${S.fmt(maior.v)}.`));
+  else partes.push(h("p", {}, `O maior valor foi em ${nomeMes(maior.mes)} (${S.fmt(maior.v)}) e o menor em ${nomeMes(menor.mes)} (${S.fmt(menor.v)}).`));
+  const fmtDif = (v) => (estado.serie === "cota" ? fmtUSD(v) : estado.serie === "dolar" ? "R$ " + fmtCambio(v) : brl(v));
+  let nota = `Em ${nomeMes(atual.mes)}, o valor é ${S.fmt(atual.v)}`;
+  if (ant) {
+    const d = atual.v - ant.v;
+    nota += d === 0 ? `, igual ao mês anterior (${nomeMes(ant.mes)}).` : `, ${d > 0 ? "acima" : "abaixo"} do mês anterior (${nomeMes(ant.mes)}) em ${fmtDif(Math.abs(d))}.`;
+  } else nota += ". É o primeiro mês do extrato, então não há mês anterior para comparar.";
+  partes.push(h("p", {}, nota));
+  if (periodoMeses.length > 1) {
+    const vs = periodoMeses.map(S.v);
+    if (["resultado", "colocou", "retirou", "custos"].includes(estado.serie)) partes.push(h("p", {}, `Somando os ${periodoMeses.length} meses do período marcado no gráfico (até ${nomeMes(estado.mes)}), dá ${S.fmt(vs.reduce((a, b) => a + b, 0))}.`));
+    else partes.push(h("p", {}, `No período marcado (${nomeMes(periodoMeses[0].mes)} a ${nomeMes(estado.mes)}), o valor foi de ${S.fmt(vs[0])} para ${S.fmt(vs[vs.length - 1])}.`));
+  }
+  partes.push(h("p", { class: "pequeno suave" }, "Trocou o mês ou o gráfico? Toque em mim de novo e eu explico com os números novos."));
+  return partes;
 }
 
 function grafico(meses, chave, periodoMeses = []) {
@@ -602,6 +634,7 @@ function resultadoSimulacao(r) {
   const linhaP = (rot, v, classe = "") => h("tr", { class: classe }, h("th", { scope: "row" }, rot), h("td", {}, v));
   const partes = [
     h("p", { class: "resultado-grande", role: "status" }, `Você leva ${r.cotas} cotas.`),
+    linhaDoBoneco({ tipo: "dinheiro", rotulo: "Boneco do dinheiro: toque para saber se esta simulação está boa", convite: "Toque em mim: eu digo se esta simulação está boa e explico por quê.", conteudo: () => falaDoDinheiro(r), convida: true }),
     h("p", {}, r.sobraBRL > 0
       ? `De ${brl_(r.entrada.valorBRL)} enviados, ${brl_(r.valorCotasBRL)} viram cotas, ${brl_(r.custoEfetivoBRL)} são custos (taxa de entrada e tarifa) e ${brl_(r.sobraBRL)} ficam de sobra: não viram cota, mas também não são custo.`
       : `De ${brl_(r.entrada.valorBRL)} enviados, ${brl_(r.valorCotasBRL)} viram cotas e ${brl_(r.custoEfetivoBRL)} são custos (taxa de entrada e tarifa). Não sobra nada.`),
@@ -626,6 +659,24 @@ function resultadoSimulacao(r) {
   partes.push(h("p", { class: "pequeno suave" }, "Simulação com regras fictícias da demonstração (veja a lista em Confiança). Não é uma oferta nem recomendação."));
   partes.push(verNoExtrato(r));
   return h("div", {}, partes);
+}
+
+/** O que o boneco do dinheiro diz. A régua é só sobre CUSTO e SOBRA; não diz se o investimento vai render. */
+function falaDoDinheiro(r) {
+  const a = avaliarSimulacao(r);
+  const pct = (d) => fmtDecimosPct(d, { sinal: false });
+  const titulos = { bom: ["✓ Está boa: custo baixo.", "veredito bom"], medio: ["⚠ Dá para melhorar: custo médio.", "veredito medio"], alto: ["✗ Não está boa: custo alto.", "veredito alto"] }[a.nivel];
+  const partes = [h("p", { class: titulos[1] }, titulos[0]),
+    h("p", {}, `De ${brl(r.entrada.valorBRL)} enviados, ${brl(r.custoEfetivoBRL)} vão para custos (${pct(a.custoDecimos)}): a taxa de entrada e a tarifa fixa.`)];
+  if (r.sobraBRL > 0) partes.push(h("p", {}, a.sobraGrande
+    ? `Sobram ${brl(r.sobraBRL)} (${pct(a.sobraDecimos)}) que não completam uma cota e ficam de fora. É uma parte grande do que você enviou.`
+    : `Sobram ${brl(r.sobraBRL)} (${pct(a.sobraDecimos)}), que não completam uma cota. É pouco.`));
+  if (a.nivel !== "bom") {
+    partes.push(h("p", {}, "A tarifa fixa é a mesma para qualquer valor, por isso pesa mais quando o valor enviado é pequeno."));
+    if (a.comDobro) partes.push(h("p", {}, `Com o dobro (${brl(a.comDobro.valorBRL)}), o custo cairia para ${pct(a.comDobro.custoDecimos)} e você levaria ${a.comDobro.cotas} cotas.`));
+  }
+  partes.push(h("p", { class: "pequeno suave" }, `Minha régua nesta demonstração: custo até ${pct(REGUA.custoBomAte)} é baixo, até ${pct(REGUA.custoMedioAte)} é médio e acima disso é alto; sobra acima de ${pct(REGUA.sobraGrandeAcima)} também pede atenção. Eu avalio só o custo e o aproveitamento do dinheiro desta simulação. Não sei se o investimento vai render, e isto não é recomendação.`));
+  return partes;
 }
 
 /** Mostra onde foi cada centavo do valor enviado: o extrato tem cotas e custos; a sobra fica fora e não some. */
@@ -768,12 +819,19 @@ function paginaPrivacidade() {
 }
 
 // ---------- roteador ----------
+// Telas guardadas, fora da vista: Meu cofre, Privacidade e API continuam no código, mas só abrem em "modo extras"
+// (para quem desenvolve ou testa: abra qualquer endereço com ?extras=1; vale até fechar a aba). Para a pessoa que usa, não existem.
+const TELAS_EXTRAS = new Set(["cofre", "privacidade", "api"]);
+const extrasLigados = () => { try { return sessionStorage.getItem("saldo_extras") === "1"; } catch { return false; } };
 function rota() {
   const bruto = location.hash.replace(/^#\/?/, "");
-  const [nome, query = ""] = bruto.split("?");
+  const [nomeBruto, query = ""] = bruto.split("?");
   const q = new URLSearchParams(query);
+  if (q.get("extras") === "1") { try { sessionStorage.setItem("saldo_extras", "1"); } catch { /* sem armazenamento: segue sem extras */ } }
+  let nome = nomeBruto;
+  if (TELAS_EXTRAS.has(nome) && !extrasLigados()) { nome = "inicio"; history.replaceState(null, "", "#/inicio"); }
   if (q.get("perfil") && D?.perfis.some((p) => p.id === q.get("perfil"))) { estado.perfil = q.get("perfil"); estado.pediuMeuFechado = false; }
-  else if (q.get("perfil") === "meu") estado.pediuMeuFechado = true; // link para o extrato privado, mas o cofre está fechado
+  else if (q.get("perfil") === "meu") estado.pediuMeuFechado = extrasLigados(); // link para o extrato privado, mas o cofre está fechado
   if (q.get("mes") && /^\d{4}-\d{2}$/.test(q.get("mes"))) estado.mes = q.get("mes");
   if (q.get("serie") && Object.hasOwn(SERIES, q.get("serie"))) estado.serie = q.get("serie");
   if (["mes", "tri", "ano"].includes(q.get("periodo"))) estado.periodo = q.get("periodo");

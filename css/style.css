@@ -65,8 +65,7 @@ select, input[type="text"], input[type="password"], input[type="file"], textarea
 .positivo { color: var(--positivo); }
 .negativo { color: var(--negativo); }
 .ajuda-btn { flex: none; width: 44px; height: 44px; margin: -10px -10px -10px 0; border: 0; background: transparent; cursor: pointer; border-radius: 50%; padding: 0; display: inline-flex; align-items: center; justify-content: center; }
-.ajuda-btn::before { content: "?"; display: inline-flex; align-items: center; justify-content: center; width: 26px; height: 26px; border-radius: 50%; border: 2px solid var(--marca); color: var(--marca); font-weight: 700; font-size: .95rem; background: var(--papel); }
-.ajuda-btn[aria-expanded="true"]::before { background: var(--marca); color: #fff; }
+.ajuda-btn .boneco { width: 34px; height: 38px; }
 .ajuda-painel { margin-top: .5rem; padding: .6rem .8rem; background: #eef5f6; border-left: 4px solid var(--marca); border-radius: 4px; font-size: .88rem; }
 .ajuda-painel[hidden] { display: none; }
 
@@ -169,7 +168,6 @@ pre.codigo { white-space: pre-wrap; word-break: break-all; }
   .ajuda-painel, tbody tr.destaque, .segmentos label:has(input:checked) { background: var(--realce); }
   thead th, code { background: #26313c; }
   .selo-ok { background: var(--ok-fundo); color: var(--positivo); }
-  .ajuda-btn[aria-expanded="true"]::before { color: #0b1217; }
   .grafico .eixo { stroke: #6f7c8a; }
   .grafico .barra-pos { fill: #4fbf92; }
   .grafico .barra-neg { fill: #f08a5d; }
@@ -285,4 +283,75 @@ table.mercado td { text-align: right; font-variant-numeric: tabular-nums; }
   .escolha { gap: .4rem; }
   .escolha label { padding: 0 .7rem 0 .3rem; gap: .4rem; font-size: .95rem; }
   .avatar { width: 2rem; height: 2rem; font-size: .95rem; }
+}
+
+/* ---- Bonequinhos: desenhos em SVG, falas no fluxo da página (nunca flutuam sobre outro conteúdo) ---- */
+.boneco { display: block; overflow: visible; }
+.boneco .massa { stroke: #aab4bf; stroke-width: 1; }
+.boneco .sombra { fill: #000; opacity: .13; }
+.boneco .olho { fill: #26313b; }
+.boneco .boca { stroke: #26313b; stroke-width: 1.5; stroke-linecap: round; }
+.boneco .boca-aberta { fill: #26313b; display: none; }
+.boneco.fala .boca-fechada { display: none; }
+.boneco.fala .boca-aberta { display: inline; }
+.boneco .braco-borda { stroke: #aab4bf; stroke-width: 8.6; stroke-linecap: round; stroke-linejoin: round; }
+.boneco .braco-miolo { stroke: #f1f3f6; stroke-width: 6.6; stroke-linecap: round; stroke-linejoin: round; }
+.boneco .interroga { fill: #d93025; font: 800 24px system-ui, sans-serif; }
+.boneco .gravata { fill: #1d2733; }
+.boneco .prancheta { fill: #fff; stroke: #aab4bf; stroke-width: 1; }
+.boneco .barra { fill: #cfd6dd; stroke: #aab4bf; stroke-width: .8; }
+.boneco .barra.verde { fill: #2f9e57; stroke: #1f7a40; }
+.boneco .seta polyline { stroke: #d93025; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
+.boneco .seta polygon { fill: #d93025; }
+.boneco .ouro { stroke: #a37622; stroke-width: 1; }
+.boneco .moeda-peito { fill: #e8b93a; stroke: #a37622; stroke-width: 1; }
+.boneco .cifrao { fill: #7a4f00; font: 800 11px system-ui, sans-serif; }
+.boneco .cifrao.grande { font-size: 15px; }
+.boneco .corpo, .boneco .olho, .boneco .interroga, .boneco .braco, .boneco .barras, .boneco .saco, .boneco .moedas { transform-box: fill-box; transform-origin: center; }
+.boneco .braco.acena, .boneco .braco.pensa { transform-origin: 0% 0%; }
+.boneco .barras { transform-origin: 50% 100%; }
+
+.boneco-btn { cursor: pointer; }
+.boneco-btn:hover .boneco, .boneco-btn:focus-visible .boneco { transform: scale(1.07); }
+.boneco-btn.grande { flex: none; display: grid; place-items: center; width: 4.4rem; min-height: 5.2rem; padding: .1rem; border: 2px solid var(--linha); border-radius: 16px; background: var(--papel); color: inherit; }
+.boneco-btn.grande[aria-expanded="true"] { border-color: var(--marca); background: var(--realce); }
+.boneco-btn.grande .boneco { width: 3.6rem; height: 4rem; }
+
+.fala-bloco { margin: .8rem 0; max-width: 42rem; }
+.fala-linha { display: flex; flex-wrap: wrap; align-items: center; gap: .6rem .8rem; }
+.fala-convite { margin: 0; flex: 1 1 9rem; min-width: 0; overflow-wrap: anywhere; font-weight: 600; color: var(--marca); }
+.balao { position: relative; margin-top: .9rem; padding: .7rem .95rem; background: var(--papel); border: 2px solid var(--marca); border-radius: 14px; font-size: .95rem; }
+.balao::before { content: ""; position: absolute; top: -.62rem; left: 1.9rem; width: 1rem; height: 1rem; background: var(--papel); border-left: 2px solid var(--marca); border-top: 2px solid var(--marca); transform: rotate(45deg); }
+.balao[hidden] { display: none; }
+.balao p { margin: .45rem 0; }
+.veredito { font-weight: 800; font-size: 1.05rem; }
+.veredito.bom { color: var(--positivo); }
+.veredito.medio { color: #7a5200; }
+.veredito.alto { color: var(--negativo); }
+
+@media (prefers-reduced-motion: no-preference) {
+  .boneco .corpo { animation: respira 4.2s ease-in-out infinite; }
+  .boneco .olho { animation: pisca 5.5s infinite; }
+  .boneco .interroga { animation: balanca 2.6s ease-in-out infinite; }
+  .boneco.fala .braco.acena { animation: acena .55s ease-in-out 3; }
+  .boneco.fala .braco.pensa { animation: coca .5s ease-in-out 3; }
+  .boneco.fala .barras { animation: cresce .9s ease-out; }
+  .boneco.fala .saco, .boneco.fala .moedas { animation: sacode .5s ease-in-out 2; }
+  .boneco.convida { animation: convida 1.3s ease-in-out 2; }
+  .boneco { transition: transform .15s; }
+  .balao:not([hidden]) { animation: surge .22s ease-out; }
+  @keyframes respira { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
+  @keyframes pisca { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
+  @keyframes balanca { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
+  @keyframes acena { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-24deg); } }
+  @keyframes coca { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(8deg); } }
+  @keyframes cresce { from { transform: scaleY(.1); } to { transform: scaleY(1); } }
+  @keyframes sacode { 0%, 100% { transform: rotate(0); } 33% { transform: rotate(-5deg); } 66% { transform: rotate(5deg); } }
+  @keyframes convida { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-7px); } 70% { transform: translateY(0); } }
+  @keyframes surge { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+}
+@media (max-width: 30rem) {
+  .boneco-btn.grande { width: 3.8rem; min-height: 4.6rem; }
+  .boneco-btn.grande .boneco { width: 3.1rem; height: 3.5rem; }
+  .fala-linha { gap: .6rem; }
 }
