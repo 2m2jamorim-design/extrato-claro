@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   lerMovimentos, lerCotacoes, lerCSV, calcularExtrato, validarLivro, gerarFrases, verificarRastro, idsConhecidosDe,
-  simular, reciboParaLinhas, fmtBRL, fmtCentavosBRL, decimalParaInteiro, arredondarCentavos,
+  simular, reciboParaLinhas, composicaoSaldo, frasesComposicao, fmtBRL, fmtCentavosBRL, decimalParaInteiro, arredondarCentavos,
 } from "../src/engine.js";
 
 const ler = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
@@ -191,4 +191,22 @@ test("formatação e arredondamento", () => {
   assert.equal(decimalParaInteiro("10.5", 2), 1050);
   assert.ok(Number.isNaN(decimalParaInteiro("10.555", 2)));
   assert.ok(Number.isNaN(decimalParaInteiro("abc", 2)));
+});
+
+test("análise acumulada: o saldo final = inicial + colocou − retirou + ativo + câmbio − custos, exato, nos 3 perfis", () => {
+  for (const p of PERFIS) {
+    const meses = calcularExtrato(doPerfil(p), cotacoes).meses;
+    const c = composicaoSaldo(meses);
+    assert.equal(c.ok, true, p);
+    assert.equal(c.saldoInicial + c.totais.entradas - c.totais.saidas + c.totais.ativo + c.totais.cambio - c.totais.custos, c.saldoFinal, p);
+    assert.equal(c.serie.length, 12);
+    assert.equal(c.serie[11].resultado, c.totais.resultado);
+    const e = c.exibicao;
+    assert.equal(e.saldoInicial + e.entradas - e.saidas + e.ativo + e.cambio - e.custos + e.ajuste, e.saldoFinal);
+    assert.ok(Math.abs(e.ajuste) <= 6);
+    assert.equal(frasesComposicao(c).length, 2);
+  }
+  const carla = composicaoSaldo(calcularExtrato(doPerfil("carla"), cotacoes).meses);
+  assert.ok(carla.totais.saidas > 0, "carla fez resgates");
+  assert.equal(composicaoSaldo([]).ok, false);
 });

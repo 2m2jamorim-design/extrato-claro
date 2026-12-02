@@ -2,27 +2,16 @@
 // Nada é escrito com innerHTML: todo texto entra por textContent (regra do estudo de segurança).
 import {
   lerCotacoes, lerMovimentos, validarLivro, calcularExtrato, gerarFrases, verificarRastro, idsConhecidosDe,
-  simular, reciboParaLinhas, PARAMETROS_PADRAO, decimalParaInteiro,
+  simular, reciboParaLinhas, composicaoSaldo, frasesComposicao, PARAMETROS_PADRAO, decimalParaInteiro,
   fmtCentavosBRL, fmtUSD, fmtCambio, nomeMes, exportarCSV, COLUNAS_MOVIMENTOS,
 } from "./engine.js";
+
+import { h } from "./dom.js";
+import { iniciarCofre, paginaCofre, cofreAberto } from "./cofre.js";
 
 const NS = "http://www.w3.org/2000/svg";
 const principal = document.getElementById("principal");
 
-function h(tag, attrs = {}, ...filhos) {
-  const el = document.createElement(tag);
-  for (const [k, v] of Object.entries(attrs || {})) {
-    if (v == null || v === false) continue;
-    if (k === "class") el.className = v;
-    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
-    else el.setAttribute(k, v === true ? "" : v);
-  }
-  for (const f of filhos.flat(Infinity)) {
-    if (f == null || f === false) continue;
-    el.append(f.nodeType ? f : document.createTextNode(String(f)));
-  }
-  return el;
-}
 function s(tag, attrs = {}, ...filhos) {
   const el = document.createElementNS(NS, tag);
   for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
@@ -51,6 +40,27 @@ async function carregar() {
   if (valid.ok) for (const p of perfis.perfis) extratos[p.id] = calcularExtrato(movimentos.filter((l) => l.perfil === p.id), cotacoes);
   D = { csvCot, csvMov, cotacoes, movimentos, glossario, perfis: perfis.perfis, regras, valid, extratos, conhecidos: idsConhecidosDe(movimentos, cotacoes) };
   estado.carregado = true;
+}
+
+// ---------- dados privados do cofre (só em memória, enquanto o cofre está aberto) ----------
+function registrarPrivado(linhas) {
+  limparPrivado();
+  if (!linhas.length) return;
+  D.perfis.push({ id: "meu", nome: "Meu cofre", descricao: "seus movimentos privados, calculados só neste aparelho", privado: true });
+  D.movimentos.push(...linhas);
+  D.extratos.meu = calcularExtrato(linhas, D.cotacoes);
+  D.conhecidos = idsConhecidosDe(D.movimentos, D.cotacoes);
+  renderizar();
+}
+function limparPrivado() {
+  if (!D) return;
+  const tinha = D.perfis.some((p) => p.privado);
+  D.perfis = D.perfis.filter((p) => !p.privado);
+  D.movimentos = D.movimentos.filter((l) => l.perfil !== "meu");
+  delete D.extratos.meu;
+  D.conhecidos = idsConhecidosDe(D.movimentos, D.cotacoes);
+  if (estado.perfil === "meu") { estado.perfil = "ana"; if (location.hash.includes("perfil=meu")) history.replaceState(null, "", "#/extrato"); }
+  if (tinha) renderizar();
 }
 
 // ---------- componentes ----------
@@ -137,7 +147,7 @@ function paginaExtrato() {
       h("div", {}, h("label", { for: "sel-mes" }, "Mês"), selMes)));
   if (!r.ok) return h("div", {}, topo, h("div", { class: "caixa-erro", role: "alert" }, h("strong", {}, "Não foi possível calcular. "), r.erro));
   const m = r.meses.find((x) => x.mes === estado.mes);
-  return h("div", {}, topo, blocoCinco(m), blocoReconciliacao(m), blocoFrases(m), blocoGrafico(r.meses), blocoTabela(r.meses), blocoConta(m), blocoLinhas(m), blocoExportar(r.meses));
+  return h("div", {}, topo, blocoCinco(m), blocoReconciliacao(m), blocoFrases(m), blocoGrafico(r.meses), blocoComposicao(r.meses), blocoTabela(r.meses), blocoConta(m), blocoLinhas(m), blocoExportar(r.meses));
 }
 
 function blocoCinco(m) {
@@ -223,6 +233,46 @@ function grafico(meses, tipo) {
     if (i === 0 || m.mes.endsWith("-01")) g.append(s("text", { x: x + w / 2, y: A - 7, "text-anchor": "middle" }, m.mes.slice(0, 4)));
   });
   return g;
+}
+
+function blocoComposicao(meses) {
+  const c = composicaoSaldo(meses);
+  if (!c.ok) return h("section", {}, h("h2", {}, "De onde vem o seu saldo?"), h("div", { class: "caixa-erro", role: "alert" }, c.erro));
+  const e = c.exibicao;
+  const itens = [
+    { nome: "Você já tinha", v: e.saldoInicial, tipo: "total" },
+    { nome: "Você colocou", v: e.entradas, tipo: "mais" },
+    { nome: "Você retirou", v: -e.saidas, tipo: "menos" },
+    { nome: "A cota mexeu", v: e.ativo, tipo: e.ativo < 0 ? "menos" : "mais" },
+    { nome: "O dólar mexeu", v: e.cambio, tipo: e.cambio < 0 ? "menos" : "mais" },
+    { nome: "Custos", v: -e.custos, tipo: "menos" },
+  ];
+  if (e.ajuste !== 0) itens.push({ nome: "Ajuste de arredondamento", v: e.ajuste, tipo: e.ajuste < 0 ? "menos" : "mais" });
+  itens.push({ nome: "Saldo final", v: e.saldoFinal, tipo: "total" });
+  // posições acumuladas (cascata)
+  let acum = 0; const pos = itens.map((it) => { const ini = it.tipo === "total" ? 0 : acum; const fim = it.tipo === "total" ? it.v : acum + it.v; if (it.tipo !== "total") acum = fim; else acum = it.v; return { ...it, ini, fim }; });
+  const max = Math.max(0, ...pos.flatMap((p) => [p.ini, p.fim])), min = Math.min(0, ...pos.flatMap((p) => [p.ini, p.fim]));
+  const faixa = max - min || 1;
+  const L = 720, linhaH = 34, mE = 150, mD = 110, A = pos.length * linhaH + 12;
+  const x = (v) => mE + ((v - min) / faixa) * (L - mE - mD);
+  const g = s("svg", { class: "grafico", viewBox: `0 0 ${L} ${A}`, role: "img", "aria-label": `Como o saldo de ${brl(e.saldoFinal)} se formou entre ${nomeMes(c.primeiroMes)} e ${nomeMes(c.ultimoMes)}. Os valores exatos estão na lista abaixo.` });
+  g.append(s("title", {}, "De onde vem o seu saldo"));
+  g.append(s("line", { class: "eixo", x1: x(0), x2: x(0), y1: 4, y2: A - 4 }));
+  pos.forEach((p, i) => {
+    const y = 6 + i * linhaH, a = Math.min(x(p.ini), x(p.fim)), w = Math.max(Math.abs(x(p.fim) - x(p.ini)), 2);
+    g.append(s("text", { x: mE - 8, y: y + 17, "text-anchor": "end" }, p.nome));
+    g.append(s("rect", { class: p.tipo === "total" ? "barra-neutra" : p.tipo === "mais" ? "barra-pos" : "barra-neg", x: a, y, width: w, height: 22 }, s("title", {}, `${p.nome}: ${brl(p.v, { sinal: p.tipo !== "total" })}`)));
+    g.append(s("text", { x: Math.max(x(p.ini), x(p.fim)) + 6, y: y + 17 }, brl(p.v, { sinal: p.tipo !== "total" })));
+  });
+  const frases = frasesComposicao(c);
+  return h("section", { "aria-labelledby": "h-comp" },
+    h("h2", { id: "h-comp" }, "De onde vem o seu saldo?"),
+    h("p", { class: "suave" }, `Somando os ${meses.length} meses (${nomeMes(c.primeiroMes)} a ${nomeMes(c.ultimoMes)}), do saldo que você tinha ao saldo de hoje.`),
+    g,
+    h("ul", { class: "frases" }, frases.map((f) => h("li", {}, f.texto))),
+    h("table", { class: "recon" }, h("caption", {}, "Mesmos números, em ordem"),
+      h("tbody", {}, pos.map((p) => h("tr", { class: p.tipo === "total" && p.nome === "Saldo final" ? "total" : "" }, h("td", {}, p.nome), h("td", { class: p.tipo === "total" ? "" : sinalClasse(p.v) }, brl(p.v, { sinal: p.tipo !== "total" })))))),
+    h("p", { class: "selo-ok", role: "status" }, "✓ A soma fecha ao centavo"));
 }
 
 function blocoTabela(meses) {
@@ -391,7 +441,7 @@ async function impressao(texto) {
 function paginaConfianca() {
   const filhos = [];
   let fechamentos = 0, total = 0, frasesOk = 0, frasesTotal = 0;
-  for (const p of D.perfis) {
+  for (const p of D.perfis.filter((x) => !x.privado)) {
     const r = D.extratos[p.id];
     if (!r || !r.ok) continue;
     for (const m of r.meses) {
@@ -450,6 +500,46 @@ function paginaAPI() {
     h("p", { class: "pequeno suave" }, "Detalhes em CONTRIBUTING.md e AI_USE.md, no repositório."));
 }
 
+// ---------- privacidade ----------
+function paginaPrivacidade() {
+  const recursos = h("ul", { class: "lista-api", id: "lista-recursos" });
+  const mostrar = h("button", { type: "button", class: "botao claro" }, "Mostrar o que esta página pediu à rede");
+  mostrar.addEventListener("click", () => {
+    const itens = performance.getEntriesByType("resource").map((r) => r.name).filter((n) => !n.startsWith("data:"));
+    const fora = itens.filter((n) => new URL(n, location.href).origin !== location.origin);
+    recursos.replaceChildren(h("li", {}, `${itens.length} arquivos pedidos desde que a página abriu; ${fora.length} de outros endereços.`), ...itens.map((n) => h("li", {}, h("code", {}, n.replace(location.origin, "")))));
+  });
+  const linha = (a, b, c) => h("tr", {}, h("td", {}, a), h("td", {}, b), h("td", {}, c));
+  return h("div", {},
+    h("h1", {}, "Privacidade: o que o proprietário do sistema vê"),
+    h("p", { class: "suave" }, "Em resumo: o proprietário entrega o site e os dados públicos (cotações, regras, o glossário). Os seus movimentos nunca chegam a ele, porque o site não tem servidor que os receba. Eles ficam cifrados no seu aparelho."),
+    h("div", { class: "rolagem" }, h("table", { class: "priv" }, h("caption", {}, "Quem vê o quê"),
+      h("thead", {}, h("tr", {}, ["Informação", "Proprietário do sistema", "Você (e seus aparelhos autorizados)"].map((c) => h("th", { scope: "col" }, c)))),
+      h("tbody", {},
+        linha("Cotações, regras, glossário, exemplos fictícios", "Vê (é público)", "Vê"),
+        linha("Seus movimentos, saldos e extrato", "Não vê. Não recebe nem guarda.", "Vê, cifrados no aparelho"),
+        linha("Sua senha mestra e seus códigos", "Não vê. Não existe cópia.", "Só você conhece"),
+        linha("Quais aparelhos você autorizou", "Não vê", "Vê, no histórico cifrado do cofre"),
+        linha("Quantas pessoas usam o sistema", "Não vê (sem cadastro e sem contador)", "—")))),
+    h("h2", {}, "Como isso é garantido"),
+    h("ul", {},
+      h("li", {}, h("strong", {}, "Sem servidor de dados. "), "O site é um conjunto de arquivos. Não há banco de dados, cadastro, login central nem telemetria."),
+      h("li", {}, h("strong", {}, "A política de segurança do navegador (CSP) só permite falar com o próprio endereço do site. "), "Mesmo que algum código tentasse enviar dados para fora, o navegador bloquearia. Os testes automáticos conferem que nenhum envio acontece ao usar o cofre."),
+      h("li", {}, h("strong", {}, "Cifra no aparelho. "), "AES-256-GCM, com a chave protegida pela sua senha mestra (PBKDF2-SHA256, 600.000 voltas) e pelo código de recuperação."),
+      h("li", {}, h("strong", {}, "Aparelho novo precisa de autorização do master. "), "Pedido com código de conferência, confirmação por senha mestra e a chave do cofre cifrada só para aquele aparelho."),
+      h("li", {}, h("strong", {}, "Sem chave mestra do fornecedor. "), "Por isso, se você perder a senha e o código de recuperação, ninguém recupera os dados.")),
+    h("h2", {}, "Limites, ditos com clareza"),
+    h("ul", {},
+      h("li", {}, "Sem servidor, não dá para derrubar um aparelho à distância. Revogar troca a chave do cofre, mas o aparelho revogado continua com a cópia que já tinha."),
+      h("li", {}, "Validade de convite e limite de tentativas são conferidos no próprio aparelho. Contra quem copia o arquivo cifrado, o que protege é a força da senha."),
+      h("li", {}, "Se o aparelho estiver com vírus, ou outra pessoa o usar com o cofre aberto, os dados ficam expostos. Por isso há bloqueio automático."),
+      h("li", {}, "Esta é uma demonstração para o hackathon e não passou por auditoria independente.")),
+    h("h2", {}, "Confira você mesmo"),
+    h("p", {}, "Abra a aba “Rede” das ferramentas do navegador (F12) e use o cofre: você verá só arquivos do próprio site sendo lidos, nenhum envio. Ou use o botão abaixo."),
+    mostrar, recursos,
+    h("p", { class: "pequeno suave" }, cofreAberto() ? "O seu cofre está aberto neste aparelho agora." : "Nenhum cofre está aberto neste aparelho agora."));
+}
+
 // ---------- roteador ----------
 function rota() {
   const bruto = location.hash.replace(/^#\/?/, "");
@@ -463,12 +553,12 @@ function rota() {
 function renderizar() {
   if (!estado.carregado) return;
   const nome = rota();
-  const paginas = { inicio: paginaInicio, extrato: paginaExtrato, simule: paginaSimule, confianca: paginaConfianca, api: paginaAPI };
+  const paginas = { inicio: paginaInicio, extrato: paginaExtrato, simule: paginaSimule, cofre: paginaCofre, privacidade: paginaPrivacidade, confianca: paginaConfianca, api: paginaAPI };
   const pagina = paginas[nome] || paginaInicio;
   document.querySelectorAll(".topo nav a").forEach((a) => (a.dataset.rota === (paginas[nome] ? nome : "inicio") ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   const foco = document.activeElement?.id;
   principal.replaceChildren(pagina());
-  document.title = `${{ inicio: "Início", extrato: "Meu extrato", simule: "Simule", confianca: "Confiança", api: "API" }[paginas[nome] ? nome : "inicio"]} — Extrato Claro`;
+  document.title = `${{ inicio: "Início", extrato: "Meu extrato", simule: "Simule", cofre: "Meu cofre", privacidade: "Privacidade", confianca: "Confiança", api: "API" }[paginas[nome] ? nome : "inicio"]} — Extrato Claro`;
   if (foco) document.getElementById(foco)?.focus();
 }
 
@@ -480,7 +570,7 @@ window.addEventListener("hashchange", () => {
   ultimaRota = nome;
 });
 
-carregar().then(() => { ultimaRota = rota(); renderizar(); }).catch((e) => {
+carregar().then(() => iniciarCofre({ D, renderizar, registrarPrivado, limparPrivado })).then(() => { ultimaRota = rota(); renderizar(); }).catch((e) => {
   principal.replaceChildren(h("div", { class: "caixa-erro", role: "alert" }, h("strong", {}, "Não foi possível carregar os dados. "), "Abra este site por um endereço web (não direto do arquivo). Detalhe técnico: " + e.message));
 });
 

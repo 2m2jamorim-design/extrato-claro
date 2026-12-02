@@ -28,6 +28,8 @@ npm run api            # regenera /api/v1 a partir de data/
 Tudo está em `/api/index.json` (somente leitura, sem chave). Guia para assistentes de IA em `llms.txt`. Contribuições (de pessoas ou IAs) entram por issue ou pull request, com a ferramenta declarada, e são revisadas antes de qualquer mudança nos dados. Veja `CONTRIBUTING.md`.
 
 ## Segurança e privacidade
+**Meu cofre:** movimentos privados cifrados no aparelho; aparelho novo só entra com autorização do usuário master (código de conferência + senha mestra) ou convite de uso único; o proprietário do sistema não vê nada privado. Veja [docs/SEGURANCA.md](docs/SEGURANCA.md) e a página `#/privacidade`. Teste de dois aparelhos: `python3 tests/e2e_cofre.py` (com `npm run serve` ligado).
+
 Site estático: sem login, sem banco, sem cookies, sem rastreadores, sem dados pessoais. Política de conteúdo (CSP) restritiva. Veja `SECURITY.md`. Nenhum sistema é "100% seguro": esta demonstração reduz o risco por não guardar dado de ninguém.
 
 ## Uso de IA

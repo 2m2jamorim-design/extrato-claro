@@ -301,6 +301,48 @@ export function idsConhecidosDe(linhas, cotacoes) {
   return new Set([...linhas.map((l) => l.id), ...cotacoes.map((c) => c.id)]);
 }
 
+
+// ---------- análise acumulada: de onde vem o saldo ----------
+/**
+ * Composição do saldo final ao longo de todo o período (exata em u).
+ * saldo final = saldo inicial + colocou − retirou + ativo + câmbio − custos
+ */
+export function composicaoSaldo(meses) {
+  if (!meses || !meses.length) return { ok: false, erro: "Não foi possível calcular: não há meses." };
+  const t = { entradas: 0, saidas: 0, custos: 0, ativo: 0, cambio: 0, resultado: 0 };
+  const serie = [];
+  let melhor = null, pior = null;
+  for (const m of meses) {
+    t.entradas += m.entradas; t.saidas += m.saidas; t.custos += m.custos;
+    t.ativo += m.efeitoAtivo; t.cambio += m.efeitoCambio; t.resultado += m.resultadoLiquido;
+    serie.push({ mes: m.mes, entradas: t.entradas, saidas: t.saidas, custos: t.custos, ativo: t.ativo, cambio: t.cambio, resultado: t.resultado, saldoFinal: m.saldoFinal });
+    if (!melhor || m.resultadoLiquido > melhor.resultadoLiquido) melhor = m;
+    if (!pior || m.resultadoLiquido < pior.resultadoLiquido) pior = m;
+  }
+  const saldoInicial = meses[0].saldoInicial;
+  const saldoFinal = meses[meses.length - 1].saldoFinal;
+  const fecha = saldoInicial + t.entradas - t.saidas + t.resultado === saldoFinal && t.ativo + t.cambio - t.custos === t.resultado;
+  const c = arredondarCentavos;
+  const e = { saldoInicial: c(saldoInicial), entradas: c(t.entradas), saidas: c(t.saidas), ativo: c(t.ativo), cambio: c(t.cambio), custos: c(t.custos), saldoFinal: c(saldoFinal) };
+  e.ajuste = e.saldoFinal - (e.saldoInicial + e.entradas - e.saidas + e.ativo + e.cambio - e.custos);
+  return {
+    ok: fecha, erro: fecha ? undefined : "Não foi possível calcular: a composição do saldo não fecha.",
+    primeiroMes: meses[0].mes, ultimoMes: meses[meses.length - 1].mes,
+    saldoInicial, saldoFinal, totais: t, serie, exibicao: e,
+    melhorMes: { mes: melhor.mes, valor: c(melhor.resultadoLiquido) }, piorMes: { mes: pior.mes, valor: c(pior.resultadoLiquido) },
+  };
+}
+
+/** Frases da composição, cada uma com os meses de origem. */
+export function frasesComposicao(comp) {
+  const e = comp.exibicao;
+  const meses = `${comp.primeiroMes} a ${comp.ultimoMes}`;
+  return [
+    { texto: `Seu saldo de ${fmtCentavosBRL(e.saldoFinal)} em ${nomeMes(comp.ultimoMes)} tem cinco origens: ${fmtCentavosBRL(e.saldoInicial)} que você já tinha, ${fmtCentavosBRL(e.entradas)} que você colocou, ${fmtCentavosBRL(e.saidas)} retirados, ${fmtCentavosBRL(e.ativo + e.cambio, { sinal: true })} de efeito da cota e do dólar e ${fmtCentavosBRL(e.custos)} de custos.`, meses },
+    { texto: `O melhor mês foi ${nomeMes(comp.melhorMes.mes)} (${fmtCentavosBRL(comp.melhorMes.valor, { sinal: true })}) e o pior foi ${nomeMes(comp.piorMes.mes)} (${fmtCentavosBRL(comp.piorMes.valor, { sinal: true })}).`, meses },
+  ];
+}
+
 // ---------- simulador (Desafio 2) ----------
 export const PARAMETROS_PADRAO = { descontoBp: 100, margemBp: 200, tarifaUsd: 1000, precoCota: 1000 };
 
