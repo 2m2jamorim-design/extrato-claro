@@ -205,3 +205,11 @@ select, textarea, input[type="file"] { max-width: 100%; }
 
 /* O atributo hidden precisa vencer regras de display (grade, flex) para o campo avançado sumir de verdade no modo Fácil. */
 [hidden] { display: none !important; }
+
+/* Celular pequeno: cabeçalho mais baixo para a resposta aparecer na primeira tela (achado dos testes com pessoas reais). */
+@media (max-width: 30rem) {
+  .faixa { font-size: .78rem; padding: .25rem .6rem; }
+  .topo { padding: .35rem .7rem; gap: .1rem .6rem; }
+  .topo nav a { padding: 0 .55rem; min-height: 44px; }
+  .heroi { padding-top: .6rem; }
+}

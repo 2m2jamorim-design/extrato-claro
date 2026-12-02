@@ -370,6 +370,22 @@ export async function redefinirComRecuperacao(estado, codigoRecuperacao, senhaNo
 }
 
 /**
+ * Gera um código de recuperação novo (o antigo deixa de abrir o cofre neste aparelho). Serve para quem fechou a página
+ * antes de anotar o código, ou perdeu o papel. Só o aparelho principal, e a tela pede a senha mestra antes.
+ */
+export async function novoCodigoRecuperacao(estado, sessao, { iter = KDF_ITER } = {}) {
+  if (sessao.papel !== "master") throw new ErroCofre("permissao", "Só o aparelho principal gera um novo código de recuperação.");
+  iter = limitarIter(iter);
+  const vkRaw = new Uint8Array(await S.exportKey("raw", sessao.vk));
+  const novoCodigo = gerarCodigo(20);
+  const saltR = rand(16), kekR = await derivarKek(normalizarCodigo(novoCodigo), saltR, iter);
+  const recEnv = { salt: aB64(saltR), iter, ...(await cifrar(kekR, vkRaw, `v1:${estado.vaultId}:vk:rec`)) };
+  registrar(sessao, "Código de recuperação renovado");
+  const novo = await salvar({ ...estado, recEnv }, sessao);
+  return { estado: novo, codigoRecuperacao: novoCodigo };
+}
+
+/**
  * Revogar = girar a chave do cofre. O aparelho revogado perde o acesso aos dados NOVOS (a cópia antiga que ele já
  * tinha continua com ele: não há como apagar à distância). Os demais aparelhos precisam ser autorizados de novo.
  */

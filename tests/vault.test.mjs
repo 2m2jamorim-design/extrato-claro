@@ -250,3 +250,14 @@ test("duas abas do mesmo aparelho: a segunda a gravar incorpora o que a primeira
   await assert.rejects(() => V.reconciliar(abaB.estado, abaB.sessao, rev.estado), (e) => e.codigo === "outra_aba");
   void aceito;
 });
+
+test("novo código de recuperação: o novo abre, o antigo deixa de abrir, só o principal gera", async () => {
+  const IT2 = 1000;
+  const { estado, sessao, codigoRecuperacao } = await V.criarCofre({ senha: "minha frase longa e secreta 2026", iter: IT2, nomeAparelho: "PC" });
+  const r = await V.novoCodigoRecuperacao(estado, sessao, { iter: IT2 });
+  assert.notEqual(r.codigoRecuperacao, codigoRecuperacao);
+  await assert.rejects(() => V.desbloquear(r.estado, codigoRecuperacao, { tipo: "recuperacao" }), (e) => e.codigo === "senha_errada");
+  const ok = await V.desbloquear(r.estado, r.codigoRecuperacao, { tipo: "recuperacao" });
+  assert.ok(ok.sessao.vk);
+  await assert.rejects(() => V.novoCodigoRecuperacao(r.estado, { ...sessao, papel: "aparelho" }), (e) => e.codigo === "permissao");
+});

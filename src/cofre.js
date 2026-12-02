@@ -299,7 +299,7 @@ function telaBloqueada() {
 function telaRecuperacao() {
   return h("section", { class: "passo destaque-passo" },
     h("h2", {}, "Anote seu código de recuperação"),
-    h("p", {}, "Este código aparece só agora. Ele abre o cofre se você esquecer a senha. Anote no papel e guarde longe do computador. Não tire foto, não mande por mensagem."),
+    h("p", {}, "Este código aparece só agora. Ele abre o cofre se você esquecer a senha. Anote no papel e guarde longe do computador. Não tire foto, não mande por mensagem. Se esta página fechar antes de você anotar, não se preocupe: em Segurança dá para gerar um código novo."),
     h("p", { class: "codigo-grande", id: "cod-rec" }, S.recuperacaoNova),
     h("p", { class: "pequeno suave" }, "Se você perder a senha E este código, ninguém recupera seus dados: o fornecedor do sistema não tem chave nenhuma."),
     h("p", { class: "aviso" }, h("strong", {}, "O código sozinho não basta. "), "Se este aparelho for apagado, o código precisa de uma cópia do cofre para abrir. Em seguida, vá em Segurança → Backup completo e guarde o backup em outro lugar (outro aparelho, nuvem pessoal ou pen drive). Refaça o backup depois de trocar senha ou revogar um aparelho."),
@@ -378,7 +378,12 @@ function vMovimentos() {
       const data = normalizarData(val("m-data"));
       if (!data) return dizer("erro", "Não entendi a data. Escreva como 15/06/2025 ou 2025-06-15.");
       const r = { id: prox, perfil: "meu", data, tipo: val("m-tipo"), quantidade: normalizarNumero(val("m-qtd")), preco_unitario: normalizarNumero(val("m-preco")), moeda: "USD", cambio_aplicado: normalizarNumero(val("m-cambio")), tarifa: normalizarNumero(val("m-tarifa")) };
-      for (const [c, nome] of [["quantidade", "as cotas"], ["preco_unitario", "o preço"], ["cambio_aplicado", "o câmbio"], ["tarifa", "a tarifa"]]) if (!/^\d+(\.\d{1,2})?$/.test(r[c]) || (c === "quantidade" && !/^\d+$/.test(r[c]))) return dizer("erro", c === "quantidade" ? "As cotas precisam ser um número inteiro, como 10." : `Confira ${nome}: use só números, com até 2 casas depois da vírgula.`);
+      for (const [c, nome, campo] of [["quantidade", "as cotas", "m-qtd"], ["preco_unitario", "o preço", "m-preco"], ["cambio_aplicado", "o câmbio", "m-cambio"], ["tarifa", "a tarifa", "m-tarifa"]]) {
+        const cru = val(campo).trim();
+        if (!cru) return dizer("erro", `Preencha ${nome}.`);
+        if (/^-/.test(cru)) return dizer("erro", c === "quantidade" ? "A quantidade de cotas precisa ser maior que zero. Para retirar dinheiro, escolha “Resgate” em “O que aconteceu”." : `${nome[0].toUpperCase() + nome.slice(1)} não pode ser negativo${c === "tarifa" ? " (para não ter tarifa, digite 0)" : ""}.`);
+        if (!/^\d+(\.\d{1,2})?$/.test(r[c]) || (c === "quantidade" && !/^\d+$/.test(r[c]))) return dizer("erro", c === "quantidade" ? "As cotas precisam ser um número inteiro, como 10 (não aceito frações de cota)." : `Confira ${nome}: use só números, com até 2 casas depois da vírgula.`);
+      }
       const tudo = [...d.ledger, r]; const v = validarMeusMovimentos(tudo);
       if (!v.ok) return dizer("erro", "Não adicionei: " + v.erros.slice(0, 3).join(" "));
       d.ledger = tudo; V_registrar("Movimento adicionado", prox); await persistir(); carregarPrivado(); dizer("ok", "Movimento adicionado. Veja em Meu extrato → Meu cofre.");
@@ -459,6 +464,14 @@ function vSeguranca() {
   return h("div", {},
     h("section", { class: "passo" }, h("h2", {}, "Bloqueio automático"),
       h("div", { class: "campo" }, h("label", { for: "sg-min" }, "Bloquear depois de"), h("select", { id: "sg-min", onchange: async (ev) => { cfg.autoBloqueioMin = Number(ev.target.value); V_registrar("Bloqueio automático alterado", `${cfg.autoBloqueioMin} min`); await persistir(); dizer("ok", "Salvo."); ctx.renderizar(); } }, [1, 2, 5, 15, 30].map((m) => h("option", { value: m, selected: m === cfg.autoBloqueioMin }, `${m} min sem usar`))))),
+    ehMaster ? h("section", { class: "passo" }, h("h2", {}, "Código de recuperação"),
+      h("p", {}, "Fechou a página sem anotar o código, ou perdeu o papel? Gere um novo. O código antigo deixa de valer. Backups completos feitos antes continuam com o código da época."),
+      campoTexto("nc-senha", "Senha mestra", { tipo: "password", autocomplete: "current-password" }),
+      acao("Gerar novo código de recuperação", async () => {
+        if (!(await V.reautenticar(S.estado, val("nc-senha")))) return dizer("erro", "Senha mestra incorreta.");
+        const r = await V.novoCodigoRecuperacao(S.estado, S.sessao);
+        S.estado = r.estado; S.recuperacaoNova = r.codigoRecuperacao; await gravarEstado(S); dizer("ok", "Código novo gerado. Anote agora: ele só aparece uma vez.");
+      }, { ocupadoTexto: "Gerando…" })) : null,
     ehMaster ? h("section", { class: "passo" }, h("h2", {}, "Trocar a senha mestra"),
       campoTexto("tp-atual", "Senha mestra atual", { tipo: "password", autocomplete: "current-password" }),
       campoTexto("tp-nova", "Senha mestra nova", { tipo: "password", autocomplete: "new-password", minimo: 15 }),

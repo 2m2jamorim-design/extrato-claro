@@ -117,12 +117,13 @@ function paginaInicio() {
     h("section", { class: "heroi" },
       h("h1", {}, "Seu extrato, sem mistério."),
       h("p", {}, "Quando você investe em cotas em dólar, o saldo muda por vários motivos ao mesmo tempo: você colocou dinheiro, retirou, a cota subiu ou caiu, o dólar mexeu, e houve custos. Aqui cada um desses motivos aparece separado, e a conta sempre fecha."),
-      h("p", { class: "suave" }, "A primeira tela de cada mês responde a cinco perguntas:"),
-      h("ul", { class: "cinco" }, ["Quanto eu tenho?", "Quanto eu coloquei?", "Quanto eu retirei?", "O que mudou?", "Quanto isso custou?"].map((t) => h("li", {}, t))),
       h("div", { class: "acoes" },
         h("a", { class: "botao", href: "#/extrato" }, "Ver um extrato de exemplo"),
         h("a", { class: "botao claro", href: "#/simule" }, "Simular uma entrada"),
         h("a", { class: "botao claro", href: "#/confianca" }, "Por que confiar?"))),
+    h("section", {},
+      h("p", { class: "suave" }, "A primeira tela de cada mês responde a cinco perguntas:"),
+      h("ul", { class: "cinco" }, ["Quanto eu tenho?", "Quanto eu coloquei?", "Quanto eu retirei?", "O que mudou?", "Quanto isso custou?"].map((t) => h("li", {}, t)))),
     h("section", {},
       h("h2", {}, "Três pessoas fictícias, doze meses"),
       h("ul", {}, D.perfis.map((p) => h("li", {}, h("strong", {}, p.nome), ": ", p.descricao)))),
@@ -390,8 +391,15 @@ function paginaSimule() {
       precoCota: estado.nivel === "dificil" ? lerCampo(campos.cota.value, 2) : PARAMETROS_PADRAO.precoCota,
     };
     const nomes = { valorBRL: "Quanto você envia", cambioRef: "Câmbio de referência", descontoBp: "Taxa de entrada", margemBp: "Margem do câmbio", tarifaUsd: "Tarifa fixa", precoCota: "Preço da cota" };
-    const ruins = Object.entries(v).filter(([, x]) => !Number.isInteger(x) || x < 0).map(([k]) => nomes[k]);
-    const r = ruins.length ? { ok: false, erro: `Confira ${ruins.length > 1 ? "os campos" : "o campo"} "${ruins.join('", "')}": use só números positivos, como 10.200,00 (com até 2 casas depois da vírgula).` } : simular(v);
+    const bruto = { valorBRL: campos.valor.value, cambioRef: campos.cambio.value, descontoBp: campos.desc.value, margemBp: campos.margem.value, tarifaUsd: campos.tarifa.value, precoCota: campos.cota.value };
+    const exemplo = { valorBRL: "10.200,00", cambioRef: "5,00", descontoBp: "1,00", margemBp: "2,00", tarifaUsd: "10,00", precoCota: "10,00" };
+    const precisaPositivo = new Set(["valorBRL", "cambioRef", "precoCota"]);
+    const problemas = Object.entries(v).filter(([k, x]) => !Number.isInteger(x) || x < 0 || (precisaPositivo.has(k) && x === 0)).map(([k, x]) => {
+      if (!String(bruto[k]).trim()) return `Preencha o campo "${nomes[k]}".`;
+      if (Number.isInteger(x) && x === 0) return `O campo "${nomes[k]}" precisa ser maior que zero.`;
+      return `O campo "${nomes[k]}" não está num formato que eu entenda. Escreva um número positivo, como ${exemplo[k]} (até 2 casas depois da vírgula).`;
+    });
+    const r = problemas.length ? { ok: false, erro: problemas.slice(0, 2).join(" ") } : simular(v);
     if (!r.ok) { saida.replaceChildren(h("div", { class: "caixa-erro", role: "alert" }, r.erro)); return; }
     saida.replaceChildren(resultadoSimulacao(r));
   };

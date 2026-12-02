@@ -145,7 +145,7 @@ with sync_playwright() as p:
     ok("Você leva 197 cotas" in valor("10200"), "10200 → mesmo resultado")
     ok("Você leva 197 cotas" in valor("R$ 10.200,00"), "'R$ 10.200,00' com o símbolo também funciona")
     a1 = valor("1.000,50"); a2 = valor("1000.50"); ok(re.search(r"Você leva \d+ cotas", a1).group() == re.search(r"Você leva \d+ cotas", a2).group(), "1.000,50 e 1000.50 dão o mesmo")
-    t = valor("mil"); ok("Você leva" not in t and "Confira o campo" in t, "'mil': não calcula e explica")
+    t = valor("mil"); ok("Você leva" not in t and "formato que eu entenda" in t, "'mil': não calcula e explica")
     t = valor(""); ok("Você leva" not in t, "campo vazio não inventa resultado")
     t = valor("-500"); ok("Você leva" not in t, "valor negativo não calcula")
     t = valor("5"); ok("não cobre a tarifa" in t.lower(), "valor muito pequeno explica o motivo")
