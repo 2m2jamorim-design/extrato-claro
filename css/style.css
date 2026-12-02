@@ -296,7 +296,7 @@ table.mercado td { text-align: right; font-variant-numeric: tabular-nums; }
 .boneco.fala .boca-aberta { display: inline; }
 .boneco .braco-borda { stroke: #aab4bf; stroke-width: 8.6; stroke-linecap: round; stroke-linejoin: round; }
 .boneco .braco-miolo { stroke: #f1f3f6; stroke-width: 6.6; stroke-linecap: round; stroke-linejoin: round; }
-.boneco .interroga { fill: #d93025; font: 800 24px system-ui, sans-serif; }
+.boneco .interroga { transform-box: fill-box; transform-origin: center; fill: #d93025; font: 800 24px system-ui, sans-serif; }
 .boneco .gravata { fill: #1d2733; }
 .boneco .prancheta { fill: #fff; stroke: #aab4bf; stroke-width: 1; }
 .boneco .barra { fill: #cfd6dd; stroke: #aab4bf; stroke-width: .8; }
@@ -329,25 +329,57 @@ table.mercado td { text-align: right; font-variant-numeric: tabular-nums; }
 .veredito.medio { color: #7a5200; }
 .veredito.alto { color: var(--negativo); }
 
+/* rosto e adereços que aparecem conforme o humor (só opacidade: funciona também com "reduzir movimento") */
+.boneco .extra { opacity: 0; }
+.boneco .olho { transition: opacity .12s; }
+.boneco .olhos-feliz path { stroke: #26313b; stroke-width: 1.8; stroke-linecap: round; }
+.boneco .olhos-cifrao text { fill: #b07a00; font: 800 9px system-ui, sans-serif; }
+.boneco .suor { fill: #6ec1f0; stroke: #3a93c9; stroke-width: .8; }
+.boneco .estrela { fill: #ffd23f; stroke: #e0a800; stroke-width: .6; }
+.boneco .chuva-moeda { stroke: #a37622; stroke-width: .8; }
+.boneco .fumaca circle { fill: #eef1f5; stroke: #c9d1d9; stroke-width: .8; }
+.boneco .bulbo { fill: #ffe066; stroke: #d9a400; stroke-width: 1; }
+.boneco .rosca { fill: #9aa5b1; }
+.boneco .raios { stroke: #d9a400; stroke-width: 1.4; stroke-linecap: round; }
+.boneco.humor-feliz .olho { opacity: 0; }
+.boneco.humor-feliz .olhos-feliz { opacity: 1; }
+.boneco.humor-feliz .boca-fechada { opacity: 0; }
+.boneco.humor-feliz .boca-aberta { display: inline; }
+.boneco.humor-feliz .brilho { opacity: 1; }
+.boneco.boneco-dinheiro.humor-feliz .olhos-feliz { opacity: 0; }
+.boneco.boneco-dinheiro.humor-feliz .olhos-cifrao { opacity: 1; }
+.boneco.humor-triste .boca-fechada { opacity: 0; }
+.boneco.humor-triste .boca-triste { opacity: 1; }
+.boneco.humor-triste .suor { opacity: 1; }
+.boneco.humor-medio .boca-fechada { opacity: 0; }
+.boneco.humor-medio .boca-reta { opacity: 1; }
+.boneco.humor-duvida .lampada { opacity: 1; }
+.boneco .corpo, .boneco .olho, .boneco .fumaca circle, .boneco .brilho .estrela, .boneco .lampada, .boneco .suor, .boneco .chuva-moeda { transform-box: fill-box; transform-origin: center; }
+.boneco { transform-origin: 50% 90%; }
+.boneco-btn.grande .boneco { will-change: transform; }
+
+/* Movimento: só curtinho e só quando a pessoa não pediu "reduzir movimento". Nada gira em laço infinito; as gracinhas vêm de src/bonecos.js. */
 @media (prefers-reduced-motion: no-preference) {
-  .boneco .corpo { animation: respira 4.2s ease-in-out infinite; }
-  .boneco .olho { animation: pisca 5.5s infinite; }
-  .boneco .interroga { animation: balanca 2.6s ease-in-out infinite; }
+  .boneco { transition: transform .15s; }
   .boneco.fala .braco.acena { animation: acena .55s ease-in-out 3; }
   .boneco.fala .braco.pensa { animation: coca .5s ease-in-out 3; }
   .boneco.fala .barras { animation: cresce .9s ease-out; }
   .boneco.fala .saco, .boneco.fala .moedas { animation: sacode .5s ease-in-out 2; }
-  .boneco.convida { animation: convida 1.3s ease-in-out 2; }
-  .boneco { transition: transform .15s; }
+  .boneco.humor-feliz .brilho .estrela { animation: brilha .5s ease-out 3; }
+  .boneco.boneco-dinheiro.humor-feliz .chuva { animation: chove 1.1s ease-in 2; }
+  .boneco.humor-triste .suor { animation: pinga 1.1s ease-in 2; }
+  .boneco.humor-duvida .lampada { animation: acende .5s cubic-bezier(.3,1.6,.5,1); }
+  .boneco.humor-duvida .interroga { animation: balanca 1.3s ease-in-out 2; }
   .balao:not([hidden]) { animation: surge .22s ease-out; }
-  @keyframes respira { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-1.6px); } }
-  @keyframes pisca { 0%, 93%, 100% { transform: scaleY(1); } 96% { transform: scaleY(.1); } }
   @keyframes balanca { 0%, 100% { transform: rotate(-10deg); } 50% { transform: rotate(10deg); } }
   @keyframes acena { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(-24deg); } }
   @keyframes coca { 0%, 100% { transform: rotate(0); } 50% { transform: rotate(8deg); } }
   @keyframes cresce { from { transform: scaleY(.1); } to { transform: scaleY(1); } }
   @keyframes sacode { 0%, 100% { transform: rotate(0); } 33% { transform: rotate(-5deg); } 66% { transform: rotate(5deg); } }
-  @keyframes convida { 0%, 100% { transform: translateY(0); } 40% { transform: translateY(-7px); } 70% { transform: translateY(0); } }
+  @keyframes brilha { 0% { transform: scale(0) rotate(0); } 60% { transform: scale(1.4) rotate(45deg); } 100% { transform: scale(1) rotate(90deg); } }
+  @keyframes chove { 0% { opacity: 0; transform: translateY(-12px); } 25% { opacity: 1; } 100% { opacity: 0; transform: translateY(26px); } }
+  @keyframes pinga { 0% { transform: translateY(0); opacity: 1; } 100% { transform: translateY(12px); opacity: 0; } }
+  @keyframes acende { from { transform: scale(0); } to { transform: scale(1); } }
   @keyframes surge { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
 }
 @media (max-width: 30rem) {

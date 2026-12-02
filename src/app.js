@@ -312,7 +312,7 @@ function blocoGrafico(meses, periodoMeses) {
   return h("section", { "aria-labelledby": "h-graf" }, h("h2", { id: "h-graf", tabindex: "-1" }, "Os 12 meses"),
     h("p", { class: "pequeno suave" }, "Toque numa coluna para ver aquele mês em todo o extrato. A faixa clara marca o período escolhido lá em cima."),
     h("div", { class: "controles" }, h("div", {}, h("label", { for: "sel-serie" }, "O que mostrar"), serie)),
-    linhaDoBoneco({ tipo: "grafico", rotulo: "Boneco do gráfico: toque para ouvir a explicação dos números do gráfico", convite: "Toque em mim e eu explico os números deste gráfico.", conteudo: () => explicarGrafico(meses, periodoMeses) }),
+    linhaDoBoneco({ tipo: "grafico", rotulo: "Boneco do gráfico: toque para ouvir a explicação dos números do gráfico", convite: "Toque em mim e eu explico os números deste gráfico.", conteudo: () => explicarGrafico(meses, periodoMeses), humor: () => "feliz" }),
     noMes,
     grafico(meses, estado.serie, periodoMeses),
     h("p", { class: "pequeno suave" }, S.nota));
@@ -634,7 +634,7 @@ function resultadoSimulacao(r) {
   const linhaP = (rot, v, classe = "") => h("tr", { class: classe }, h("th", { scope: "row" }, rot), h("td", {}, v));
   const partes = [
     h("p", { class: "resultado-grande", role: "status" }, `Você leva ${r.cotas} cotas.`),
-    linhaDoBoneco({ tipo: "dinheiro", rotulo: "Boneco do dinheiro: toque para saber se esta simulação está boa", convite: "Toque em mim: eu digo se esta simulação está boa e explico por quê.", conteudo: () => falaDoDinheiro(r), convida: true }),
+    linhaDoBoneco({ tipo: "dinheiro", rotulo: "Boneco do dinheiro: toque para saber se esta simulação está boa", convite: "Toque em mim: eu digo se esta simulação está boa e explico por quê.", conteudo: () => falaDoDinheiro(r), humor: () => ({ bom: "feliz", medio: "medio", alto: "triste" })[avaliarSimulacao(r).nivel] }),
     h("p", {}, r.sobraBRL > 0
       ? `De ${brl_(r.entrada.valorBRL)} enviados, ${brl_(r.valorCotasBRL)} viram cotas, ${brl_(r.custoEfetivoBRL)} são custos (taxa de entrada e tarifa) e ${brl_(r.sobraBRL)} ficam de sobra: não viram cota, mas também não são custo.`
       : `De ${brl_(r.entrada.valorBRL)} enviados, ${brl_(r.valorCotasBRL)} viram cotas e ${brl_(r.custoEfetivoBRL)} são custos (taxa de entrada e tarifa). Não sobra nada.`),

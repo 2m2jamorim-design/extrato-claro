@@ -74,8 +74,28 @@ with sync_playwright() as p:
     t = pg.inner_text(".balao:visible"); ok("Não está boa: custo alto" in t and "Com o dobro" in t and "não é recomendação" in t, "boneco do dinheiro: R$ 300,00 = custo alto, mostra o que melhora e avisa que não é recomendação")
     pg.fill("#c-valor", "10.200,00"); pg.wait_for_timeout(200); pg.locator(".fala-linha .boneco-btn").first.click(); pg.wait_for_timeout(200)
     ok("Está boa: custo baixo" in pg.inner_text(".balao:visible"), "boneco do dinheiro: R$ 10.200,00 = custo baixo")
+    # humor: a cara do boneco acompanha o que ele diz
+    pg.fill("#c-valor", "300,00"); pg.wait_for_timeout(200); pg.locator(".fala-linha .boneco-btn").first.click(); pg.wait_for_timeout(300)
+    ok(pg.evaluate("document.querySelector('.fala-linha .boneco').classList.contains('humor-triste')") and pg.evaluate("+getComputedStyle(document.querySelector('.fala-linha .boca-triste')).opacity") == 1, "custo alto: o boneco fica preocupado (boca triste, gota de suor)")
+    pg.locator(".fala-linha .boneco-btn").first.click(); ok(not pg.evaluate("[...document.querySelector('.fala-linha .boneco').classList].some(c => c.startsWith('humor-'))"), "ao fechar a fala, a cara volta ao normal")
+    pg.fill("#c-valor", "10.200,00"); pg.wait_for_timeout(200); pg.locator(".fala-linha .boneco-btn").first.click(); pg.wait_for_timeout(300)
+    ok(pg.evaluate("document.querySelector('.fala-linha .boneco').classList.contains('humor-feliz')") and pg.evaluate("+getComputedStyle(document.querySelector('.fala-linha .olhos-cifrao')).opacity") == 1, "custo baixo: o boneco fica feliz (olhos de cifrão)")
+    # entrada com 'pop' e some/aparece (puff) ao estilo dos emoticons do MSN
+    pg.goto(B + "#/inicio"); pg.goto(B + "#/simule"); pg.wait_for_selector(".fala-linha .boneco"); pg.locator(".fala-linha").first.evaluate("e => e.scrollIntoView({block:'center'})"); pg.wait_for_timeout(250)
+    ok(pg.evaluate("document.querySelector('.fala-linha .boneco').getAnimations({subtree:true}).length") > 0, "ao entrar na tela, o boneco aparece com um 'pop' animado")
+    pg.wait_for_timeout(1500)
+    pg.evaluate("import('./src/bonecos.js').then(m => { window.__p = m.tocar(document.querySelector('.fala-linha .boneco'), 'puff'); })")
+    ops = []
+    for _ in range(14):
+        pg.wait_for_timeout(120); ops.append(pg.evaluate("+getComputedStyle(document.querySelector('.fala-linha .boneco')).opacity"))
+    ok(min(ops) < 0.3 and ops[-1] == 1, f"o boneco some e reaparece (opacidade mínima {min(ops):.2f}, no fim {ops[-1]})")
+    ok(pg.evaluate("document.querySelector('.fala-linha .boneco').closest('button').getBoundingClientRect().height") > 40, "durante o some/aparece o botão continua no lugar (a página não pula)")
+    # movimento sob controle: com 'reduzir movimento' tudo fica parado e visível
     c2 = br.new_context(viewport={"width": 390, "height": 800}, locale="pt-BR", reduced_motion="reduce"); q = c2.new_page(); q.goto(B + "#/simule"); q.wait_for_selector(".boneco")
-    ok(q.evaluate("getComputedStyle(document.querySelector('.boneco .corpo')).animationName") == "none", "com 'reduzir movimento' ligado, os bonecos ficam parados")
+    q.locator(".fala-linha").first.evaluate("e => e.scrollIntoView({block:'center'})"); q.wait_for_timeout(1500)
+    ok(q.evaluate("document.querySelector('.fala-linha .boneco').getAnimations({subtree:true}).length") == 0 and q.evaluate("getComputedStyle(document.querySelector('.fala-linha .boneco')).opacity") == "1", "com 'reduzir movimento' ligado, os bonecos ficam parados e visíveis")
+    q.locator(".fala-linha .boneco-btn").first.click(); q.wait_for_timeout(300)
+    ok(q.evaluate("document.querySelector('.fala-linha .boneco').getAnimations({subtree:true}).length") == 0 and q.locator(".balao:visible").count() == 1, "com 'reduzir movimento', tocar abre a fala sem animação")
     q.close(); c2.close()
     pg.goto(B + "#/inicio"); pg.wait_for_timeout(300)
     ok(pg.evaluate("document.documentElement.scrollWidth <= window.innerWidth"), "sem rolagem lateral no celular (390px)")
