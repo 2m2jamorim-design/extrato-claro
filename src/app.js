@@ -141,7 +141,67 @@ function termoComAjuda(texto, chave) {
 }
 
 // ---------- páginas ----------
+/** As perguntas da tela inicial. Cada resposta é escrita em linguagem simples; os números vêm dos dados e das regras do projeto. */
+function perguntasInicio() {
+  const regra = (id) => D.regras.regras.find((r) => r.id === id);
+  const cot = [...D.cotacoes].sort((a, b) => (a.mes < b.mes ? -1 : 1));
+  const primeira = cot[0], ultima = cot[cot.length - 1];
+  const reaisDeUmaCota = Math.floor((ultima.preco * ultima.cambio + 50) / 100);
+  const custos = ["TAX-1.1", "TAX-2.1", "TAX-3.1", "CAM-1"].map(regra).filter(Boolean);
+  return [
+    { q: "Quanto eu tenho?", resp: [
+      h("p", {}, "É o seu saldo no último dia do mês: quantas cotas você tem, vezes o preço de cada cota em dólar, vezes o valor do dólar naquele dia. O resultado vem em reais."),
+      h("p", {}, "Ele pode mudar de um mês para o outro mesmo que você não faça nada, porque o preço da cota e o dólar mudam.")],
+      link: ["Ver no meu extrato", "#/extrato"] },
+    { q: "Quanto eu coloquei?", resp: [
+      h("p", {}, "É o dinheiro que saiu do seu bolso no mês para comprar cotas, junto com os custos pagos na compra."),
+      h("p", {}, "Colocar dinheiro aumenta o saldo, mas não é ganho: você já tinha esse dinheiro.")],
+      link: ["Ver no meu extrato", "#/extrato?serie=colocou"] },
+    { q: "Quanto eu retirei?", resp: [
+      h("p", {}, "É o valor das cotas que você vendeu, já descontada a tarifa de saída."),
+      h("p", {}, "Retirar diminui o saldo, mas não é perda: o dinheiro saiu das cotas e foi para você.")],
+      link: ["Ver no meu extrato", "#/extrato?serie=retirou"] },
+    { q: "O que mudou?", resp: [
+      h("p", {}, "O extrato separa tudo o que mexeu no seu saldo no mês: o dinheiro que você colocou, o que retirou, quanto a cota subiu ou caiu, quanto o dólar subiu ou caiu e quanto foi de custos."),
+      h("p", {}, "Somando as partes, a conta fecha ao centavo.")],
+      link: ["Ver no meu extrato", "#/extrato"] },
+    { q: "Quanto isso custou?", resp: [
+      h("p", {}, "Estes são os custos desta demonstração:"),
+      h("ul", {}, custos.map((r) => h("li", {}, h("strong", {}, r.titulo + ": "), r.texto)))],
+      link: ["Ver os custos no meu extrato", "#/extrato?serie=custos"] },
+    { q: "Quanto custa uma cota?", resp: [
+      h("p", {}, `Na primeira cotação desta demonstração (${nomeMes(primeira.mes)}), 1 cota valia ${fmtUSD(primeira.preco)}. Na última (${nomeMes(ultima.mes)}), valia ${fmtUSD(ultima.preco)}, cerca de ${brl(reaisDeUmaCota)} com o dólar a R$ ${fmtCambio(ultima.cambio)}.`),
+      h("p", {}, "Além do preço da cota, a compra paga a taxa de entrada e a tarifa fixa. E só se compram cotas inteiras.")],
+      link: ["Simular uma entrada", "#/simule"] },
+    { q: "O que é uma cota?", resp: [
+      h("p", {}, "Uma cota é uma fatia pequena do fundo, com preço em dólar. Quando o preço sobe, as suas cotas valem mais; quando cai, valem menos."),
+      h("p", {}, "Só dá para comprar cotas inteiras. O dinheiro que não completa uma cota fica de sobra: não vira cota e não é custo.")],
+      link: ["Ver quantas cotas eu levo", "#/simule"] },
+    { q: "Quando posso retirar?", resp: [
+      h("p", {}, "Cada cota comprada precisa esperar 30 dias antes de poder ser retirada. A contagem vale para cada compra e continua valendo se a retirada cair em outro mês."),
+      h("p", {}, "As cotas que você já tinha no começo do extrato não têm essa espera.")],
+      link: ["Ver um exemplo com retiradas (Carla)", "#/extrato?perfil=carla"] },
+    { q: "Por que o saldo muda se eu não fiz nada?", resp: [
+      h("p", {}, "Porque o saldo é calculado todo mês com o preço da cota e o dólar daquele dia. Se a cota sobe, o saldo sobe. Se o dólar cai, o saldo em reais cai, mesmo com a cota parada."),
+      h("p", {}, "O extrato mostra cada parte separada, para você saber o que foi do mercado e o que foi movimento seu.")],
+      link: ["Ver o exemplo do Bruno, que só mantém", "#/extrato?perfil=bruno"] },
+  ];
+}
+
 function paginaInicio() {
+  const itens = perguntasInicio().map(({ q, resp, link }, i) => {
+    const id = "pergunta-" + i;
+    const painel = h("div", { id, class: "resposta", role: "region", "aria-labelledby": id + "-b", hidden: true }, resp, link ? h("p", {}, h("a", { href: link[1] }, link[0] + " →")) : null);
+    const mais = h("span", { class: "mais", "aria-hidden": "true" }, "+");
+    const btn = h("button", { type: "button", class: "pergunta", id: id + "-b", "aria-expanded": "false", "aria-controls": id }, h("span", {}, q), mais);
+    btn.addEventListener("click", () => {
+      const abre = btn.getAttribute("aria-expanded") !== "true";
+      btn.setAttribute("aria-expanded", String(abre));
+      painel.hidden = !abre;
+      mais.textContent = abre ? "−" : "+";
+    });
+    return h("li", {}, btn, painel);
+  });
   return h("div", {},
     h("section", { class: "heroi" },
       h("h1", {}, "Seu extrato, sem mistério."),
@@ -150,17 +210,14 @@ function paginaInicio() {
         h("a", { class: "botao", href: "#/extrato" }, "Ver um extrato de exemplo"),
         h("a", { class: "botao claro", href: "#/simule" }, "Simular uma entrada"),
         h("a", { class: "botao claro", href: "#/confianca" }, "Por que confiar?"))),
-    h("section", {},
-      h("p", { class: "suave" }, "A primeira tela de cada mês responde a cinco perguntas:"),
-      h("ul", { class: "cinco" }, ["Quanto eu tenho?", "Quanto eu coloquei?", "Quanto eu retirei?", "O que mudou?", "Quanto isso custou?"].map((t) => h("li", {}, t)))),
-    h("section", {},
-      h("h2", {}, "Três pessoas fictícias, doze meses"),
-      h("ul", {}, D.perfis.map((p) => h("li", {}, h("strong", {}, p.nome), ": ", p.descricao)))),
-    h("p", { class: "aviso" }, "Todos os números são inventados para esta demonstração. Se algum dado faltar ou a conta não fechar, o site diz \"não foi possível calcular\" em vez de inventar um valor."));
+    h("section", { "aria-labelledby": "h-duvidas" },
+      h("h2", { id: "h-duvidas" }, "Tire suas dúvidas"),
+      h("p", { class: "suave" }, "Toque em uma pergunta para ver a resposta."),
+      h("ul", { class: "perguntas" }, itens)));
 }
 
-function ligar(selectPerfil, selectMes) {
-  selectPerfil.addEventListener("change", () => { estado.perfil = selectPerfil.value; atualizarHash(); atualizarExtrato(); });
+function ligar(escolhaPerfil, selectMes) {
+  escolhaPerfil.addEventListener("change", (e) => { if (!e.target.value) return; estado.perfil = e.target.value; atualizarHash(); atualizarExtrato(); });
   selectMes.addEventListener("change", () => selecionarMes(selectMes.value));
 }
 function atualizarHash() { history.replaceState(null, "", `#/extrato?perfil=${estado.perfil}&mes=${estado.mes}&serie=${estado.serie}&periodo=${estado.periodo}`); }
@@ -170,18 +227,23 @@ function paginaExtrato() {
     return h("div", { class: "caixa-erro", role: "alert" }, h("strong", {}, "Não foi possível calcular."), " Os dados de origem têm problemas e, por segurança, nenhum extrato é mostrado:", h("ul", {}, D.valid.erros.map((e) => h("li", {}, e))));
   }
   const r = D.extratos[estado.perfil];
-  const selPerfil = h("select", { id: "sel-perfil" }, D.perfis.map((p) => h("option", { value: p.id, selected: p.id === estado.perfil }, p.nome)));
+  const escolhaPerfil = h("fieldset", { class: "segmentos escolha", id: "escolha-perfil" },
+    h("legend", {}, "Escolha um investidor"),
+    D.perfis.map((p, i) => h("label", {},
+      h("input", { type: "radio", name: "perfil", id: "perfil-" + p.id, value: p.id, checked: p.id === estado.perfil }),
+      h("span", { class: "avatar av" + (i % 4), "aria-hidden": "true" }, p.nome.trim().charAt(0).toUpperCase()),
+      h("span", { class: "nome" }, p.nome))));
   const mesesDisp = D.cotacoes.map((c) => c.mes).sort().slice(1);
   if (!mesesDisp.includes(estado.mes)) estado.mes = mesesDisp[mesesDisp.length - 1];
   const selMes = h("select", { id: "sel-mes" }, mesesDisp.map((m) => h("option", { value: m, selected: m === estado.mes }, nomeMes(m))));
-  ligar(selPerfil, selMes);
+  ligar(escolhaPerfil, selMes);
   const perfilInfo = D.perfis.find((p) => p.id === estado.perfil);
   const topo = h("div", {},
     h("h1", {}, "Meu extrato"),
     estado.pediuMeuFechado ? h("div", { class: "aviso", role: "status" }, "Você abriu um link para o seu extrato privado, mas o cofre está fechado. Abra o cofre em ", h("a", { href: "#/cofre" }, "Meu cofre"), " para ver. Enquanto isso, está aparecendo a pessoa fictícia Ana.") : null,
-    h("p", { class: "suave" }, perfilInfo.privado ? `${perfilInfo.nome}: ${perfilInfo.descricao}` : `${perfilInfo.nome} (fictícia): ${perfilInfo.descricao}`),
+    escolhaPerfil,
+    h("p", { class: "suave" }, perfilInfo.privado ? `${perfilInfo.nome}: ${perfilInfo.descricao}` : `${perfilInfo.nome} (pessoa fictícia): ${perfilInfo.descricao}`),
     h("div", { class: "controles" },
-      h("div", {}, h("label", { for: "sel-perfil" }, "Quem"), selPerfil),
       h("div", {}, h("label", { for: "sel-mes" }, "Mês"), selMes)),
     h("div", { class: "navegar-mes", role: "group", "aria-label": "Trocar de mês" },
       h("button", { type: "button", class: "botao claro", id: "mes-ant", disabled: mesesDisp.indexOf(estado.mes) <= 0, onclick: () => selecionarMes(mesesDisp[mesesDisp.indexOf(estado.mes) - 1]) }, "← Mês anterior"),
@@ -478,6 +540,11 @@ function paginaSimule() {
     cota: h("input", { type: "text", id: "c-cota", inputmode: "decimal", value: "10,00", autocomplete: "off" }),
   };
   const saida = h("div", { "aria-live": "polite" });
+  const valorDaCota = h("span", {});
+  const caixaCota = h("div", { class: "dica-cota" },
+    h("strong", {}, "O que é uma cota? "),
+    "Uma fatia pequena do fundo, com preço em dólar. Você só compra cotas inteiras. ",
+    valorDaCota);
   const avancados = h("div", { class: "grade-campos" },
     h("div", { class: "campo" }, h("label", { for: "c-desc" }, "Taxa de entrada (%)"), campos.desc),
     h("div", { class: "campo" }, h("label", { for: "c-margem" }, "Margem do câmbio (%)"), campos.margem),
@@ -499,6 +566,10 @@ function paginaSimule() {
       tarifaUsd: estado.nivel === "dificil" ? lerCampo(campos.tarifa.value, 2) : PARAMETROS_PADRAO.tarifaUsd,
       precoCota: estado.nivel === "dificil" ? lerCampo(campos.cota.value, 2) : PARAMETROS_PADRAO.precoCota,
     };
+    if ([v.precoCota, v.cambioRef, v.margemBp].every(Number.isInteger) && v.precoCota > 0 && v.cambioRef > 0 && v.margemBp >= 0) {
+      const ca = Math.floor((v.cambioRef * (10000 + v.margemBp) + 5000) / 10000);
+      valorDaCota.textContent = `Nesta simulação, 1 cota custa ${fmtUSD(v.precoCota)}, cerca de ${brl(Math.floor((v.precoCota * ca + 50) / 100))} no câmbio aplicado de R$ ${fmtCambio(ca)}. A taxa de entrada e a tarifa fixa são cobradas à parte.`;
+    } else valorDaCota.textContent = "";
     const nomes = { valorBRL: "Quanto você envia", cambioRef: "Câmbio de referência", descontoBp: "Taxa de entrada", margemBp: "Margem do câmbio", tarifaUsd: "Tarifa fixa", precoCota: "Preço da cota" };
     const bruto = { valorBRL: campos.valor.value, cambioRef: campos.cambio.value, descontoBp: campos.desc.value, margemBp: campos.margem.value, tarifaUsd: campos.tarifa.value, precoCota: campos.cota.value };
     const exemplo = { valorBRL: "10.200,00", cambioRef: "5,00", descontoBp: "1,00", margemBp: "2,00", tarifaUsd: "10,00", precoCota: "10,00" };
@@ -518,6 +589,7 @@ function paginaSimule() {
   return h("div", {},
     h("h1", {}, "Simule antes de enviar"),
     h("p", { class: "suave" }, "Veja, passo a passo, o que acontece com o dinheiro que você envia: taxa, câmbio, tarifa e quantas cotas você leva."),
+    caixaCota,
     fieldset,
     h("div", { class: "grade-campos" },
       h("div", { class: "campo" }, h("label", { for: "c-valor" }, "Quanto você envia (R$)"), campos.valor),
@@ -592,7 +664,6 @@ async function impressao(texto) {
 }
 
 function paginaConfianca() {
-  const filhos = [];
   let fechamentos = 0, total = 0, frasesOk = 0, frasesTotal = 0;
   for (const p of D.perfis.filter((x) => !x.privado)) {
     const r = D.extratos[p.id];
@@ -608,29 +679,32 @@ function paginaConfianca() {
   Promise.all([impressao(D.csvMov), impressao(D.csvCot)]).then(([a, b]) => {
     hashes.replaceChildren(h("dt", {}, "movimentos.csv"), h("dd", {}, h("code", {}, a)), h("dt", {}, "cotacoes.csv"), h("dd", {}, h("code", {}, b)));
   });
-  filhos.push(
-    h("h1", {}, "Por que confiar neste extrato?"),
-    h("p", { class: "suave" }, "Confiança aqui não é uma promessa: são verificações que você pode ver e refazer. E há limites que dizemos com clareza."),
-    h("h2", {}, "O que foi conferido agora, no seu navegador"),
-    h("ul", {},
-      h("li", {}, D.valid.ok ? "✓ O livro de movimentos passou na validação (sem id repetido, sem tipo ou moeda desconhecidos, sem custo contado duas vezes)." : "✗ O livro de movimentos tem problemas e nenhum extrato é mostrado."),
-      h("li", {}, `${fechamentos < total ? "✗" : "✓"} A conta fecha em ${fechamentos} de ${total} meses (3 perfis × 12 meses).`),
-      h("li", {}, `${frasesOk < frasesTotal ? "✗" : "✓"} ${frasesOk} de ${frasesTotal} frases automáticas apontam para linhas que existem nos dados (confere que a linha existe, não que ela baste para justificar a frase).`)),
-    h("h2", {}, "Impressão digital dos dados"),
-    h("p", { class: "pequeno suave" }, "Código SHA-256 dos arquivos de dados. Se alguém mudar uma vírgula, o código muda. Ele só prova que o arquivo não mudou em relação a um código que você já tenha obtido por outro caminho confiável (por exemplo, o repositório oficial): quem controlasse o site poderia trocar o arquivo e o código juntos."),
-    hashes,
-    h("h2", {}, "Regras desta demonstração (versão " + D.regras.versao + ")"),
-    h("ul", {}, D.regras.regras.map((r) => h("li", {}, h("code", {}, r.id), " ", h("strong", {}, r.titulo), ": ", r.texto))),
-    h("h2", {}, "O que este site faz e não faz"),
-    h("ul", {},
-      h("li", {}, "O extrato e o simulador não pedem cadastro, CPF nem dado pessoal, e o site não usa cookies nem rastreadores. Só o cofre opcional pede uma senha mestra, que você cria e que fica apenas neste aparelho."),
-      h("li", {}, "Calcula tudo no seu navegador, com números inteiros (sem arredondar no meio do caminho)."),
-      h("li", {}, "Quando um dado falta ou a conta não fecha, diz \"não foi possível calcular\" e não mostra valor."),
-      h("li", {}, "Usa só dados inventados. Não é um produto financeiro, não recomenda investimento e não promete retorno."),
-      h("li", {}, "Os dados, as regras e as contas estão abertos em /api para qualquer pessoa conferir."),
-      h("li", {}, "Foi construído com apoio de inteligência artificial, e os testes automáticos conferem o cálculo contra uma planilha independente.")),
-    h("p", { class: "aviso" }, "Nenhum sistema é \"100% seguro\". Esta demonstração reduz o risco ao não guardar dados de ninguém em servidor: o que você põe no cofre fica só no seu aparelho, cifrado. Um produto real exigiria login, controle de acesso no servidor, auditoria e revisão jurídica, o que está fora desta demonstração."));
-  return h("div", {}, filhos);
+  const razao = (titulo, ...texto) => h("li", {}, h("strong", {}, titulo), " ", texto);
+  return h("div", {},
+    h("h1", {}, "Por que confiar?"),
+    h("p", { class: "suave" }, "Você não precisa acreditar na nossa palavra. Aqui estão as razões, em linguagem simples, e o que você mesmo pode conferir."),
+    h("h2", {}, "Por que confiar nos números"),
+    h("ul", { class: "razoes" },
+      razao("A conta sempre fecha.", `Em cada mês, o que você tinha no começo, mais o que colocou, menos o que retirou, mais o resultado do mês, tem de dar exatamente o que você tem no fim. Conferido agora, no seu navegador: ${fechamentos < total ? "✗" : "✓"} fechou em ${fechamentos} de ${total} meses.`),
+      razao("Cada número tem origem.", `As frases do extrato apontam para a linha de dados de onde saíram. Conferido agora: ${frasesOk < frasesTotal ? "✗" : "✓"} ${frasesOk} de ${frasesTotal} frases têm origem nos dados. Isso mostra que a origem existe; não substitui o seu olhar.`),
+      razao("Se algo não bate, o site não mostra.", D.valid.ok ? "✓ Os dados passaram na verificação. Se faltar um dado ou a conta não fechar, aparece \"não foi possível calcular\" em vez de um número inventado." : "✗ Os dados têm problemas, e por isso nenhum extrato é mostrado."),
+      razao("Sem arredondamento escondido.", "As contas são feitas em números inteiros, em centavos, e cada regra de arredondamento está escrita. Não aparecem diferenças pequenas que ninguém sabe explicar."),
+      razao("Conferido por fora.", "Os testes automáticos comparam o resultado do site com uma planilha feita à parte. As duas têm de dar o mesmo número."),
+      razao("Sem promessa de ganho.", "O extrato mostra valores em reais e nunca um percentual de retorno da sua carteira, para não levar a comparações enganosas.")),
+    h("h2", {}, "Por que confiar na plataforma"),
+    h("ul", { class: "razoes" },
+      razao("Não pede nada de você.", "Não tem cadastro, CPF, e-mail nem senha. O site não usa cookies e não rastreia quem entra."),
+      razao("Calcula tudo no seu aparelho.", "As contas acontecem no seu navegador. Nenhum dado seu é enviado a lugar nenhum."),
+      razao("Tudo é aberto para conferir.", "O código pode ser lido por qualquer pessoa e os dados estão em arquivo aberto. ", h("a", { href: "https://github.com/2m2jamorim-design/saldo-explicado", rel: "noopener" }, "Ver o código"), " · ", h("a", { href: "api/index.json" }, "Ver os dados")),
+      razao("Dados 100% inventados.", "Os três investidores são fictícios. Aqui ninguém vende produto, recomenda investimento ou promete retorno.")),
+    h("p", { class: "aviso" }, "Nenhum sistema é 100% seguro. Esta é uma demonstração e não mexe com dinheiro de verdade. Um produto real precisaria de login, controles no servidor e revisão jurídica."),
+    h("details", {},
+      h("summary", {}, "Para quem quer conferir em detalhe (técnico)"),
+      h("h2", {}, "Impressão digital dos dados"),
+      h("p", { class: "pequeno suave" }, "Código SHA-256 dos arquivos de dados. Se alguém mudar uma vírgula, o código muda. Ele só prova que o arquivo não mudou em relação a um código que você já tenha obtido por outro caminho confiável (por exemplo, o repositório oficial)."),
+      hashes,
+      h("h2", {}, "Regras usadas nas contas (versão " + D.regras.versao + ")"),
+      h("ul", {}, D.regras.regras.map((r) => h("li", {}, h("code", {}, r.id), " ", h("strong", {}, r.titulo), ": ", r.texto)))));
 }
 
 // ---------- API ----------

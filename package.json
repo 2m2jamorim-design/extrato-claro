@@ -11,7 +11,8 @@
     "serve": "python3 -m http.server 8000",
     "bateria": "node tests/bateria50_node.mjs && python3 tests/bateria50_browser.py",
     "personas": "python3 tests/e2e_personas.py",
-    "painel": "python3 tests/e2e_painel.py"
+    "painel": "python3 tests/e2e_painel.py",
+    "inicio": "python3 tests/e2e_inicio.py"
   },
   "engines": {
     "node": ">=20"

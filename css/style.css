@@ -255,3 +255,34 @@ table.mercado td { text-align: right; font-variant-numeric: tabular-nums; }
   .cartao .ver-grafico { color: #8fd0d6; border-color: #8fd0d6; } .cartao .ver-grafico.ativo, .cartao .ver-grafico:hover { background: #8fd0d6; color: #0b1217; }
   .cartao.destacado { border-color: #8fd0d6; box-shadow: 0 0 0 2px #8fd0d6 inset; }
 }
+
+/* ---- Início: perguntas clicáveis ---- */
+.perguntas { list-style: none; padding: 0; margin: .6rem 0 1rem; max-width: 42rem; display: grid; gap: .5rem; }
+.perguntas li { background: var(--papel); border: 1px solid var(--linha); border-radius: var(--raio); }
+.pergunta { display: flex; align-items: center; justify-content: space-between; gap: .8rem; width: 100%; min-height: 48px; padding: .6rem .9rem; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 600; text-align: left; cursor: pointer; border-radius: var(--raio); }
+.pergunta[aria-expanded="true"] { color: var(--marca); }
+.pergunta .mais { flex: none; width: 1.6rem; height: 1.6rem; display: grid; place-items: center; border-radius: 50%; background: var(--realce); color: var(--marca); font-weight: 700; line-height: 1; }
+.resposta { padding: 0 .9rem .6rem; border-top: 1px solid var(--linha); }
+.resposta p, .resposta ul { margin: .6rem 0; }
+.resposta ul { padding-left: 1.2rem; }
+
+/* ---- Escolha do investidor (avatar) ---- */
+.escolha { display: flex; flex-wrap: wrap; gap: .5rem; margin: 1rem 0 .4rem; }
+.escolha legend { font-weight: 700; font-size: 1rem; width: 100%; margin-bottom: .1rem; }
+.escolha label { padding: 0 1rem 0 .35rem; min-height: 52px; gap: .55rem; }
+.avatar { width: 2.4rem; height: 2.4rem; border-radius: 50%; display: grid; place-items: center; color: #fff; font-weight: 700; font-size: 1.05rem; background: #0b5c63; flex: none; }
+.avatar.av1 { background: #8a4b08; }
+.avatar.av2 { background: #5b3a8c; }
+.avatar.av3 { background: #8b1e3f; }
+
+/* ---- Simule: o que é uma cota ---- */
+.dica-cota { background: var(--realce); border: 1px solid var(--linha); border-radius: var(--raio); padding: .7rem .9rem; margin: .8rem 0; max-width: 42rem; }
+
+/* ---- Por que confiar ---- */
+.razoes { padding-left: 1.2rem; }
+.razoes li { margin: .6rem 0; max-width: 42rem; }
+@media (max-width: 30rem) {
+  .escolha { gap: .4rem; }
+  .escolha label { padding: 0 .7rem 0 .3rem; gap: .4rem; font-size: .95rem; }
+  .avatar { width: 2rem; height: 2rem; font-size: .95rem; }
+}

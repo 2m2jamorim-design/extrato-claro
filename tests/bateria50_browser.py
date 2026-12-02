@@ -157,7 +157,7 @@ with sync_playwright() as p:
                 esp = pg.evaluate("async (u) => { const E = await import('/src/engine.js'); return E.fmtBRL(u); }", m["saldo_final_u"])
                 tela = pg.inner_text(".cartoes .cartao:first-child")
                 assert esp in tela, f"{perfil} {m['mes']}: esperado {esp}, tela: {tela[:80]!r}"; n += 1
-        pg.goto(B + "#/confianca"); pg.wait_for_selector("dl code"); pg.wait_for_function("document.querySelectorAll('dl code').length >= 2 && document.querySelector('dl code').textContent.length >= 60")
+        pg.goto(B + "#/confianca"); pg.click("summary:has-text('conferir em detalhe')"); pg.wait_for_selector("dl code"); pg.wait_for_function("document.querySelectorAll('dl code').length >= 2 && document.querySelector('dl code').textContent.length >= 60")
         mostrados = [c.strip() for c in pg.locator("dl code").all_inner_texts()]
         reais = [hashlib.sha256(open(RAIZ + f, "rb").read()).hexdigest() for f in ["data/movimentos.csv", "data/cotacoes.csv"]]
         assert mostrados[:2] == reais, f"hash da página {mostrados[:2]} ≠ calculado {reais}"
