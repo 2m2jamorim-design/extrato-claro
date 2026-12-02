@@ -13,7 +13,8 @@
     "personas": "python3 tests/e2e_personas.py",
     "painel": "python3 tests/e2e_painel.py",
     "inicio": "python3 tests/e2e_inicio.py",
-    "analise": "python3 tests/e2e_analise.py"
+    "analise": "python3 tests/e2e_analise.py",
+    "aparencia": "python3 tests/e2e_aparencia.py"
   },
   "engines": {
     "node": ">=20"

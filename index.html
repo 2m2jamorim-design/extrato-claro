@@ -9,6 +9,7 @@
   <meta name="description" content="Saldo Explicado: um extrato de investimento internacional que qualquer pessoa entende. Demonstração com dados fictícios.">
   <title>Saldo Explicado — demonstração com dados fictícios</title>
   <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5c63'/%3E%3Cpath d='M8 22V10h4v12zm6 0V14h4v8zm6 0V8h4v14z' fill='%23fff'/%3E%3C/svg%3E">
+  <script src="src/tema-inicial.js"></script>
   <link rel="stylesheet" href="css/style.css">
   <link rel="alternate" type="application/json" href="api/index.json" title="API de leitura">
 </head>
@@ -16,11 +17,12 @@
   <a class="pular" href="#principal">Ir para o conteúdo</a>
   <div class="faixa" role="note">Demonstração com <strong>dados 100% fictícios</strong>. Nada aqui é recomendação de investimento.</div>
   <header class="topo">
-    <a class="marca" href="#/inicio">Saldo Explicado</a>
     <nav aria-label="Principal">
+      <a href="#/inicio" data-rota="inicio">Saldo Explicado</a>
       <a href="#/extrato" data-rota="extrato">Meu extrato</a>
       <a href="#/simule" data-rota="simule">Simule</a>
     </nav>
+    <div class="ajustes" id="ajustes" role="group" aria-label="Aparência"></div>
   </header>
   <main id="principal" tabindex="-1">
     <noscript><p class="aviso">Este site precisa de JavaScript para calcular o extrato no seu navegador. Nenhum dado sai do seu aparelho. Os dados também estão abertos em <a href="api/index.json">api/index.json</a>.</p></noscript>

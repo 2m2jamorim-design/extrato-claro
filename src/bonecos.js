@@ -196,6 +196,20 @@ function sorteio() {
 }
 setTimeout(sorteio, 5000);
 
+/** Faz um boneco mexer de vez em quando, sozinho, enquanto ele estiver na página (usado na tela Início, onde os três aparecem em destaque). Para quando a tela é trocada. */
+export function dandoVida(svg, tipo, [min, max] = [2600, 5200]) {
+  const volta = () => {
+    if (svg.isConnected) svg._vivo = true; else if (svg._vivo) return; // a tela foi trocada: encerra
+    const btn = svg.closest(".boneco-btn");
+    if (!document.hidden && !svg._ocupado && btn?.getAttribute("aria-expanded") !== "true") {
+      const lista = GRACINHAS[tipo] || GRACINHAS.duvida;
+      tocar(svg, lista[Math.floor(Math.random() * lista.length)]);
+    }
+    setTimeout(volta, min + Math.random() * (max - min));
+  };
+  setTimeout(volta, 900 + Math.random() * min);
+}
+
 // ---------- falas ----------
 const abertos = () => [...document.querySelectorAll('.boneco-btn[aria-expanded="true"]')];
 function acalmar(btn) { const sv = btn.querySelector(".boneco"); if (sv) for (const c of [...sv.classList]) if (c.startsWith("humor-")) sv.classList.remove(c); }

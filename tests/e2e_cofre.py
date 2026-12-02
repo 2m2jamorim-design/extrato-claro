@@ -47,7 +47,7 @@ with sync_playwright() as p:
     ok("movimentos importados" in m.inner_text("main"), "importou " + str(len(ana)) + " movimentos")
     m.fill("#imp-csv", "id,perfil\nx,y"); m.click("button:has-text('Importar')"); m.wait_for_timeout(400); ok("Faltam colunas" in m.inner_text("main"), "CSV com colunas faltando é recusado")
     m.goto(B + "#/extrato?perfil=meu&mes=2025-06"); m.wait_for_timeout(700)
-    ok(m.locator("#escolha-perfil label", has_text="Meu cofre").count() == 1, "perfil 'Meu cofre' aparece no extrato")
+    ok(m.locator("#sel-perfil option", has_text="Meu cofre").count() == 1, "perfil 'Meu cofre' aparece no extrato")
     ok(m.locator("h2", has_text="De onde vem o seu saldo").count() == 1 and "fecha ao centavo" in m.inner_text("main"), "análise 'De onde vem o seu saldo?' presente e fechando")
     print("   saldo:", m.locator(".cartao .valor").first.inner_text())
     m.screenshot(path="/tmp/shots/extrato_privado.png", full_page=True)
@@ -96,7 +96,7 @@ with sync_playwright() as p:
     m.check("#anotei"); m.click("text=Continuar"); m.wait_for_timeout(300); aba(m, "Aparelhos"); ok("revogado" in m.inner_text("main"), "aparelho aparece como revogado")
     aba(m, "Histórico"); ok("Aparelho revogado" in m.inner_text("main") and "Aparelho autorizado" in m.inner_text("main"), "histórico cifrado registra autorização e revogação")
     m.click("text=Bloquear agora"); m.wait_for_timeout(400); ok("Cofre bloqueado" in m.inner_text("main"), "bloquear agora")
-    m.goto(B + "#/extrato?perfil=meu"); m.wait_for_timeout(600); ok(m.locator("#escolha-perfil label", has_text="Meu cofre").count() == 0, "com o cofre fechado, os dados privados somem da memória e do extrato")
+    m.goto(B + "#/extrato?perfil=meu"); m.wait_for_timeout(600); ok(m.locator("#sel-perfil option", has_text="Meu cofre").count() == 0, "com o cofre fechado, os dados privados somem da memória e do extrato")
     m.goto(B + "#/cofre?extras=1"); m.wait_for_timeout(300); m.fill("#u-seg", SENHA); m.click("text=Abrir cofre"); m.wait_for_selector("text=Cofre aberto", timeout=20000); ok(True, "master reabre com a senha mestra depois da revogação")
 
     print("9) privacidade e telas")

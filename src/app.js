@@ -7,7 +7,9 @@ import {
 } from "./engine.js";
 
 import { h } from "./dom.js";
-import { boneco, ligarFala, linhaDoBoneco } from "./bonecos.js";
+import { boneco, ligarFala, linhaDoBoneco, dandoVida, tocar } from "./bonecos.js";
+import { iniciarAparencia } from "./aparencia.js";
+import { atualizarAjudante } from "./ajudante.js";
 import { iniciarCofre, paginaCofre, cofreAberto } from "./cofre.js";
 import { lerCotacoesDiarias, validarDiarias, criarSerie } from "./periodos.js";
 import { blocoAnalise, VISOES_VALIDAS } from "./analise.js";
@@ -21,6 +23,8 @@ if (EMBUTIDO) {
   document.body.replaceChildren(h("main", { style: null }, h("h1", {}, "Abra o Saldo Explicado diretamente"), h("p", {}, "Por segurança, este site não funciona dentro de outra página."), h("a", { class: "botao", href: location.href, target: "_top", rel: "noopener" }, "Abrir em tela cheia")));
 }
 const principal = document.getElementById("principal");
+const ajustes = document.getElementById("ajustes");
+if (ajustes) iniciarAparencia(ajustes);
 
 function s(tag, attrs = {}, ...filhos) {
   const el = document.createElementNS(NS, tag);
@@ -206,21 +210,52 @@ function paginaInicio() {
     return h("li", {}, btn, painel);
   });
   return h("div", {},
-    h("section", { class: "heroi" },
-      h("h1", {}, "Seu extrato, sem mistério."),
-      h("p", {}, "Quando você investe em cotas em dólar, o saldo muda por vários motivos ao mesmo tempo: você colocou dinheiro, retirou, a cota subiu ou caiu, o dólar mexeu, e houve custos. Aqui cada um desses motivos aparece separado, e a conta sempre fecha."),
-      h("div", { class: "acoes" },
-        h("a", { class: "botao", href: "#/extrato" }, "Ver um extrato de exemplo"),
-        h("a", { class: "botao claro", href: "#/simule" }, "Simular uma entrada"),
-        h("a", { class: "botao claro", href: "#/confianca" }, "Por que confiar?"))),
     h("section", { "aria-labelledby": "h-duvidas" },
-      h("h2", { id: "h-duvidas" }, "Tire suas dúvidas"),
+      h("h1", { id: "h-duvidas" }, "Tire suas dúvidas"),
+      h("p", { class: "suave" }, "Estes são os três ajudantes do Saldo Explicado. Passe o mouse (ou toque) em um deles para saber o que ele faz."),
+      ajudantesInicio(),
+      h("h2", { id: "h-perguntas" }, "Perguntas que as pessoas mais fazem"),
       h("p", { class: "suave" }, "Toque em uma pergunta para ver a resposta."),
-      h("ul", { class: "perguntas" }, itens)));
+      h("ul", { class: "perguntas" }, itens),
+      h("div", { class: "dica-cota" }, h("p", {}, h("strong", {}, "Quer saber se pode confiar nestes números? "), "Mostramos de onde eles vêm e como conferimos cada conta."), h("a", { class: "botao claro", href: "#/confianca" }, "Por que confiar?"))));
 }
 
-function ligar(escolhaPerfil, selectMes) {
-  escolhaPerfil.addEventListener("change", (e) => { if (!e.target.value) return; estado.perfil = e.target.value; atualizarHash(); atualizarExtrato(); });
+/** Os três bonecos da tela Início: sempre se mexendo, dizem o que fazem ao passar o mouse ou ao receber o foco, e explicam melhor ao clicar. */
+function ajudantesInicio() {
+  const lista = [
+    { tipo: "duvida", nome: "Boneco da dúvida", dica: "Eu tiro as suas dúvidas: explico cada palavra e ensino a analisar o extrato por dia, semana, quinzena, mês e ano.",
+      fala: ["Eu apareço ao lado das palavras difíceis e dos números. Toque em mim e eu explico em frases curtas.", "Também ensino, passo a passo, como analisar o seu extrato por dia, por semana, por quinzena, por mês e por ano, e como comparar dois períodos."],
+      link: ["Ver no meu extrato", "#/extrato"], humor: "duvida" },
+    { tipo: "grafico", nome: "Boneco do gráfico", dica: "Eu explico os números do gráfico: o maior, o menor, quanto deu no total e o que cada barra quer dizer.",
+      fala: ["Eu fico junto dos gráficos. Toque em mim e eu digo o que cada barra mostra, qual período foi o maior e qual foi o menor.", "Eu só explico o que o gráfico mostra, com os números dele. Não digo o que você deve fazer."],
+      link: ["Ver os gráficos no meu extrato", "#/extrato"], humor: "feliz" },
+    { tipo: "dinheiro", nome: "Boneco do dinheiro", dica: "Eu digo se a sua simulação está boa ou não e explico por quê: quanto vai para custos e quanto sobra.",
+      fala: ["Eu fico na tela Simule. Depois que você simula uma entrada, toque em mim: eu digo se o custo está baixo, médio ou alto e por quê.", "Eu falo só de custo e de sobra. Não digo se o investimento vai render."],
+      link: ["Ir para o Simule", "#/simule"], humor: "feliz" },
+  ];
+  const padrao = "Passe o mouse ou toque em um boneco para ouvir o que ele diz.";
+  const dica = h("p", { class: "ajudantes-dica", id: "ajudantes-dica", "aria-live": "polite" }, padrao);
+  const itens = lista.map((a, i) => {
+    const painel = h("div", { id: "ajudante-fala-" + i, class: "balao", role: "region", "aria-label": a.nome, hidden: true });
+    const sv = boneco(a.tipo);
+    const btn = h("button", { type: "button", class: "boneco-btn grande ajudante-btn", id: "ajudante-btn-" + i, "aria-expanded": "false", "aria-controls": painel.id, "aria-label": `${a.nome}: ${a.dica}` }, sv);
+    ligarFala(btn, painel, { aoAbrir: () => [h("p", {}, h("strong", {}, a.nome + ". ")), ...a.fala.map((x) => h("p", {}, x)), h("p", {}, h("a", { class: "botao claro", href: a.link[1] }, a.link[0] + " →"))], humor: () => a.humor });
+    const mostrar = () => { dica.replaceChildren(h("strong", {}, a.nome + ": "), a.dica); dica.dataset.i = String(i); tocar(sv, "pulo"); };
+    const limpar = () => { if (!document.querySelector(".ajudante-btn:hover, .ajudante-btn:focus-visible")) { dica.textContent = padrao; delete dica.dataset.i; } };
+    btn.addEventListener("mouseenter", mostrar); btn.addEventListener("focus", () => { if (btn.matches(":focus-visible")) mostrar(); });
+    btn.addEventListener("mouseleave", () => setTimeout(limpar, 0)); btn.addEventListener("blur", () => setTimeout(limpar, 0));
+    btn.addEventListener("click", () => { dica.replaceChildren(h("strong", {}, a.nome + ": "), a.dica); dica.dataset.i = String(i); });
+    dandoVida(sv, a.tipo);
+    return { li: h("li", { class: "ajudante" }, btn, h("span", { class: "ajudante-nome" }, a.nome)), painel };
+  });
+  return h("div", { class: "ajudantes-bloco" },
+    h("ul", { class: "ajudantes" }, itens.map((x) => x.li)),
+    dica,
+    itens.map((x) => x.painel));
+}
+
+function ligar(selectPerfil, selectMes) {
+  selectPerfil.addEventListener("change", () => { if (!selectPerfil.value) return; estado.perfil = selectPerfil.value; atualizarHash(); atualizarExtrato(); });
   selectMes.addEventListener("change", () => selecionarMes(selectMes.value));
 }
 function atualizarHash() {
@@ -233,24 +268,19 @@ function paginaExtrato() {
     return h("div", { class: "caixa-erro", role: "alert" }, h("strong", {}, "Não foi possível calcular."), " Os dados de origem têm problemas e, por segurança, nenhum extrato é mostrado:", h("ul", {}, D.valid.erros.map((e) => h("li", {}, e))));
   }
   const r = D.extratos[estado.perfil];
-  const escolhaPerfil = h("fieldset", { class: "segmentos escolha", id: "escolha-perfil" },
-    h("legend", {}, "Escolha um investidor"),
-    D.perfis.map((p, i) => h("label", {},
-      h("input", { type: "radio", name: "perfil", id: "perfil-" + p.id, value: p.id, checked: p.id === estado.perfil }),
-      h("span", { class: "avatar av" + (i % 4), "aria-hidden": "true" }, p.nome.trim().charAt(0).toUpperCase()),
-      h("span", { class: "nome" }, p.nome))));
+  const selPerfil = h("select", { id: "sel-perfil" }, D.perfis.map((p) => h("option", { value: p.id, selected: p.id === estado.perfil }, p.nome)));
   const mesesDisp = D.cotacoes.map((c) => c.mes).sort().slice(1);
   if (!mesesDisp.includes(estado.mes)) estado.mes = mesesDisp[mesesDisp.length - 1];
   const selMes = h("select", { id: "sel-mes" }, mesesDisp.map((m) => h("option", { value: m, selected: m === estado.mes }, nomeMes(m))));
-  ligar(escolhaPerfil, selMes);
+  ligar(selPerfil, selMes);
   const perfilInfo = D.perfis.find((p) => p.id === estado.perfil);
   const topo = h("div", {},
     h("h1", {}, "Meu extrato"),
     estado.pediuMeuFechado ? h("div", { class: "aviso", role: "status" }, "Você abriu um link para o seu extrato privado, mas o cofre está fechado. Abra o cofre em ", h("a", { href: "#/cofre" }, "Meu cofre"), " para ver. Enquanto isso, está aparecendo a pessoa fictícia Ana.") : null,
-    escolhaPerfil,
-    h("p", { class: "suave" }, perfilInfo.privado ? `${perfilInfo.nome}: ${perfilInfo.descricao}` : `${perfilInfo.nome} (pessoa fictícia): ${perfilInfo.descricao}`),
-    h("div", { class: "controles" },
+    h("div", { class: "controles filtros" },
+      h("div", {}, h("label", { for: "sel-perfil" }, "Investidor"), selPerfil),
       h("div", {}, h("label", { for: "sel-mes" }, "Mês"), selMes)),
+    h("p", { class: "suave" }, perfilInfo.privado ? `${perfilInfo.nome}: ${perfilInfo.descricao}` : `${perfilInfo.nome} (pessoa fictícia): ${perfilInfo.descricao}`),
     h("div", { class: "navegar-mes", role: "group", "aria-label": "Trocar de mês" },
       h("button", { type: "button", class: "botao claro", id: "mes-ant", disabled: mesesDisp.indexOf(estado.mes) <= 0, onclick: () => selecionarMes(mesesDisp[mesesDisp.indexOf(estado.mes) - 1]) }, "← Mês anterior"),
       h("button", { type: "button", class: "botao claro", id: "mes-seg", disabled: mesesDisp.indexOf(estado.mes) >= mesesDisp.length - 1, onclick: () => selecionarMes(mesesDisp[mesesDisp.indexOf(estado.mes) + 1]) }, "Próximo mês →")));
@@ -321,7 +351,7 @@ function blocoGrafico(meses, periodoMeses) {
   return h("section", { "aria-labelledby": "h-graf" }, h("h2", { id: "h-graf", tabindex: "-1" }, "Os 12 meses"),
     h("p", { class: "pequeno suave" }, "Toque numa coluna para ver aquele mês em todo o extrato. A faixa clara marca o período escolhido lá em cima."),
     h("div", { class: "controles" }, h("div", {}, h("label", { for: "sel-serie" }, "O que mostrar"), serie)),
-    linhaDoBoneco({ tipo: "grafico", rotulo: "Boneco do gráfico: toque para ouvir a explicação dos números do gráfico", convite: "Toque em mim e eu explico os números deste gráfico.", conteudo: () => explicarGrafico(meses, periodoMeses), humor: () => "feliz" }),
+    h("div", { id: "doll-grafico" }, linhaDoBoneco({ tipo: "grafico", rotulo: "Boneco do gráfico: toque para ouvir a explicação dos números do gráfico", convite: "Toque em mim e eu explico os números deste gráfico.", conteudo: () => explicarGrafico(meses, periodoMeses), humor: () => "feliz" })),
     noMes,
     grafico(meses, estado.serie, periodoMeses),
     h("p", { class: "pequeno suave" }, S.nota));
@@ -582,7 +612,7 @@ function paginaSimule() {
   };
   const saida = h("div", { "aria-live": "polite" });
   const valorDaCota = h("span", {});
-  const caixaCota = h("div", { class: "dica-cota" },
+  const caixaCota = h("div", { class: "dica-cota", id: "dica-cota", tabindex: "-1" },
     h("strong", {}, "O que é uma cota? "),
     "Uma fatia pequena do fundo, com preço em dólar. Você só compra cotas inteiras. ",
     valorDaCota);
@@ -859,6 +889,34 @@ function renderizar() {
   principal.replaceChildren(pagina());
   document.title = `${{ inicio: "Início", extrato: "Meu extrato", simule: "Simule", cofre: "Meu cofre", privacidade: "Privacidade", confianca: "Confiança", api: "API" }[paginas[nome] ? nome : "inicio"]} — Saldo Explicado`;
   if (foco) document.getElementById(foco)?.focus();
+  atualizarAjudante(nome === "extrato" || nome === "simule" ? nome : null, opcoesDoAjudante(nome));
+}
+
+/** Leva a pessoa até um trecho da tela e, se houver, abre o boneco dele. */
+function irPara(seletor, boneca) {
+  const alvo = document.querySelector(seletor);
+  if (!alvo) return;
+  alvo.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  if (alvo.matches("h1,h2,h3,input,select,button")) alvo.focus({ preventScroll: true });
+  const b = boneca ? (typeof boneca === "function" ? boneca() : document.querySelector(boneca)) : null;
+  if (b && b.getAttribute("aria-expanded") !== "true") b.click();
+}
+/** O que o ajudante do canto oferece em cada tela. */
+function opcoesDoAjudante(nome) {
+  if (nome === "extrato") return [
+    { rotulo: "Entender o que cada número significa", acao: () => irPara("#h-cinco", () => document.querySelector("#h-cinco")?.closest("section")?.querySelector(".ajuda-btn")) },
+    { rotulo: "Ver como ler o gráfico", acao: () => irPara("#h-graf", "#doll-grafico .boneco-btn") },
+    { rotulo: "Aprender a analisar por dia, semana, quinzena, mês ou ano", acao: () => irPara("#h-analise", "#doll-guia .boneco-btn") },
+    { rotulo: "Aprender a comparar dois períodos", acao: () => irPara("#h-comparar", "#doll-comparar .boneco-btn") },
+    { rotulo: "Conferir se a conta fecha", acao: () => irPara("#h-rec") },
+  ];
+  if (nome === "simule") return [
+    { rotulo: "Saber o que é uma cota", acao: () => irPara("#dica-cota") },
+    { rotulo: "Mudar o valor que eu envio", acao: () => irPara("#c-valor") },
+    { rotulo: "Saber se a minha simulação está boa", acao: () => irPara(".resultado-grande", () => document.querySelector(".boneco-dinheiro")?.closest("button")) },
+    { rotulo: "Ver para onde foi cada real", acao: () => irPara("table.passos") },
+  ];
+  return [];
 }
 
 let ultimaRota = null;
