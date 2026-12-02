@@ -5,15 +5,23 @@ Gera os dados FICTÍCIOS do projeto e o gabarito mensal.
 
 - data/cotacoes.csv       : preço da cota (USD) e câmbio de referência (BRL/USD) no fim de cada mês.
 - data/movimentos.csv     : movimentos de 3 perfis fictícios durante 12 meses.
+- data/cotacoes_diarias.csv: cotação FICTÍCIA de todos os dias do calendário (31/12/2024 a 31/12/2025). O último dia de cada
+                            mês é exatamente a cotação mensal e o dia 15 é exatamente a cotação usada nos aportes/resgates;
+                            entre esses pontos a série sobe ou desce em linha reta com uma oscilação pequena e repetível.
+- data/gabarito_periodos.csv: gabarito (frações exatas, implementação independente do motor) de todos os dias, semanas,
+                            quinzenas, meses e do ano, para os 3 perfis.
 - data/gabarito_mensal.csv: gabarito calculado por implementação INDEPENDENTE do motor em JavaScript
                             (aqui com frações exatas), usado nos testes para conferir o motor.
 
 Nada aqui é dado real. Valores em unidades inteiras: preço em centavos de dólar, câmbio em centésimos
 de real por dólar, dinheiro em "u" = 1/10.000 de real (1 real = 10000 u), sem ponto flutuante.
 """
+import calendar
 import csv
+import datetime
 import json
 import os
+import zlib
 from fractions import Fraction
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -170,6 +178,126 @@ def gabarito(linhas):
     return saida
 
 
+# ---------- cotações diárias fictícias ----------
+AMPL_PRECO = 5   # oscilação máxima de um dia, em centavos de dólar
+AMPL_CAMBIO = 2  # oscilação máxima de um dia, em centésimos de real
+
+
+def _ruido(data, sal, amplitude, envelope):
+    h = Fraction((zlib.crc32((sal + data).encode()) % 2001) - 1000, 1000)  # entre -1 e 1, sempre o mesmo para a mesma data
+    return meio_acima_sinal(amplitude * h * envelope)
+
+
+def meio_acima_sinal(x: Fraction) -> int:
+    return int((x + Fraction(1, 2)) // 1)
+
+
+def _trecho(a, b, ya, yb, d):
+    """Valor em linha reta entre (a, ya) e (b, yb) no dia d."""
+    return ya + (yb - ya) * Fraction(d - a, b - a)
+
+
+def cotacoes_diarias():
+    """[(data, preço_centavos, câmbio_centésimos)] de 2024-12-31 a 2025-12-31."""
+    saida = [("2024-12-31",) + marca("2024-12")]
+    for mes in MESES:
+        ano, m = int(mes[:4]), int(mes[5:])
+        n = calendar.monthrange(ano, m)[1]
+        p0, c0 = marca(mes_anterior(mes))
+        p15, c15 = cotacao_dia15(mes)
+        p1, c1 = marca(mes)
+        for d in range(1, n + 1):
+            data = "%s-%02d" % (mes, d)
+            if d == 15:
+                p, c = p15, c15
+            elif d == n:
+                p, c = p1, c1
+            else:
+                a, b = (0, 15) if d < 15 else (15, n)
+                env = Fraction(min(d - a, b - d) * 2, b - a)  # 0 nas pontas, 1 no meio do trecho
+                pa, ca, pb, cb = (p0, c0, p15, c15) if d < 15 else (p15, c15, p1, c1)
+                p = meio_acima_sinal(_trecho(a, b, pa, pb, d)) + _ruido(data, "P", AMPL_PRECO, env)
+                c = meio_acima_sinal(_trecho(a, b, ca, cb, d)) + _ruido(data, "C", AMPL_CAMBIO, env)
+            saida.append((data, p, c))
+    return saida
+
+
+# ---------- gabarito por período (independente do motor em JavaScript) ----------
+def _datas(ini, fim):
+    a, b = datetime.date.fromisoformat(ini), datetime.date.fromisoformat(fim)
+    while a <= b:
+        yield a.isoformat()
+        a += datetime.timedelta(days=1)
+
+
+def periodos_do_ano():
+    """[(tipo, id, ini, fim)] na mesma definição do site: dia, semana (1-7, 8-14, 15-21, 22-28, 29-fim), quinzena, mês, ano."""
+    out = []
+    for d in _datas("2025-01-01", "2025-12-31"):
+        out.append(("dia", d, d, d))
+    for mes in MESES:
+        ano, m = int(mes[:4]), int(mes[5:])
+        n = calendar.monthrange(ano, m)[1]
+        for i, (a, b) in enumerate([(1, 7), (8, 14), (15, 21), (22, 28), (29, n)], 1):
+            if a <= n:
+                out.append(("semana", "%s-S%d" % (mes, i), "%s-%02d" % (mes, a), "%s-%02d" % (mes, min(b, n))))
+        out.append(("quinzena", mes + "-Q1", mes + "-01", mes + "-15"))
+        out.append(("quinzena", mes + "-Q2", mes + "-16", "%s-%02d" % (mes, n)))
+        out.append(("mes", mes, mes + "-01", "%s-%02d" % (mes, n)))
+    out.append(("ano", "2025", "2025-01-01", "2025-12-31"))
+    return out
+
+
+def gabarito_periodos(linhas, diarias):
+    cot = {d: (Fraction(p), Fraction(c)) for d, p, c in diarias}
+    saida = []
+    for perfil in ("ana", "bruno", "carla"):
+        minhas = [l for l in linhas if l[0] == perfil]
+        for tipo, pid, ini, fim in periodos_do_ano():
+            dia_antes = (datetime.date.fromisoformat(ini) - datetime.timedelta(days=1)).isoformat()
+            pp, cp = cot[dia_antes]
+            pc, cc = cot[fim]
+            qtd0 = sum(l[3] for l in minhas if l[2] == "abertura") \
+                + sum(l[3] if l[2] == "aporte" else -l[3] for l in minhas if l[2] in ("aporte", "resgate") and l[1] < ini)
+            mov = sorted([l for l in minhas if l[2] != "abertura" and ini <= l[1] <= fim], key=lambda l: l[1])
+            lotes = [[qtd0, pp, cp]]
+            aportes = resgates = custos_entrada = custos_saida = Fraction(0)
+            ef_ativo = ef_cambio = Fraction(0)
+            for (_, data, t, q, pr, moeda, cam, tar) in mov:
+                if t == "aporte":
+                    aportes += q * pr * cam
+                    custos_entrada += tar * cam
+                    lotes.append([q, Fraction(pr), Fraction(cam)])
+                elif t == "resgate":
+                    resgates += q * pr * cam
+                    custos_saida += tar * cam
+                    falta = q
+                    for lote in lotes:
+                        usa = min(falta, lote[0])
+                        if usa:
+                            ef_ativo += usa * (pr - lote[1]) * lote[2]
+                            ef_cambio += usa * pr * (cam - lote[2])
+                            lote[0] -= usa
+                            falta -= usa
+                    assert falta == 0
+                elif t == "taxa":
+                    custos_entrada += q * pr * cam
+            for lote in lotes:
+                if lote[0]:
+                    ef_ativo += lote[0] * (pc - lote[1]) * lote[2]
+                    ef_cambio += lote[0] * pc * (cc - lote[2])
+            qtd_fim = sum(l[0] for l in lotes)
+            saldo_ini, saldo_fim = qtd0 * pp * cp, qtd_fim * pc * cc
+            custos = custos_entrada + custos_saida
+            entradas, saidas = aportes + custos_entrada, resgates - custos_saida
+            res = ef_ativo + ef_cambio - custos
+            assert saldo_ini + entradas - saidas + res == saldo_fim, (perfil, pid)
+            saida.append({"perfil": perfil, "tipo": tipo, "id": pid, "ini": ini, "fim": fim, "qtd_inicial": qtd0, "qtd_final": qtd_fim,
+                          "saldo_inicial_u": int(saldo_ini), "entradas_u": int(entradas), "saidas_u": int(saidas), "custos_u": int(custos),
+                          "efeito_ativo_u": int(ef_ativo), "efeito_cambio_u": int(ef_cambio), "resultado_liquido_u": int(res), "saldo_final_u": int(saldo_fim)})
+    return saida
+
+
 def main():
     os.makedirs(DATA, exist_ok=True)
     with open(os.path.join(DATA, "cotacoes.csv"), "w", newline="", encoding="utf-8") as f:
@@ -190,7 +318,26 @@ def main():
         w.writerow(cols)
         for g in gab:
             w.writerow([g[c] for c in cols])
-    print("linhas de movimento:", len(linhas), "| meses x perfis no gabarito:", len(gab))
+    diarias = cotacoes_diarias()
+    for d, p, c in diarias:  # os pontos de ancoragem têm de bater exatamente com as cotações mensais e com o dia 15 dos movimentos
+        if d[8:] == "15" and d[:7] in MESES:
+            assert (p, c) == cotacao_dia15(d[:7]), d
+        n = calendar.monthrange(int(d[:4]), int(d[5:7]))[1]
+        if int(d[8:]) == n and d[:7] in MESES:
+            assert (p, c) == marca(d[:7]), d
+    with open(os.path.join(DATA, "cotacoes_diarias.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        w.writerow(["id", "data", "preco_cota_usd", "cambio_referencia"])
+        for d, p, c in diarias:
+            w.writerow(["D-" + d, d, dec(p, 2), dec(c, 2)])
+    gp = gabarito_periodos(linhas, diarias)
+    with open(os.path.join(DATA, "gabarito_periodos.csv"), "w", newline="", encoding="utf-8") as f:
+        w = csv.writer(f, lineterminator="\n")
+        cols = list(gp[0].keys())
+        w.writerow(cols)
+        for g in gp:
+            w.writerow([g[c] for c in cols])
+    print("linhas de movimento:", len(linhas), "| meses x perfis no gabarito:", len(gab), "| dias:", len(diarias), "| períodos no gabarito:", len(gp))
 
 
 if __name__ == "__main__":

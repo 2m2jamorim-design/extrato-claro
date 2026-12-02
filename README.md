@@ -17,7 +17,7 @@ npm run api            # regenera /api/v1 a partir de data/
 ## Como está organizado
 | Pasta | Conteúdo |
 |---|---|
-| `data/` | Fonte da verdade: `movimentos.csv`, `cotacoes.csv`, `gabarito_mensal.csv` (cálculo independente), regras, glossário, dicionário de colunas |
+| `data/` | Fonte da verdade: `movimentos.csv`, `cotacoes.csv`, `gabarito_mensal.csv` e `gabarito_periodos.csv` (cálculo independente), `cotacoes_diarias.csv` (cotações diárias fictícias), regras, glossário, dicionário de colunas |
 | `src/engine.js` | Motor de cálculo (funções puras, números inteiros) |
 | `src/app.js` | Interface (sem `innerHTML`; texto sempre via `textContent`) |
 | `src/vault.js`, `src/cofre.js`, `src/storage.js` | Cofre local cifrado, autorização de aparelhos, telas e armazenamento no aparelho |

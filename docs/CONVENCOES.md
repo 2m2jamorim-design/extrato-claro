@@ -36,3 +36,11 @@ Regra REG-7.2: cotas só podem ser resgatadas 30 dias após a compra. Resgate de
 
 ## Sem percentual de retorno
 Regra REG-RET-1: o extrato mostra valores em reais, nunca "rentabilidade %".
+
+## Análise por período (dia, semana, quinzena, mês, ano)
+- **Cotações diárias** (`data/cotacoes_diarias.csv`, fictícias): 366 dias de 31/12/2024 a 31/12/2025. O último dia de cada mês é exatamente a cotação mensal, e o dia 15 é a cotação usada nas compras e vendas da demonstração; entre esses pontos a série é interpolada com uma oscilação fixa e determinística. Por isso **os números mensais não mudaram**. O site confere, ao carregar, que as datas são seguidas e que o fim de cada mês bate com a cotação mensal; se não bater, a análise por período não é mostrada.
+- **Períodos**: dia; semana = blocos do mês (1–7, 8–14, 15–21, 22–28, 29–fim); quinzena = 1–15 e 16–fim; mês; ano. Os blocos de semana não são semanas do calendário.
+- **Conta**: a mesma do mês. A posição no começo do período é marcada na cotação do **dia anterior** ao primeiro dia; compras entram pelo próprio preço; vendas saem em FIFO; resultado = efeito da cota + efeito do dólar − custos; saldo inicial + entradas − saídas + resultado = saldo final, exato em u (1/10.000 de real). Se a conta não fechar ou faltar cotação, a tela mostra “não foi possível calcular” e nenhum número.
+- **Somam entre períodos** (exatos em u): resultado líquido, entradas, saídas, custos e a variação do saldo. **Não somam**: a divisão “da cota” e “do dólar”, porque cada período mede a partir do seu próprio começo (termos cruzados). A tela nunca soma essa divisão entre períodos e avisa a pessoa.
+- **Comparação**: só em reais (sem percentual). “Melhor” = maior resultado líquido em reais. A diferença é decomposta em cota + dólar − custos e a soma das partes é exatamente a diferença (conferido nos testes e mostrado na tela). Avisos automáticos: quantidade média de cotas diferente, número de dias diferente, e que dinheiro colocado/retirado não é resultado.
+- **Conferências**: `tests/periodos.test.mjs` compara o mês do motor novo com o extrato mensal, os 1.383 períodos com `data/gabarito_periodos.csv` (calculado de forma independente em Python com frações exatas), a soma entre escalas e as identidades da conta. `tests/e2e_analise.py` confere a tela.

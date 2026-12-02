@@ -9,6 +9,8 @@ import {
 import { h } from "./dom.js";
 import { boneco, ligarFala, linhaDoBoneco } from "./bonecos.js";
 import { iniciarCofre, paginaCofre, cofreAberto } from "./cofre.js";
+import { lerCotacoesDiarias, validarDiarias, criarSerie } from "./periodos.js";
+import { blocoAnalise, VISOES_VALIDAS } from "./analise.js";
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -28,7 +30,7 @@ function s(tag, attrs = {}, ...filhos) {
 }
 
 // ---------- dados ----------
-const estado = { carregado: false, perfil: "ana", mes: "2025-12", nivel: "facil", serie: "resultado", periodo: "ano" };
+const estado = { carregado: false, perfil: "ana", mes: "2025-12", nivel: "facil", serie: "resultado", periodo: "ano", visao: "quinzena", serieP: "resultado", pSel: null, cmpA: null, cmpB: null };
 let D = null;
 
 async function carregar() {
@@ -37,16 +39,20 @@ async function carregar() {
     if (!r.ok) throw new Error(`${p}: ${r.status}`);
     return tipo === "json" ? r.json() : r.text();
   };
-  const [csvCot, csvMov, glossario, perfis, regras] = await Promise.all([
+  const [csvCot, csvMov, glossario, perfis, regras, csvDia] = await Promise.all([
     buscar("data/cotacoes.csv"), buscar("data/movimentos.csv"),
     buscar("data/glossario.json", "json"), buscar("data/perfis.json", "json"), buscar("data/regras.json", "json"),
+    buscar("data/cotacoes_diarias.csv").catch(() => null),
   ]);
   const cotacoes = lerCotacoes(csvCot);
   const movimentos = lerMovimentos(csvMov);
   const valid = validarLivro(movimentos, cotacoes);
   const extratos = {};
   if (valid.ok) for (const p of perfis.perfis) extratos[p.id] = calcularExtrato(movimentos.filter((l) => l.perfil === p.id), cotacoes);
-  D = { csvCot, csvMov, cotacoes, movimentos, glossario, perfis: perfis.perfis, regras, valid, extratos, conhecidos: idsConhecidosDe(movimentos, cotacoes) };
+  // Cotações diárias (fictícias): só valem se passarem na conferência (datas seguidas e fim de mês igual à cotação mensal).
+  let serieDiaria = null, errosDiarias = [];
+  if (csvDia) { try { const dia = lerCotacoesDiarias(csvDia); errosDiarias = validarDiarias(dia, cotacoes); if (!errosDiarias.length) serieDiaria = criarSerie(dia); } catch (e) { errosDiarias = [String(e.message || e)]; } }
+  D = { serieDiaria, errosDiarias, csvCot, csvMov, cotacoes, movimentos, glossario, perfis: perfis.perfis, regras, valid, extratos, conhecidos: idsConhecidosDe(movimentos, cotacoes) };
   estado.carregado = true;
 }
 
@@ -217,7 +223,10 @@ function ligar(escolhaPerfil, selectMes) {
   escolhaPerfil.addEventListener("change", (e) => { if (!e.target.value) return; estado.perfil = e.target.value; atualizarHash(); atualizarExtrato(); });
   selectMes.addEventListener("change", () => selecionarMes(selectMes.value));
 }
-function atualizarHash() { history.replaceState(null, "", `#/extrato?perfil=${estado.perfil}&mes=${estado.mes}&serie=${estado.serie}&periodo=${estado.periodo}`); }
+function atualizarHash() {
+  const extra = `&visao=${estado.visao}` + (estado.pSel ? `&sel=${estado.pSel}` : "") + (estado.cmpA ? `&a=${estado.cmpA}` : "") + (estado.cmpB ? `&b=${estado.cmpB}` : "");
+  history.replaceState(null, "", `#/extrato?perfil=${estado.perfil}&mes=${estado.mes}&serie=${estado.serie}&periodo=${estado.periodo}${extra}`);
+}
 
 function paginaExtrato() {
   if (!D.valid.ok) {
@@ -250,7 +259,7 @@ function paginaExtrato() {
   const idx = r.meses.findIndex((x) => x.mes === estado.mes);
   const anterior = idx > 0 ? r.meses[idx - 1] : null;
   const periodoMeses = mesesDoPeriodo(r.meses, estado.mes, estado.periodo);
-  return h("div", {}, topo, blocoCinco(m, anterior), blocoPeriodo(periodoMeses), blocoGrafico(r.meses, periodoMeses), blocoMercado(m, anterior), blocoReconciliacao(m), blocoFrases(m), blocoComposicao(periodoMeses), blocoTabela(r.meses), blocoConta(m), blocoLinhas(m), blocoExportar(r.meses));
+  return h("div", {}, topo, blocoCinco(m, anterior), blocoPeriodo(periodoMeses), blocoGrafico(r.meses, periodoMeses), blocoAnalise({ estado, linhas: D.movimentos.filter((l) => l.perfil === estado.perfil), serie: D.serieDiaria, mesesDisp, aoMudar: (irPara) => { atualizarHash(); atualizarExtrato(irPara); } }), blocoMercado(m, anterior), blocoReconciliacao(m), blocoFrases(m), blocoComposicao(periodoMeses), blocoTabela(r.meses), blocoConta(m), blocoLinhas(m), blocoExportar(r.meses));
 }
 
 function blocoCinco(m, ant) {
@@ -835,6 +844,8 @@ function rota() {
   if (q.get("mes") && /^\d{4}-\d{2}$/.test(q.get("mes"))) estado.mes = q.get("mes");
   if (q.get("serie") && Object.hasOwn(SERIES, q.get("serie"))) estado.serie = q.get("serie");
   if (["mes", "tri", "ano"].includes(q.get("periodo"))) estado.periodo = q.get("periodo");
+  if (VISOES_VALIDAS.includes(q.get("visao"))) estado.visao = q.get("visao");
+  for (const [par, chave] of [["sel", "pSel"], ["a", "cmpA"], ["b", "cmpB"]]) if (/^\d{4}-\d{2}(-[0-9A-Z]{1,2})?$/.test(q.get(par) || "")) estado[chave] = q.get(par);
   return nome || "inicio";
 }
 

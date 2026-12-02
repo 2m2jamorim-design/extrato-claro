@@ -413,7 +413,7 @@ export function calcularExtrato(linhasPerfil, cotacoes, { carenciaDias = 30 } = 
 }
 
 // Valores em centavos como o usuário os lê, com linha de ajuste quando os arredondamentos não fecham.
-function montarExibicao(m) {
+export function montarExibicao(m) {
   const c = arredondarCentavos;
   const e = {
     saldoInicial: c(m.saldoInicial), entradas: c(m.entradas), saidas: c(m.saidas),

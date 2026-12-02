@@ -35,7 +35,7 @@ with sync_playwright() as p:
     # todas as séries desenham e respondem
     for k in ["resultado", "saldo", "colocou", "retirou", "custos", "cota", "dolar"]:
         pg.select_option("#sel-serie", k); pg.wait_for_timeout(120)
-        ok(pg.locator(".grafico .hit").count() == 12 and bool(pg.inner_text(".leitura-mes")), f"gráfico '{k}': 12 colunas clicáveis e leitura do mês")
+        ok(pg.locator("section[aria-labelledby=h-graf] .grafico .hit").count() == 12 and bool(pg.inner_text("section[aria-labelledby=h-graf] .leitura-mes")), f"gráfico '{k}': 12 colunas clicáveis e leitura do mês")
     # tudo fecha, em todos os perfis, meses e períodos
     ruins = []
     for perfil in ["ana", "bruno", "carla"]:
