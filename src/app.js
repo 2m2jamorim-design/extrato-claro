@@ -217,7 +217,8 @@ function blocoGrafico(meses) {
 }
 
 function grafico(meses, tipo) {
-  const L = 720, A = 280, mE = 56, mD = 12, mT = 22, mB = 38;
+  const estreito = window.innerWidth < 600; // no celular o desenho usa o tamanho real da tela, para as letras não encolherem
+  const L = estreito ? 340 : 720, A = estreito ? 250 : 280, mE = estreito ? 68 : 56, mD = 12, mT = 22, mB = 38;
   const valores = meses.map((m) => (tipo === "saldo" ? m.exibicao.saldoFinal : m.exibicao.resultadoLiquido));
   const max = Math.max(0, ...valores), min = Math.min(0, ...valores);
   const faixa = max - min || 1;
@@ -262,7 +263,8 @@ function blocoComposicao(meses) {
   let acum = 0; const pos = itens.map((it) => { const ini = it.tipo === "total" ? 0 : acum; const fim = it.tipo === "total" ? it.v : acum + it.v; if (it.tipo !== "total") acum = fim; else acum = it.v; return { ...it, ini, fim }; });
   const max = Math.max(0, ...pos.flatMap((p) => [p.ini, p.fim])), min = Math.min(0, ...pos.flatMap((p) => [p.ini, p.fim]));
   const faixa = max - min || 1;
-  const L = 720, linhaH = 34, mE = 150, mD = 110, A = pos.length * linhaH + 12;
+  const estreito = window.innerWidth < 600;
+  const L = estreito ? 340 : 720, linhaH = 34, mE = estreito ? 98 : 150, mD = estreito ? 84 : 110, A = pos.length * linhaH + 12;
   const x = (v) => mE + ((v - min) / faixa) * (L - mE - mD);
   const g = s("svg", { class: "grafico", viewBox: `0 0 ${L} ${A}`, role: "img", "aria-label": `Como o saldo de ${brl(e.saldoFinal)} se formou entre ${nomeMes(c.primeiroMes)} e ${nomeMes(c.ultimoMes)}. Os valores exatos estão na lista abaixo.` });
   g.append(s("title", {}, "De onde vem o seu saldo"));
@@ -304,13 +306,16 @@ function blocoTabela(meses) {
         return h("li", {}, h("strong", {}, nomeMes(m.mes)), `: resultado ${brl(e.resultadoLiquido, { sinal: true })}, porque ${causas.join(", ")}.`);
       })))
     : h("p", {}, "Neste perfil, nenhum mês teve resultado negativo.");
+  const tabela12 = h("table", { class: "tabela-cartoes" },
+    h("caption", {}, "Mesmos números do gráfico, mês a mês"),
+    h("thead", {}, h("tr", {}, cab.map((c) => h("th", { scope: "col" }, c)))),
+    h("tbody", {}, linhas));
   return h("section", { "aria-labelledby": "h-tab" },
     h("h2", { id: "h-tab" }, "Tabela dos 12 meses"),
     h("p", { class: "pequeno suave" }, "Todos os valores em reais (R$). Em telas pequenas, cada mês aparece como um cartão."),
-    h("div", { class: "rolagem" }, h("table", { class: "tabela-cartoes" },
-      h("caption", {}, "Mesmos números do gráfico, mês a mês"),
-      h("thead", {}, h("tr", {}, cab.map((c) => h("th", { scope: "col" }, c)))),
-      h("tbody", {}, linhas))),
+    window.innerWidth < 600
+      ? h("details", {}, h("summary", {}, "Ver a tabela mês a mês"), h("div", { class: "rolagem" }, tabela12))
+      : h("div", { class: "rolagem" }, tabela12),
     explic);
 }
 

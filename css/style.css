@@ -213,3 +213,18 @@ select, textarea, input[type="file"] { max-width: 100%; }
   .topo nav a { padding: 0 .55rem; min-height: 44px; }
   .heroi { padding-top: .6rem; }
 }
+
+/* Celular: números nunca quebram no meio, códigos de origem inteiros, cartões e tabela mais arrumados. */
+.recon td:last-child, table.passos td:last-child { text-align: right; }
+@media (min-width: 22.5rem) { .recon td:last-child, table.passos td:last-child { white-space: nowrap; } }
+.recon td:first-child { padding-right: .5rem; }
+.fonte code { overflow-wrap: normal; white-space: nowrap; }
+@media (max-width: 30rem) {
+  main { padding-left: 1rem; padding-right: 1rem; }
+  h1 { font-size: 1.7rem; line-height: 1.2; }
+  h2 { font-size: 1.3rem; }
+  .recon { max-width: 100%; width: 100%; }
+  .recon td { padding: .55rem .25rem; }
+  .fonte { line-height: 1.9; }
+  details > summary { padding: .7rem .8rem; }
+}
