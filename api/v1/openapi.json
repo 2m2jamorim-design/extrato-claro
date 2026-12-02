@@ -1,7 +1,7 @@
 {
   "openapi": "3.0.3",
   "info": {
-    "title": "Extrato Claro — API de leitura",
+    "title": "Saldo Explicado — API de leitura",
     "version": "1.0.0",
     "description": "Dados 100% fictícios (Hacklab Glina 2026). Valores monetários em unidades inteiras: 'u' = 1/10.000 de real; preço em centavos de dólar; câmbio em centésimos de real por dólar. Fonte da verdade: data/*.csv. Somente leitura."
   },

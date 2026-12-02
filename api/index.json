@@ -1,7 +1,7 @@
 {
   "aviso": "Dados 100% fictícios (Hacklab Glina 2026). Valores monetários em unidades inteiras: 'u' = 1/10.000 de real; preço em centavos de dólar; câmbio em centésimos de real por dólar. Fonte da verdade: data/*.csv. Somente leitura.",
   "versao_api": "1",
-  "nome": "Extrato Claro — API de leitura",
+  "nome": "Saldo Explicado — API de leitura",
   "openapi": "/api/v1/openapi.json",
   "guia_para_ias": "/llms.txt",
   "recursos": [

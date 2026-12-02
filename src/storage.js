@@ -1,7 +1,7 @@
 // Guarda o estado do cofre NESTE aparelho (IndexedDB). O que fica aqui já está cifrado (ver vault.js).
 // A chave do navegador (não extraível) e o pedido pendente também ficam aqui. Nada disso sai do aparelho.
 // Sem IndexedDB (ex.: alguns modos privados), usa memória: funciona, mas some ao fechar a aba.
-const NOME = "extrato-claro-cofre", LOJA = "kv";
+const NOME = "saldo-explicado-cofre", LOJA = "kv";
 const memoria = new Map();
 let dbPromessa = null;
 

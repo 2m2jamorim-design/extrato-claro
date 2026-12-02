@@ -10,6 +10,13 @@ import { h } from "./dom.js";
 import { iniciarCofre, paginaCofre, cofreAberto } from "./cofre.js";
 
 const NS = "http://www.w3.org/2000/svg";
+
+// Anti-clickjacking: o GitHub Pages não deixa configurar o cabeçalho frame-ancestors; se alguém embutir este site em
+// outra página, não mostramos nada (principalmente o cofre) e oferecemos abrir diretamente.
+const EMBUTIDO = window.top !== window.self;
+if (EMBUTIDO) {
+  document.body.replaceChildren(h("main", { style: null }, h("h1", {}, "Abra o Saldo Explicado diretamente"), h("p", {}, "Por segurança, este site não funciona dentro de outra página."), h("a", { class: "botao", href: location.href, target: "_top", rel: "noopener" }, "Abrir em tela cheia")));
+}
 const principal = document.getElementById("principal");
 
 function s(tag, attrs = {}, ...filhos) {
@@ -341,7 +348,11 @@ function blocoExportar(meses) {
 
 // ---------- simulador ----------
 function lerCampo(txt, casas) {
-  const t = String(txt).trim().replace(/\s/g, "").replace(/\./g, "").replace(",", ".");
+  // Aceita 1.000,50 (padrão brasileiro), 1000,50, 1000.50 e 1000. Um ponto seguido de 3 dígitos é separador de milhar;
+  // um ponto seguido de 1 ou 2 dígitos, sem vírgula, é decimal (quem digita 10.50 quer dizer dez e cinquenta).
+  let t = String(txt).trim().replace(/\s/g, "").replace(/^R\$/i, "").replace(/^US\$/i, "");
+  if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
+  else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
   return decimalParaInteiro(t, casas);
 }
 
@@ -377,7 +388,9 @@ function paginaSimule() {
       tarifaUsd: estado.nivel === "dificil" ? lerCampo(campos.tarifa.value, 2) : PARAMETROS_PADRAO.tarifaUsd,
       precoCota: estado.nivel === "dificil" ? lerCampo(campos.cota.value, 2) : PARAMETROS_PADRAO.precoCota,
     };
-    const r = simular(v);
+    const nomes = { valorBRL: "Quanto você envia", cambioRef: "Câmbio de referência", descontoBp: "Taxa de entrada", margemBp: "Margem do câmbio", tarifaUsd: "Tarifa fixa", precoCota: "Preço da cota" };
+    const ruins = Object.entries(v).filter(([, x]) => !Number.isInteger(x) || x < 0).map(([k]) => nomes[k]);
+    const r = ruins.length ? { ok: false, erro: `Confira ${ruins.length > 1 ? "os campos" : "o campo"} "${ruins.join('", "')}": use só números positivos, como 10.200,00 (com até 2 casas depois da vírgula).` } : simular(v);
     if (!r.ok) { saida.replaceChildren(h("div", { class: "caixa-erro", role: "alert" }, r.erro)); return; }
     saida.replaceChildren(resultadoSimulacao(r));
   };
@@ -558,7 +571,7 @@ function renderizar() {
   document.querySelectorAll(".topo nav a").forEach((a) => (a.dataset.rota === (paginas[nome] ? nome : "inicio") ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
   const foco = document.activeElement?.id;
   principal.replaceChildren(pagina());
-  document.title = `${{ inicio: "Início", extrato: "Meu extrato", simule: "Simule", cofre: "Meu cofre", privacidade: "Privacidade", confianca: "Confiança", api: "API" }[paginas[nome] ? nome : "inicio"]} — Extrato Claro`;
+  document.title = `${{ inicio: "Início", extrato: "Meu extrato", simule: "Simule", cofre: "Meu cofre", privacidade: "Privacidade", confianca: "Confiança", api: "API" }[paginas[nome] ? nome : "inicio"]} — Saldo Explicado`;
   if (foco) document.getElementById(foco)?.focus();
 }
 
@@ -570,8 +583,8 @@ window.addEventListener("hashchange", () => {
   ultimaRota = nome;
 });
 
-carregar().then(() => iniciarCofre({ D, renderizar, registrarPrivado, limparPrivado })).then(() => { ultimaRota = rota(); renderizar(); }).catch((e) => {
+(EMBUTIDO ? Promise.resolve() : carregar().then(() => iniciarCofre({ D, renderizar, registrarPrivado, limparPrivado })).then(() => { ultimaRota = rota(); renderizar(); }).catch((e) => {
   principal.replaceChildren(h("div", { class: "caixa-erro", role: "alert" }, h("strong", {}, "Não foi possível carregar os dados. "), "Abra este site por um endereço web (não direto do arquivo). Detalhe técnico: " + e.message));
-});
+}));
 
 void COLUNAS_MOVIMENTOS;

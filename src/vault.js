@@ -25,7 +25,7 @@ const td = new TextDecoder();
 export const VERSAO = 1;
 export const KDF_ITER = 600000; // OWASP: mínimo de 600.000 para PBKDF2-HMAC-SHA256
 const ITER_MIN = 1000, ITER_MAX = 5000000;
-const MAX_TEXTO = 400000;
+const MAX_TEXTO = 2000000;
 const ALFABETO = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; // 32 símbolos, sem I e O
 
 export class ErroCofre extends Error {
@@ -100,6 +100,7 @@ async function decifrar(chave, env, aad, codigoErro = "falha_decifrar") {
   try {
     return new Uint8Array(await S.decrypt({ name: "AES-GCM", iv: deB64(env.iv), additionalData: te.encode(aad) }, chave, deB64(env.ct)));
   } catch {
+    if (codigoErro === "dados_ilegiveis") throw new ErroCofre(codigoErro, "Não consegui ler estes dados com a chave deste aparelho. Provavelmente foram gravados depois de uma revogação (a chave do cofre foi trocada) ou pertencem a outro cofre. Neste aparelho, use Segurança → Apagar este aparelho e peça uma nova autorização ao usuário master.");
     throw new ErroCofre(codigoErro, "Senha ou código incorreto, ou os dados foram alterados.");
   }
 }
@@ -118,7 +119,7 @@ async function abrirDados(vk, vaultId, env) {
 
 function dadosIniciais({ nomeCofre, aparelhoId, nomeAparelho, papel, agora }) {
   return {
-    v: VERSAO, nomeCofre, ledger: [],
+    v: VERSAO, nomeCofre, ledger: [], removidos: [],
     aparelhos: [{ id: aparelhoId, nome: nomeAparelho, papel, status: "ativo", criadoEm: agora }],
     auditoria: [{ t: agora, evento: papel === "master" ? "Cofre criado" : "Aparelho ativado", aparelho: nomeAparelho }],
     config: { autoBloqueioMin: 5 },
@@ -215,7 +216,7 @@ export async function reautenticar(estado, senha) {
 // ---------- pareamento por pedido e aprovação do master ----------
 /** Código de conferência: 60 bits do hash da chave pública + nonce, em 12 caracteres. Compare nos dois aparelhos. */
 export async function codigoConferencia(pubRaw, nonce) {
-  const h = new Uint8Array(await S.digest("SHA-256", concat(te.encode("extrato-claro/conf/v1"), pubRaw, nonce)));
+  const h = new Uint8Array(await S.digest("SHA-256", concat(te.encode("saldo-explicado/conf/v1"), pubRaw, nonce)));
   let s = "";
   for (let i = 0; i < 12; i++) { if (i && i % 4 === 0) s += "-"; s += ALFABETO[h[i] & 31]; }
   return s;
@@ -243,7 +244,7 @@ async function chaveDeAutorizacao(privada, publicaRaw, nonce, vaultId, idPedido)
   const pub = await S.importKey("raw", publicaRaw, { name: "ECDH", namedCurve: "P-256" }, false, []);
   const bits = await S.deriveBits({ name: "ECDH", public: pub }, privada, 256);
   const base = await S.importKey("raw", bits, "HKDF", false, ["deriveKey"]);
-  return S.deriveKey({ name: "HKDF", hash: "SHA-256", salt: nonce, info: te.encode(`extrato-claro/aut/v1/${vaultId}/${idPedido}`) }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
+  return S.deriveKey({ name: "HKDF", hash: "SHA-256", salt: nonce, info: te.encode(`saldo-explicado/aut/v1/${vaultId}/${idPedido}`) }, base, { name: "AES-GCM", length: 256 }, false, ["encrypt", "decrypt"]);
 }
 
 /** No aparelho MASTER, depois de a pessoa conferir o código e digitar a senha de novo. */
@@ -392,15 +393,29 @@ export async function revogarAparelho(estado, sessao, aparelhoId, { iter = KDF_I
 
 // ---------- sincronizar entre aparelhos (arquivo/texto cifrado, sem servidor) ----------
 const PESO_STATUS = { convidado: 0, ativo: 1, revogado: 2 };
-export function mesclarDados(a, b) {
-  const porId = (xs, escolher) => { const m = new Map(); for (const x of xs) { const ant = m.get(x.id); m.set(x.id, ant ? escolher(ant, x) : x); } return [...m.values()]; };
-  const ledger = porId([...a.ledger, ...b.ledger], (x) => x);
-  const aparelhos = porId([...a.aparelhos, ...b.aparelhos], (x, y) => (PESO_STATUS[y.status] > PESO_STATUS[x.status] ? y : x));
+export function mesclarDados(a, b, { agora = new Date().toISOString() } = {}) {
+  const removidos = new Set([...(a.removidos || []), ...(b.removidos || [])]);
+  const mapa = new Map(); const conflitos = [];
+  for (const x of [...a.ledger, ...b.ledger]) {
+    if (removidos.has(x.id)) continue;
+    const ant = mapa.get(x.id);
+    if (!ant) mapa.set(x.id, x);
+    else if (JSON.stringify(ant) !== JSON.stringify(x)) conflitos.push(x.id);
+  }
+  const apar = new Map();
+  for (const x of [...a.aparelhos, ...b.aparelhos]) { const ant = apar.get(x.id); apar.set(x.id, !ant || PESO_STATUS[x.status] > PESO_STATUS[ant.status] ? x : ant); }
   const visto = new Set(); const auditoria = [];
   for (const e of [...a.auditoria, ...b.auditoria].sort((x, y) => (x.t < y.t ? -1 : x.t > y.t ? 1 : 0))) {
     const k = `${e.t}|${e.evento}|${e.aparelho}`; if (!visto.has(k)) { visto.add(k); auditoria.push(e); }
   }
-  return { ...a, ledger, aparelhos, auditoria: auditoria.slice(-200) };
+  for (const id of new Set(conflitos)) auditoria.push({ t: agora, evento: `Conflito na sincronização: o movimento ${id} é diferente nos dois aparelhos; foi mantido o deste aparelho`, aparelho: "" });
+  return { ...a, ledger: [...mapa.values()], removidos: [...removidos], aparelhos: [...apar.values()], auditoria: auditoria.slice(-200) };
+}
+/** Remove movimentos e guarda a remoção, para que a sincronização não os traga de volta. */
+export function removerMovimentos(sessao, ids) {
+  const set = new Set(ids);
+  sessao.dados.ledger = sessao.dados.ledger.filter((x) => !set.has(x.id));
+  sessao.dados.removidos = [...new Set([...(sessao.dados.removidos || []), ...set])];
 }
 export function exportarSnapshot(estado) { return codificar("SN1", { v: 1, vaultId: estado.vaultId, dados: estado.dados }); }
 export async function importarSnapshot(estado, sessao, texto) {
@@ -410,6 +425,20 @@ export async function importarSnapshot(estado, sessao, texto) {
   sessao.dados = mesclarDados(sessao.dados, outros);
   registrar(sessao, "Dados sincronizados de outro aparelho");
   return salvar(estado, sessao);
+}
+
+/**
+ * Duas abas do mesmo aparelho podem gravar no mesmo cofre. Antes de gravar, se o armazenamento já tem uma revisão mais
+ * nova (outra aba gravou), traz os dados dela para esta sessão e parte da versão mais nova. Se a chave foi trocada
+ * (revogação em outra aba), não grava: avisa para recarregar.
+ */
+export async function reconciliar(estado, sessao, guardado) {
+  if (!guardado || guardado.vaultId !== estado.vaultId || !(guardado.dados.rev > estado.dados.rev)) return estado;
+  let outros;
+  try { outros = await abrirDados(sessao.vk, estado.vaultId, guardado.dados); }
+  catch { throw new ErroCofre("outra_aba", "O cofre foi alterado em outra aba ou janela (a chave mudou). Recarregue a página e abra o cofre de novo; nada foi sobrescrito."); }
+  sessao.dados = mesclarDados(sessao.dados, outros);
+  return { ...guardado };
 }
 
 /** Apaga a referência às chaves da memória (bloquear). */

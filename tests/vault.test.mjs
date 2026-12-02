@@ -209,3 +209,44 @@ test("armazenamento (memória, sem IndexedDB): grava, lê e apaga", async () => 
   await St.apagar("a"); assert.equal(await St.ler("a"), undefined);
   await St.gravar("b", 2); await St.apagarTudo(); assert.equal(await St.ler("b"), undefined);
 });
+
+test("sincronizar: remoção não volta de outro aparelho; conflito de mesmo id é avisado; aparelho vê mensagem clara após revogação", async () => {
+  const m = await nova();
+  const { aceito } = await autorizarAparelho(m);
+  m.sessao.dados.ledger.push({ id: "A", v: 1 }, { id: "B", v: 1 });
+  m.estado = await V.salvar(m.estado, m.sessao);
+  aceito.estado = await V.importarSnapshot(aceito.estado, aceito.sessao, V.exportarSnapshot(m.estado));
+  assert.equal(aceito.sessao.dados.ledger.length, 2);
+  // master apaga A; celular ainda tem A. Ao sincronizar, A não volta.
+  V.removerMovimentos(m.sessao, ["A"]);
+  m.estado = await V.salvar(m.estado, m.sessao);
+  m.estado = await V.importarSnapshot(m.estado, m.sessao, V.exportarSnapshot(aceito.estado));
+  assert.deepEqual(m.sessao.dados.ledger.map((r) => r.id), ["B"]);
+  // celular edita B de outro jeito: conflito registrado, mantém o do aparelho que importou
+  aceito.sessao.dados.ledger.find((r) => r.id === "B").v = 2;
+  aceito.estado = await V.salvar(aceito.estado, aceito.sessao);
+  m.estado = await V.importarSnapshot(m.estado, m.sessao, V.exportarSnapshot(aceito.estado));
+  assert.equal(m.sessao.dados.ledger.find((r) => r.id === "B").v, 1);
+  assert.ok(m.sessao.dados.auditoria.some((e) => e.evento.startsWith("Conflito na sincronização")));
+  // celular apaga o movimento no seu lado e traz do master: A continua removido
+  const r = await V.revogarAparelho(m.estado, m.sessao, m.sessao.dados.aparelhos.find((a) => a.papel === "aparelho").id, { iter: IT });
+  await assert.rejects(() => V.importarSnapshot(aceito.estado, aceito.sessao, V.exportarSnapshot(r.estado)), (e) => e.codigo === "dados_ilegiveis" && /nova autorização/.test(e.message));
+});
+
+test("duas abas do mesmo aparelho: a segunda a gravar incorpora o que a primeira gravou; chave trocada impede sobrescrever", async () => {
+  const m = await nova();
+  const abaA = { estado: m.estado, sessao: m.sessao };
+  const abaB = await V.desbloquear(m.estado, SENHA); // outra aba abre o mesmo estado
+  abaA.sessao.dados.ledger.push({ id: "DA" });
+  abaA.estado = await V.salvar(abaA.estado, abaA.sessao); // armazenamento = estado da aba A
+  abaB.sessao.dados.ledger.push({ id: "DB" });
+  abaB.estado = await V.reconciliar(abaB.estado, abaB.sessao, abaA.estado);
+  abaB.estado = await V.salvar(abaB.estado, abaB.sessao);
+  assert.deepEqual(abaB.sessao.dados.ledger.map((r) => r.id).sort(), ["DA", "DB"]);
+  // outra aba revoga (chave nova): quem tem a chave antiga não consegue sobrescrever
+  const { aceito } = await autorizarAparelho(abaA);
+  const idAlvo = abaA.sessao.dados.aparelhos.find((a) => a.papel === "aparelho").id;
+  const rev = await V.revogarAparelho(abaA.estado, abaA.sessao, idAlvo, { iter: IT });
+  await assert.rejects(() => V.reconciliar(abaB.estado, abaB.sessao, rev.estado), (e) => e.codigo === "outra_aba");
+  void aceito;
+});

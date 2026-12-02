@@ -26,6 +26,9 @@ Os dados de cada pessoa são cifrados **no aparelho dela** e nunca saem dele. O 
 - **Revogar:** gira a VK (nova chave, novo código de recuperação). O aparelho revogado não lê o que for gravado depois. Os demais precisam ser autorizados de novo.
 - **Auditoria:** histórico de ações de segurança, cifrado dentro do cofre.
 - **Bloqueio:** automático por inatividade (1 a 30 min, padrão 5), manual, e espera crescente após 5 senhas erradas.
+- **Anti-clickjacking:** como a hospedagem não permite o cabeçalho `frame-ancestors`, o site se recusa a funcionar dentro de iframe de outra página (testado).
+- **Duas abas:** antes de gravar, a aba confere se outra aba já gravou uma revisão mais nova e incorpora os dados; se a chave foi trocada em outra aba, não sobrescreve.
+- **Sincronização:** remoções são registradas (para não voltarem de outro aparelho) e conflitos de um mesmo movimento são avisados no histórico.
 - **Zero rede:** a CSP (`connect-src 'self'`) impede conexões a outros endereços; o código do cofre não usa fetch. O teste e2e registra todas as requisições e exige que sejam só GET para o próprio site e que o armazenamento local não contenha nada legível.
 
 ## 4. Contra o que protege

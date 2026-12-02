@@ -210,3 +210,22 @@ test("análise acumulada: o saldo final = inicial + colocou − retirou + ativo 
   assert.ok(carla.totais.saidas > 0, "carla fez resgates");
   assert.equal(composicaoSaldo([]).ok, false);
 });
+
+test("validação protege contra coisas que um leigo digita: data fora do período, data inexistente, preço zero, números enormes, duas aberturas", () => {
+  const cab = "id,perfil,data,tipo,quantidade,preco_unitario,moeda,cambio_aplicado,tarifa\n";
+  const ab = "P1,x,2024-12-31,abertura,100,10.00,USD,5.00,0.00";
+  const v = (linha) => validarLivro(lerMovimentos(cab + ab + "\n" + linha), cotacoes);
+  assert.match(v("P2,x,2026-03-15,aporte,10,10.10,USD,5.15,10.00").erros.join(), /fora do período/);
+  assert.match(v("P2,x,2024-06-15,aporte,10,10.10,USD,5.15,10.00").erros.join(), /fora do período/);
+  assert.match(v("P2,x,2025-02-31,aporte,10,10.10,USD,5.15,10.00").erros.join(), /não existe no calendário/);
+  assert.match(v("P2,x,2025-02-15,aporte,10,0.00,USD,5.15,10.00").erros.join(), /maior que zero/);
+  assert.match(v("P2,x,2025-02-15,aporte,99999999,10.10,USD,5.15,10.00").erros.join(), /limite/);
+  assert.match(v("P2,x,2025-02-15,aporte,10,10.10,USD,5.15,10.00\nP3,x,2024-12-31,abertura,5,10.00,USD,5.00,0.00").erros.join(), /só pode haver uma/);
+  assert.equal(v("P2,x,2025-02-15,aporte,10,10.10,USD,5.15,10.00").ok, true);
+  assert.equal(validarLivro(lerMovimentos(cab + ab), cotacoes).ok, true);
+});
+
+test("simulador: valor gigante é barrado com mensagem, não estoura", () => {
+  const r = simular({ valorBRL: 99999999999999, cambioRef: 500 });
+  assert.equal(r.ok, false); assert.match(r.erro, /limite/);
+});

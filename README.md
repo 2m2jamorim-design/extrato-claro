@@ -1,4 +1,4 @@
-# Extrato Claro
+# Saldo Explicado
 
 Demonstração do **Hacklab Glina 2026, Desafio 3 ("Extrato que qualquer um entende")**, com o simulador do Desafio 2 integrado. Todos os dados são **fictícios**.
 
@@ -9,7 +9,7 @@ Sem instalação de dependências. Precisa de Node 20+ (testes) e de qualquer se
 
 ```bash
 npm run serve          # abre em http://localhost:8000
-npm test               # testes do motor + confere se a API gerada está em dia
+npm test               # 37 testes (motor, simulador, cofre) + confere se a API gerada está em dia
 npm run dados          # (opcional) regenera os CSVs fictícios e o gabarito (Python 3)
 npm run api            # regenera /api/v1 a partir de data/
 ```
@@ -20,9 +20,11 @@ npm run api            # regenera /api/v1 a partir de data/
 | `data/` | Fonte da verdade: `movimentos.csv`, `cotacoes.csv`, `gabarito_mensal.csv` (cálculo independente), regras, glossário, dicionário de colunas |
 | `src/engine.js` | Motor de cálculo (funções puras, números inteiros) |
 | `src/app.js` | Interface (sem `innerHTML`; texto sempre via `textContent`) |
-| `tests/` | Testes: gabarito, exemplo do desafio, cenários do simulador, rastreabilidade das frases, dados faltando/duplicados |
+| `src/vault.js`, `src/cofre.js`, `src/storage.js` | Cofre local cifrado, autorização de aparelhos, telas e armazenamento no aparelho |
+| `tests/` | `*.test.mjs`: gabarito, desafio, simulador, rastreabilidade, validação de dados, cofre. Navegador (Playwright, com `npm run serve` ligado): `e2e_cofre.py` (2 aparelhos, sem envio de dados), `e2e_leigo.py` (erros de digitação, teclado, celular, escuro, contraste, iframe, 2 abas), `ui_check.py` |
 | `api/` | API de leitura em JSON estático (gerada por `scripts/build-api.mjs`) |
 | `docs/CONVENCOES.md` | Como cada número é calculado |
+| `docs/SEGURANCA.md` | Modelo de ameaças do cofre, limites e perguntas para quem compra |
 
 ## Dados abertos e IAs
 Tudo está em `/api/index.json` (somente leitura, sem chave). Guia para assistentes de IA em `llms.txt`. Contribuições (de pessoas ou IAs) entram por issue ou pull request, com a ferramenta declarada, e são revisadas antes de qualquer mudança nos dados. Veja `CONTRIBUTING.md`.

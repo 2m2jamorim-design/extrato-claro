@@ -4,7 +4,7 @@
 import { h } from "./dom.js";
 import * as V from "./vault.js";
 import * as St from "./storage.js";
-import { lerCSV, lerMovimentos, validarLivro, exportarCSV, COLUNAS_MOVIMENTOS, decimalParaInteiro } from "./engine.js";
+import { lerCSV, lerMovimentos, validarLivro, calcularExtrato, exportarCSV, COLUNAS_MOVIMENTOS, decimalParaInteiro } from "./engine.js";
 
 const S = {
   carregado: false, estado: null, sessao: null, chaveAparelho: null, pendente: null,
@@ -26,10 +26,28 @@ export async function iniciarCofre(c) {
 // ---------- pequenos componentes ----------
 const dizer = (tipo, texto) => { S.msg = texto ? { tipo, texto } : null; };
 const caixaMsg = () => (S.msg ? h("div", { class: S.msg.tipo === "erro" ? "caixa-erro" : "caixa-ok", role: S.msg.tipo === "erro" ? "alert" : "status" }, S.msg.texto) : null);
-function campoTexto(id, rotulo, { tipo = "text", dica, autocomplete = "off", valor = "" } = {}) {
-  return h("div", { class: "campo" }, h("label", { for: id }, rotulo),
-    h("input", { id, type: tipo, autocomplete, value: valor, spellcheck: "false", autocapitalize: "off" }),
-    dica ? h("p", { class: "pequeno suave" }, dica) : null);
+function campoTexto(id, rotulo, { tipo = "text", dica, autocomplete = "off", valor = "", minimo = 0 } = {}) {
+  const input = h("input", { id, type: tipo, autocomplete, value: valor, spellcheck: "false", autocapitalize: "off" });
+  // Enter aciona o botão principal que vem logo depois deste campo (quem digita senha espera isso)
+  input.addEventListener("keydown", (ev) => {
+    if (ev.key !== "Enter" || ev.isComposing) return;
+    const raiz = input.closest(".passo") || document.getElementById("principal");
+    const botoes = [...raiz.querySelectorAll("button.botao:not(.claro):not(.perigo)")].filter((b) => input.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    if (botoes[0]) { ev.preventDefault(); botoes[0].click(); }
+  });
+  const extras = [];
+  if (tipo === "password") {
+    const ver = h("button", { type: "button", class: "link-botao", "aria-pressed": "false", "aria-controls": id }, "Mostrar");
+    ver.addEventListener("click", () => { const mostrando = input.type === "text"; input.type = mostrando ? "password" : "text"; ver.textContent = mostrando ? "Mostrar" : "Ocultar"; ver.setAttribute("aria-pressed", String(!mostrando)); });
+    extras.push(ver);
+  }
+  if (minimo) {
+    const cont = h("p", { class: "pequeno suave", "aria-live": "polite" }, `0 de ${minimo} caracteres`);
+    input.addEventListener("input", () => { const n = [...input.value].length; cont.textContent = n >= minimo ? `✓ ${n} caracteres: tamanho suficiente` : `${n} de ${minimo} caracteres`; });
+    extras.push(cont);
+  }
+  return h("div", { class: "campo" }, h("label", { for: id }, rotulo), h("div", { class: "linha-campo" }, input, extras[0] && tipo === "password" ? extras[0] : null),
+    minimo ? extras[extras.length - 1] : null, dica ? h("p", { class: "pequeno suave" }, dica) : null);
 }
 const val = (id) => document.getElementById(id)?.value ?? "";
 function areaTexto(id, rotulo, { somenteLeitura = false, valor = "", linhas = 5 } = {}) {
@@ -75,7 +93,10 @@ function acao(rotulo, fn, { classe = "botao", ocupadoTexto = "Aguarde…" } = {}
   });
   return b;
 }
-const persistir = async () => { S.estado = await V.salvar(S.estado, S.sessao); await St.gravar("estado", S.estado); };
+const persistir = async () => {
+  S.estado = await V.reconciliar(S.estado, S.sessao, await St.ler("estado"));
+  S.estado = await V.salvar(S.estado, S.sessao); await St.gravar("estado", S.estado);
+};
 const aposAbrir = () => {
   S.ultimaAtividade = Date.now();
   carregarPrivado();
@@ -91,7 +112,18 @@ function carregarPrivado() {
 }
 function validarMeusMovimentos(rows) {
   const linhas = lerMovimentos(exportarCSV(COLUNAS_MOVIMENTOS, rows));
-  return validarLivro(linhas, ctx.D.cotacoes);
+  const v = validarLivro(linhas, ctx.D.cotacoes);
+  if (!v.ok) return v;
+  // também confere que o extrato consegue ser calculado (ex.: resgate maior que as cotas que existem)
+  const r = calcularExtrato(linhas, ctx.D.cotacoes);
+  return r.ok ? v : { ok: false, erros: [r.erro] };
+}
+const idAleatorio = () => "P-" + V.gerarCodigo(6, 6);
+function normalizarData(t) {
+  const x = String(t ?? "").trim();
+  let m = /^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/.exec(x);
+  if (m) return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
+  return /^\d{4}-\d{2}-\d{2}$/.test(x) ? x : null;
 }
 function normalizarNumero(t) { return String(t ?? "").trim().replace(/\s/g, "").replace(",", "."); }
 
@@ -148,7 +180,7 @@ function passoCriar() {
     h("h2", {}, "Criar o cofre"),
     h("p", {}, "Escolha uma frase longa que só você saiba (pelo menos 15 caracteres). Ela é a senha mestra. Ela nunca é enviada nem guardada em lugar nenhum: se você perder a senha e o código de recuperação, ninguém consegue abrir o cofre, nem nós."),
     campoTexto("c-nome", "Nome deste aparelho", { valor: "Meu computador" }),
-    campoTexto("c-senha", "Senha mestra", { tipo: "password", autocomplete: "new-password", dica: "Uma frase de 4 ou 5 palavras vale mais do que símbolos." }),
+    campoTexto("c-senha", "Senha mestra", { tipo: "password", autocomplete: "new-password", minimo: 15, dica: "Uma frase de 4 ou 5 palavras vale mais do que símbolos." }),
     campoTexto("c-senha2", "Repita a senha mestra", { tipo: "password", autocomplete: "new-password" }),
     acao("Criar cofre", async () => {
       const senha = val("c-senha");
@@ -183,7 +215,7 @@ function telaAguardandoAutorizacao() {
     h("div", { class: "conferencia" }, h("p", { class: "pequeno suave" }, "Código de conferência (o master deve ver o MESMO código):"), h("p", { class: "codigo-grande", "aria-label": "Código de conferência " + p.conferencia.split("").join(" ") }, p.conferencia)),
     h("h3", {}, "Quando o master devolver a autorização"),
     areaTexto("aut-texto", "Cole aqui a autorização", { linhas: 4 }),
-    campoTexto("aut-cod", "Crie o código deste aparelho", { tipo: "password", autocomplete: "new-password", dica: "Mínimo de 8 caracteres. Você vai digitar este código toda vez que abrir o cofre aqui." }),
+    campoTexto("aut-cod", "Crie o código deste aparelho", { tipo: "password", autocomplete: "new-password", minimo: 8, dica: "Mínimo de 8 caracteres. Você vai digitar este código toda vez que abrir o cofre aqui." }),
     h("div", { class: "acoes" },
       acao("Ativar este aparelho", async () => {
         const r = await V.aceitarAutorizacao(S.pendente, val("aut-texto"), val("aut-cod"));
@@ -199,7 +231,7 @@ function passoConvite() {
     h("h2", {}, "Usar um convite"),
     areaTexto("cv-texto", "Texto do convite", { linhas: 4 }),
     campoTexto("cv-cod", "Código de uso único do convite", { dica: "O master mostra este código separado do texto. Não envie os dois pelo mesmo caminho." }),
-    campoTexto("cv-apar", "Crie o código deste aparelho", { tipo: "password", autocomplete: "new-password", dica: "Mínimo de 8 caracteres." }),
+    campoTexto("cv-apar", "Crie o código deste aparelho", { tipo: "password", autocomplete: "new-password", minimo: 8, dica: "Mínimo de 8 caracteres." }),
     acao("Entrar com o convite", async () => {
       const r = await V.aceitarConvite(val("cv-texto"), val("cv-cod"), val("cv-apar"));
       S.estado = r.estado; S.sessao = r.sessao; S.chaveAparelho = r.chaveAparelho; S.visao = "resumo"; S.modo = null;
@@ -216,7 +248,7 @@ function telaBloqueada() {
   if (S.modo === "recuperar" && e.papel === "master") {
     return h("section", { class: "passo" }, h("h2", {}, "Esqueci a senha"),
       h("p", {}, "Use o código de recuperação que você anotou ao criar o cofre. Você vai definir uma senha nova e receber um código de recuperação novo."),
-      campoTexto("r-cod", "Código de recuperação"), campoTexto("r-nova", "Senha mestra nova", { tipo: "password", autocomplete: "new-password" }),
+      campoTexto("r-cod", "Código de recuperação"), campoTexto("r-nova", "Senha mestra nova", { tipo: "password", autocomplete: "new-password", minimo: 15 }),
       h("div", { class: "acoes" },
         acao("Redefinir", async () => {
           const r = await V.redefinirComRecuperacao(e, val("r-cod"), val("r-nova"));
@@ -256,8 +288,8 @@ function telaAberta() {
   const abas = [["resumo", "Resumo"], ["movimentos", "Meus movimentos"], ["aparelhos", "Aparelhos"], ["sincronizar", "Sincronizar"], ["seguranca", "Segurança"], ["historico", "Histórico"]];
   const ehMaster = S.sessao.papel === "master";
   const lista = abas.filter(([k]) => ehMaster || !["aparelhos"].includes(k));
-  const nav = h("div", { class: "abas", role: "tablist", "aria-label": "Seções do cofre" }, lista.map(([k, nome]) =>
-    h("button", { type: "button", role: "tab", "aria-selected": String(S.visao === k), class: "aba", onclick: () => { S.visao = k; dizer(null); ctx.renderizar(); } }, nome)));
+  const nav = h("nav", { class: "abas", "aria-label": "Seções do cofre" }, lista.map(([k, nome]) =>
+    h("button", { type: "button", "aria-current": S.visao === k ? "true" : null, class: "aba", onclick: () => { S.visao = k; dizer(null); ctx.renderizar(); } }, nome)));
   const vistas = { resumo: vResumo, movimentos: vMovimentos, aparelhos: vAparelhos, sincronizar: vSincronizar, seguranca: vSeguranca, historico: vHistorico };
   return h("div", {}, h("div", { class: "faixa-cofre" }, h("span", {}, `Cofre aberto neste aparelho como ${ehMaster ? "master" : "aparelho autorizado"}.`),
     h("button", { type: "button", class: "botao claro", onclick: () => bloquearAgora() }, "Bloquear agora")), nav, (vistas[S.visao] || vResumo)());
@@ -298,27 +330,38 @@ function vMovimentos() {
       d.ledger = tudo; V_registrar("Movimentos importados", `${aAdicionar.length} novos`);
       await persistir(); carregarPrivado(); dizer("ok", `${aAdicionar.length} movimentos importados${novos.length - aAdicionar.length ? ` (${novos.length - aAdicionar.length} já existiam)` : ""}. Veja em Meu extrato privado.`);
     }, { ocupadoTexto: "Importando…" }));
+  const dicaCot = h("p", { class: "pequeno suave", id: "m-dica", "aria-live": "polite" }, "Escreva a data e mostro a cotação de referência do mês.");
+  const atualizarDica = () => {
+    const iso = normalizarData(val("m-data")); const c = iso && ctx.D.cotacoes.find((x) => x.mes === iso.slice(0, 7));
+    document.getElementById("m-dica").textContent = c ? `Cotação de referência do fim de ${iso.slice(0, 7)}: US$ ${(c.preco / 100).toFixed(2)} por cota, câmbio ${(c.cambio / 100).toFixed(2)}. Use os valores da sua nota, se tiver.` : "Sem cotação de referência para esta data.";
+  };
+  const campoData = campoTexto("m-data", "Data (dia/mês/ano)", { valor: "15/06/2025", dica: "Pode digitar 15/06/2025 ou 2025-06-15." });
+  campoData.querySelector("input").addEventListener("input", atualizarDica);
   const manual = h("section", { class: "passo" },
     h("h2", {}, "Adicionar um movimento"),
     h("div", { class: "grade-campos" },
-      campoTexto("m-data", "Data (AAAA-MM-DD)", { valor: "2025-06-15" }),
-      h("div", { class: "campo" }, h("label", { for: "m-tipo" }, "Tipo"), h("select", { id: "m-tipo" }, ["aporte", "resgate", "taxa", "abertura"].map((t) => h("option", { value: t }, t)))),
+      campoData,
+      h("div", { class: "campo" }, h("label", { for: "m-tipo" }, "O que aconteceu"), h("select", { id: "m-tipo" }, [["aporte", "Aporte (coloquei dinheiro)"], ["resgate", "Resgate (retirei dinheiro)"], ["taxa", "Taxa (cobrança avulsa)"], ["abertura", "Saldo de abertura (o que eu já tinha)"]].map(([t, n]) => h("option", { value: t }, n)))),
       campoTexto("m-qtd", "Cotas (número inteiro)", { valor: "10" }),
       campoTexto("m-preco", "Preço da cota (US$)", { valor: "10.00" }),
       campoTexto("m-cambio", "Câmbio aplicado", { valor: "5.00" }),
       campoTexto("m-tarifa", "Tarifa (US$)", { valor: "0.00" })),
+    dicaCot,
     acao("Adicionar", async () => {
-      const prox = "P-" + String(d.ledger.length + 1).padStart(3, "0");
-      const r = { id: prox, perfil: "meu", data: val("m-data").trim(), tipo: val("m-tipo"), quantidade: normalizarNumero(val("m-qtd")), preco_unitario: normalizarNumero(val("m-preco")), moeda: "USD", cambio_aplicado: normalizarNumero(val("m-cambio")), tarifa: normalizarNumero(val("m-tarifa")) };
-      try { for (const c of ["preco_unitario", "cambio_aplicado", "tarifa"]) decimalParaInteiro(r[c], 2); } catch { return dizer("erro", "Use números com até 2 casas decimais."); }
+      const prox = idAleatorio();
+      const data = normalizarData(val("m-data"));
+      if (!data) return dizer("erro", "Não entendi a data. Escreva como 15/06/2025 ou 2025-06-15.");
+      const r = { id: prox, perfil: "meu", data, tipo: val("m-tipo"), quantidade: normalizarNumero(val("m-qtd")), preco_unitario: normalizarNumero(val("m-preco")), moeda: "USD", cambio_aplicado: normalizarNumero(val("m-cambio")), tarifa: normalizarNumero(val("m-tarifa")) };
+      for (const [c, nome] of [["quantidade", "as cotas"], ["preco_unitario", "o preço"], ["cambio_aplicado", "o câmbio"], ["tarifa", "a tarifa"]]) if (!/^\d+(\.\d{1,2})?$/.test(r[c]) || (c === "quantidade" && !/^\d+$/.test(r[c]))) return dizer("erro", c === "quantidade" ? "As cotas precisam ser um número inteiro, como 10." : `Confira ${nome}: use só números, com até 2 casas depois da vírgula.`);
       const tudo = [...d.ledger, r]; const v = validarMeusMovimentos(tudo);
       if (!v.ok) return dizer("erro", "Não adicionei: " + v.erros.slice(0, 3).join(" "));
-      d.ledger = tudo; V_registrar("Movimento adicionado", prox); await persistir(); carregarPrivado(); dizer("ok", "Movimento adicionado.");
+      d.ledger = tudo; V_registrar("Movimento adicionado", prox); await persistir(); carregarPrivado(); dizer("ok", "Movimento adicionado. Veja em Meu extrato → Meu cofre.");
     }));
+  setTimeout(atualizarDica, 0);
   const lista = d.ledger.length ? h("section", { class: "passo" }, h("h2", {}, `Seus ${d.ledger.length} movimentos`),
-    h("div", { class: "rolagem" }, h("table", {}, h("thead", {}, h("tr", {}, ["id", "data", "tipo", "cotas", "preço US$", "câmbio", "tarifa"].map((c) => h("th", { scope: "col" }, c)))),
-      h("tbody", {}, d.ledger.map((r) => h("tr", {}, [r.id, r.data, r.tipo, r.quantidade, r.preco_unitario, r.cambio_aplicado, r.tarifa].map((c) => h("td", {}, c))))))),
-    h("details", {}, h("summary", {}, "Apagar todos os movimentos"), acao("Apagar movimentos do cofre", async () => { d.ledger = []; V_registrar("Movimentos apagados"); await persistir(); carregarPrivado(); dizer("ok", "Movimentos apagados."); }, { classe: "botao perigo" }))) : null;
+    h("div", { class: "rolagem" }, h("table", {}, h("thead", {}, h("tr", {}, ["id", "data", "tipo", "cotas", "preço US$", "câmbio", "tarifa", "ação"].map((c) => h("th", { scope: "col" }, c)))),
+      h("tbody", {}, d.ledger.map((r) => h("tr", {}, [r.id, r.data, r.tipo, r.quantidade, r.preco_unitario, r.cambio_aplicado, r.tarifa].map((c) => h("td", {}, c)), h("td", {}, acao("Remover", async () => { V.removerMovimentos(S.sessao, [r.id]); V_registrar("Movimento removido", r.id); await persistir(); carregarPrivado(); dizer("ok", `Movimento ${r.id} removido.`); }, { classe: "botao claro pequeno-botao", ocupadoTexto: "…" }))))))),
+    h("details", {}, h("summary", {}, "Apagar todos os movimentos"), acao("Apagar movimentos do cofre", async () => { V.removerMovimentos(S.sessao, d.ledger.map((r) => r.id)); V_registrar("Movimentos apagados"); await persistir(); carregarPrivado(); dizer("ok", "Movimentos apagados."); }, { classe: "botao perigo" }))) : null;
   return h("div", {}, importar, manual, lista);
 }
 function V_registrar(evento, detalhe) { V.registrar(S.sessao, evento, detalhe); }
@@ -380,7 +423,7 @@ function vSeguranca() {
       h("div", { class: "campo" }, h("label", { for: "sg-min" }, "Bloquear depois de"), h("select", { id: "sg-min", onchange: async (ev) => { cfg.autoBloqueioMin = Number(ev.target.value); V_registrar("Bloqueio automático alterado", `${cfg.autoBloqueioMin} min`); await persistir(); dizer("ok", "Salvo."); ctx.renderizar(); } }, [1, 2, 5, 15, 30].map((m) => h("option", { value: m, selected: m === cfg.autoBloqueioMin }, `${m} min sem usar`))))),
     ehMaster ? h("section", { class: "passo" }, h("h2", {}, "Trocar a senha mestra"),
       campoTexto("tp-atual", "Senha mestra atual", { tipo: "password", autocomplete: "current-password" }),
-      campoTexto("tp-nova", "Senha mestra nova", { tipo: "password", autocomplete: "new-password" }),
+      campoTexto("tp-nova", "Senha mestra nova", { tipo: "password", autocomplete: "new-password", minimo: 15 }),
       acao("Trocar senha", async () => {
         if (!(await V.reautenticar(S.estado, val("tp-atual")))) return dizer("erro", "Senha atual incorreta.");
         S.estado = await V.trocarSenha(S.estado, S.sessao, val("tp-nova")); await St.gravar("estado", S.estado); dizer("ok", "Senha trocada.");

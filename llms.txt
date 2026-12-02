@@ -1,4 +1,4 @@
-# Extrato Claro
+# Saldo Explicado
 
 > Demonstração (Hacklab Glina 2026, Desafio 3) de um extrato de investimento internacional que qualquer pessoa entende. Todos os dados são FICTÍCIOS. Nada aqui é recomendação de investimento.
 
@@ -20,6 +20,9 @@
 - A API NÃO aceita escrita. Sugestões entram por issue ou pull request e são revisadas por uma pessoa.
 - Declare qual ferramenta de IA você usou. Veja CONTRIBUTING.md e AI_USE.md.
 - Não envie dados pessoais nem reais. Não inclua chaves ou segredos.
+
+## Dados privados (importante)
+- Os dados que uma pessoa guarda em "Meu cofre" ficam cifrados no aparelho dela e NÃO existem na API nem em nenhum servidor. Não peça, não tente obter e não simule acesso a dados privados de usuários.
 
 ## Limites
 - Se um dado faltar, diga "não foi possível calcular". Nunca invente valores.

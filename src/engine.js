@@ -74,17 +74,37 @@ export function validarLivro(linhas, cotacoes = []) {
     if (!l.id) erros.push("Linha sem id.");
     if (vistos.has(l.id)) erros.push(`Id duplicado: ${l.id}.`);
     vistos.set(l.id, true);
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(l.data || "")) erros.push(`${ref}: data inválida.`);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(l.data || "")) erros.push(`${ref}: data inválida "${l.data ?? ""}" (use AAAA-MM-DD, por exemplo 2025-06-15).`);
     if (!TIPOS.has(l.tipo)) erros.push(`${ref}: tipo desconhecido "${l.tipo}".`);
     if (!MOEDAS.has(l.moeda)) erros.push(`${ref}: moeda desconhecida "${l.moeda}".`);
     if (!Number.isInteger(l.quantidade) || l.quantidade <= 0) erros.push(`${ref}: quantidade deve ser inteiro positivo.`);
-    if (!Number.isFinite(l.preco) || l.preco < 0) erros.push(`${ref}: preço unitário inválido.`);
+    if (!Number.isFinite(l.preco) || l.preco <= 0) erros.push(`${ref}: preço unitário inválido (precisa ser maior que zero).`);
     if (!Number.isFinite(l.cambio) || l.cambio <= 0) erros.push(`${ref}: câmbio aplicado inválido.`);
     if (!Number.isFinite(l.tarifa) || l.tarifa < 0) erros.push(`${ref}: tarifa inválida.`);
+    // limites que mantêm toda a conta em números inteiros seguros (nunca estoura sem aviso)
+    if (l.quantidade > LIMITES.cotas) erros.push(`${ref}: quantidade acima do limite de ${LIMITES.cotas.toLocaleString("pt-BR")} cotas por linha.`);
+    if (l.preco > LIMITES.precoCentavos) erros.push(`${ref}: preço da cota acima do limite de US$ ${(LIMITES.precoCentavos / 100).toLocaleString("pt-BR")}.`);
+    if (l.cambio > LIMITES.cambioCentesimos) erros.push(`${ref}: câmbio acima do limite de ${(LIMITES.cambioCentesimos / 100).toLocaleString("pt-BR")}.`);
+    if (l.tarifa > LIMITES.tarifaCentavos) erros.push(`${ref}: tarifa acima do limite de US$ ${(LIMITES.tarifaCentavos / 100).toLocaleString("pt-BR")}.`);
     if (l.tipo === "taxa" && l.tarifa !== 0) erros.push(`${ref}: linha de taxa não pode ter tarifa (evita contar o custo duas vezes).`);
     if (l.tipo === "abertura" && l.tarifa !== 0) erros.push(`${ref}: abertura não tem tarifa.`);
     if (l.moeda === "BRL" && l.cambio !== 100) erros.push(`${ref}: em reais o câmbio deve ser 1,00.`);
   }
+  // datas: calendário real e dentro do período coberto pelas cotações (nada pode sumir do extrato em silêncio)
+  const mesesCot = cotacoes.map((c) => c.mes).sort();
+  if (mesesCot.length >= 2) {
+    const [mZero, mIni, mFim] = [mesesCot[0], mesesCot[1], mesesCot[mesesCot.length - 1]];
+    for (const l of linhas) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(l.data || "")) continue;
+      if (!dataValida(l.data)) { erros.push(`${l.id || "(sem id)"}: a data ${l.data} não existe no calendário.`); continue; }
+      const mes = l.data.slice(0, 7);
+      if (l.tipo === "abertura") { if (mes > mZero) erros.push(`${l.id}: a abertura deve ser de ${nomeMes(mZero)} ou antes (data ${l.data}).`); }
+      else if (mes < mIni || mes > mFim) erros.push(`${l.id || "(sem id)"}: a data ${l.data} está fora do período do extrato (${nomeMes(mIni)} a ${nomeMes(mFim)}); o movimento não apareceria.`);
+    }
+  }
+  const perfisComAbertura = new Map();
+  for (const l of linhas.filter((x) => x.tipo === "abertura")) perfisComAbertura.set(l.perfil, (perfisComAbertura.get(l.perfil) || 0) + 1);
+  for (const [perfil, n] of perfisComAbertura) if (n > 1) erros.push(`Há ${n} linhas de abertura para o perfil "${perfil}"; só pode haver uma.`);
   const m0 = cotacoes.find((c) => c.mes === mesAnterior(primeiroMes(cotacoes)));
   for (const l of linhas.filter((x) => x.tipo === "abertura")) {
     if (m0 && (l.preco !== m0.preco || l.cambio !== m0.cambio)) {
@@ -92,6 +112,15 @@ export function validarLivro(linhas, cotacoes = []) {
     }
   }
   return { ok: erros.length === 0, erros };
+}
+
+export const LIMITES = { cotas: 100000, precoCentavos: 100000, cambioCentesimos: 2000, tarifaCentavos: 100000 };
+export function dataValida(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(iso || "");
+  if (!m) return false;
+  const [a, mes, d] = [+m[1], +m[2], +m[3]];
+  const t = new Date(Date.UTC(a, mes - 1, d));
+  return t.getUTCFullYear() === a && t.getUTCMonth() === mes - 1 && t.getUTCDate() === d;
 }
 
 function primeiroMes(cotacoes) {
@@ -354,6 +383,7 @@ export function simular({ valorBRL, cambioRef, descontoBp = 100, margemBp = 200,
   if (![valorBRL, cambioRef, descontoBp, margemBp, tarifaUsd, precoCota].every(Number.isInteger) || valorBRL <= 0 || cambioRef <= 0 || precoCota <= 0) {
     return { ok: false, erro: "Preencha valores válidos (números positivos)." };
   }
+  if (valorBRL > 1000000000) return { ok: false, erro: "Valor acima do limite desta demonstração (R$ 10.000.000,00)." };
   const taxaEntrada = Math.floor((valorBRL * descontoBp + 5000) / 10000);        // centavos de real, meio acima
   const liquido = valorBRL - taxaEntrada;
   const cambioAplicado = Math.floor((cambioRef * (10000 + margemBp) + 5000) / 10000); // centésimos, meio acima

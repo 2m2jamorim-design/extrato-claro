@@ -58,14 +58,14 @@ emitir(base + "simule.json", { ...meta, parametros: PARAMETROS_PADRAO, cenarios:
 
 const recursos = ["regras", "perfis", "glossario", "dicionario", "cotacoes", "movimentos", "gabarito", "simule", ...perfis.map((p) => `extrato/${p.id}`)];
 emitir("api/index.json", {
-  ...meta, nome: "Extrato Claro — API de leitura", openapi: "/api/v1/openapi.json", guia_para_ias: "/llms.txt",
+  ...meta, nome: "Saldo Explicado — API de leitura", openapi: "/api/v1/openapi.json", guia_para_ias: "/llms.txt",
   recursos: [...recursos.map((r) => `/api/v1/${r}.json`), "/api/v1/movimentos.csv"],
   como_contribuir: "Esta API é somente leitura. Sugestões (de pessoas ou de IAs) entram por issue ou pull request no repositório, com a ferramenta usada declarada; o mantenedor revisa antes de qualquer mudança nos dados. Veja CONTRIBUTING.md.",
 });
 
 const caminho = (r) => ({ get: { summary: `Lê ${r}`, responses: { 200: { description: "JSON estático, somente leitura", content: { "application/json": {} } } } } });
 const paths = Object.fromEntries([...recursos.map((r) => [`/${r}.json`, caminho(r)]), ["/movimentos.csv", { get: { summary: "Livro-razão em CSV", responses: { 200: { description: "CSV" } } } }]]);
-emitir(base + "openapi.json", { openapi: "3.0.3", info: { title: "Extrato Claro — API de leitura", version: "1.0.0", description: AVISO }, servers: [{ url: "/api/v1" }], paths });
+emitir(base + "openapi.json", { openapi: "3.0.3", info: { title: "Saldo Explicado — API de leitura", version: "1.0.0", description: AVISO }, servers: [{ url: "/api/v1" }], paths });
 
 let divergentes = 0;
 for (const [p, c] of saidas) {

@@ -106,6 +106,9 @@ summary { cursor: pointer; font-weight: 600; min-height: 44px; display: flex; al
 .resultado-grande { font-size: 1.6rem; font-weight: 700; margin: .5rem 0; }
 .lista-api { padding-left: 0; list-style: none; }
 .lista-api li { margin: .35rem 0; }
+pre code { background: transparent; color: inherit; padding: 0; font-size: inherit; }
+dd code, td code { word-break: break-all; }
+dd { margin-left: 0; }
 pre { background: #1d2733; color: #f1f4f8; padding: .9rem 1rem; border-radius: var(--raio); overflow-x: auto; font-size: .82rem; }
 
 
@@ -124,7 +127,7 @@ input[type="password"], input[type="text"] { width: 100%; max-width: 30rem; }
 .faixa-cofre { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; padding: .5rem 1rem; background: var(--ok-fundo); border: 1px solid var(--positivo); border-radius: var(--raio); margin: .8rem 0; }
 .abas { display: flex; flex-wrap: wrap; gap: .3rem; margin: .8rem 0; }
 .aba { min-height: 44px; padding: 0 1rem; border: 2px solid var(--linha); border-radius: 22px; background: var(--papel); color: var(--tinta); font: inherit; font-weight: 600; cursor: pointer; }
-.aba[aria-selected="true"] { border-color: var(--marca); background: var(--realce); color: var(--marca); }
+.aba[aria-current="true"] { border-color: var(--marca); background: var(--realce); color: var(--marca); }
 .codigo-grande { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 1.5rem; font-weight: 700; letter-spacing: .08em; padding: .6rem 1rem; background: var(--realce); border: 2px dashed var(--marca); border-radius: var(--raio); display: inline-block; word-break: break-all; margin: .3rem 0; }
 .conferencia { margin: 1rem 0; padding: .4rem 1rem; border-left: 4px solid var(--marca); background: var(--realce); border-radius: 4px; }
 .etapas { padding-left: 1.3rem; }
@@ -139,6 +142,11 @@ input[type="password"], input[type="text"] { width: 100%; max-width: 30rem; }
 .priv td:first-child, .priv th:first-child { text-align: left; }
 .priv td, .priv th { text-align: left; vertical-align: top; }
 pre.codigo { white-space: pre-wrap; word-break: break-all; }
+
+.linha-campo { display: flex; align-items: center; gap: .6rem; flex-wrap: wrap; }
+.linha-campo input { flex: 1 1 14rem; }
+.link-botao { min-height: 44px; padding: 0 .8rem; border: 0; background: transparent; color: var(--marca); font: inherit; font-weight: 600; text-decoration: underline; cursor: pointer; }
+.pequeno-botao { min-height: 44px; padding: 0 .8rem; font-size: .85rem; }
 
 /* ---------- modo escuro ---------- */
 @media (prefers-color-scheme: dark) {
