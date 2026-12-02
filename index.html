@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <meta name="description" content="Extrato Claro: um extrato de investimento internacional que qualquer pessoa entende. Demonstração com dados fictícios.">
+  <title>Extrato Claro — demonstração com dados fictícios</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5c63'/%3E%3Cpath d='M8 22V10h4v12zm6 0V14h4v8zm6 0V8h4v14z' fill='%23fff'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="alternate" type="application/json" href="api/index.json" title="API de leitura">
+</head>
+<body>
+  <a class="pular" href="#principal">Ir para o conteúdo</a>
+  <div class="faixa" role="note">Demonstração com <strong>dados 100% fictícios</strong>. Nada aqui é recomendação de investimento.</div>
+  <header class="topo">
+    <a class="marca" href="#/inicio">Extrato Claro</a>
+    <nav aria-label="Principal">
+      <a href="#/extrato" data-rota="extrato">Meu extrato</a>
+      <a href="#/simule" data-rota="simule">Simule</a>
+      <a href="#/confianca" data-rota="confianca">Confiança</a>
+      <a href="#/api" data-rota="api">API</a>
+    </nav>
+  </header>
+  <main id="principal" tabindex="-1">
+    <noscript><p class="aviso">Este site precisa de JavaScript para calcular o extrato no seu navegador. Nenhum dado sai do seu aparelho. Os dados também estão abertos em <a href="api/index.json">api/index.json</a>.</p></noscript>
+  </main>
+  <footer class="rodape">
+    <p>Projeto do Hacklab Glina 2026, Desafio 3. Sem cadastro, sem cookies, sem rastreamento: tudo é calculado aqui no seu navegador.</p>
+    <p>Construído com apoio de inteligência artificial; veja <a href="AI_USE.md">AI_USE.md</a>. Dados abertos para leitura em <a href="#/api">/api</a>.</p>
+  </footer>
+  <script type="module" src="src/app.js"></script>
+</body>
+</html>

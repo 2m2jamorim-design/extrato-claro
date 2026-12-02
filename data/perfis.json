@@ -1,0 +1,19 @@
+{
+  "perfis": [
+    {
+      "id": "ana",
+      "nome": "Ana",
+      "descricao": "Aporta todo mês (10 cotas; em março, 80 de uma vez)."
+    },
+    {
+      "id": "bruno",
+      "nome": "Bruno",
+      "descricao": "Só mantém; paga apenas a custódia semestral."
+    },
+    {
+      "id": "carla",
+      "nome": "Carla",
+      "descricao": "Aporta uma vez e faz dois resgates parciais."
+    }
+  ]
+}

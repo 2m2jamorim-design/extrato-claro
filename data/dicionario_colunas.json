@@ -1,0 +1,50 @@
+{
+  "arquivo": "movimentos.csv",
+  "colunas": [
+    {
+      "nome": "id",
+      "tipo": "texto",
+      "descricao": "Identificador único da linha (ex.: M-004). É o que as frases do extrato citam como fonte."
+    },
+    {
+      "nome": "perfil",
+      "tipo": "texto",
+      "descricao": "Perfil fictício: ana (aporta todo mês), bruno (só mantém), carla (resgate parcial)."
+    },
+    {
+      "nome": "data",
+      "tipo": "AAAA-MM-DD",
+      "descricao": "Data do movimento."
+    },
+    {
+      "nome": "tipo",
+      "tipo": "abertura|aporte|resgate|taxa",
+      "descricao": "abertura = posição no início do período; aporte = compra de cotas; resgate = venda de cotas; taxa = custo avulso (ex.: custódia)."
+    },
+    {
+      "nome": "quantidade",
+      "tipo": "inteiro",
+      "descricao": "Número de cotas (ou 1 para taxa)."
+    },
+    {
+      "nome": "preco_unitario",
+      "tipo": "decimal",
+      "descricao": "Preço de uma cota em dólares; em linhas de taxa, o valor em reais."
+    },
+    {
+      "nome": "moeda",
+      "tipo": "USD|BRL",
+      "descricao": "Moeda do preço unitário."
+    },
+    {
+      "nome": "cambio_aplicado",
+      "tipo": "decimal",
+      "descricao": "Reais por dólar efetivamente usados (já com a margem). 1.00 quando a moeda é BRL."
+    },
+    {
+      "nome": "tarifa",
+      "tipo": "decimal",
+      "descricao": "Tarifa fixa em dólares cobrada nesta linha. Em linhas de taxa é sempre 0 (para não contar o custo duas vezes)."
+    }
+  ]
+}

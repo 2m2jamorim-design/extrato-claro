@@ -1,0 +1,84 @@
+{
+  "aviso": "Dados 100% fictícios (Hacklab Glina 2026). Valores monetários em unidades inteiras: 'u' = 1/10.000 de real; preço em centavos de dólar; câmbio em centésimos de real por dólar. Fonte da verdade: data/*.csv. Somente leitura.",
+  "versao_api": "1",
+  "cotacoes": [
+    {
+      "id": "C-2024-12",
+      "mes": "2024-12",
+      "preco_cota_centavos_usd": 1000,
+      "cambio_referencia_centesimos": 500
+    },
+    {
+      "id": "C-2025-01",
+      "mes": "2025-01",
+      "preco_cota_centavos_usd": 1020,
+      "cambio_referencia_centesimos": 510
+    },
+    {
+      "id": "C-2025-02",
+      "mes": "2025-02",
+      "preco_cota_centavos_usd": 1035,
+      "cambio_referencia_centesimos": 505
+    },
+    {
+      "id": "C-2025-03",
+      "mes": "2025-03",
+      "preco_cota_centavos_usd": 980,
+      "cambio_referencia_centesimos": 530
+    },
+    {
+      "id": "C-2025-04",
+      "mes": "2025-04",
+      "preco_cota_centavos_usd": 960,
+      "cambio_referencia_centesimos": 520
+    },
+    {
+      "id": "C-2025-05",
+      "mes": "2025-05",
+      "preco_cota_centavos_usd": 1010,
+      "cambio_referencia_centesimos": 500
+    },
+    {
+      "id": "C-2025-06",
+      "mes": "2025-06",
+      "preco_cota_centavos_usd": 1050,
+      "cambio_referencia_centesimos": 480
+    },
+    {
+      "id": "C-2025-07",
+      "mes": "2025-07",
+      "preco_cota_centavos_usd": 1050,
+      "cambio_referencia_centesimos": 480
+    },
+    {
+      "id": "C-2025-08",
+      "mes": "2025-08",
+      "preco_cota_centavos_usd": 1070,
+      "cambio_referencia_centesimos": 490
+    },
+    {
+      "id": "C-2025-09",
+      "mes": "2025-09",
+      "preco_cota_centavos_usd": 1030,
+      "cambio_referencia_centesimos": 515
+    },
+    {
+      "id": "C-2025-10",
+      "mes": "2025-10",
+      "preco_cota_centavos_usd": 1065,
+      "cambio_referencia_centesimos": 500
+    },
+    {
+      "id": "C-2025-11",
+      "mes": "2025-11",
+      "preco_cota_centavos_usd": 1100,
+      "cambio_referencia_centesimos": 495
+    },
+    {
+      "id": "C-2025-12",
+      "mes": "2025-12",
+      "preco_cota_centavos_usd": 1120,
+      "cambio_referencia_centesimos": 510
+    }
+  ]
+}

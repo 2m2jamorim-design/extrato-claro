@@ -1,0 +1,168 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "Extrato Claro — API de leitura",
+    "version": "1.0.0",
+    "description": "Dados 100% fictícios (Hacklab Glina 2026). Valores monetários em unidades inteiras: 'u' = 1/10.000 de real; preço em centavos de dólar; câmbio em centésimos de real por dólar. Fonte da verdade: data/*.csv. Somente leitura."
+  },
+  "servers": [
+    {
+      "url": "/api/v1"
+    }
+  ],
+  "paths": {
+    "/regras.json": {
+      "get": {
+        "summary": "Lê regras",
+        "responses": {
+          "200": {
+            "description": "JSON estático, somente leitura",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/perfis.json": {
+      "get": {
+        "summary": "Lê perfis",
+        "responses": {
+          "200": {
+            "description": "JSON estático, somente leitura",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/glossario.json": {
+      "get": {
+        "summary": "Lê glossario",
+        "responses": {
+          "200": {
+            "description": "JSON estático, somente leitura",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/dicionario.json": {
+      "get": {
+        "summary": "Lê dicionario",
+        "responses": {
+          "200": {
+            "description": "JSON estático, somente leitura",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/cotacoes.json": {
+      "get": {
+        "summary": "Lê cotacoes",
+        "responses": {
+          "200": {
+            "description": "JSON estático, somente leitura",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/movimentos.json": {
+      "get": {
+        "summary": "Lê movimentos",
+        "responses": {
+          "200": {
+            "description": "JSON estático, somente leitura",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/gabarito.json": {
+      "get": {
+        "summary": "Lê gabarito",
+        "responses": {
+          "200": {
+            "description": "JSON estático, somente leitura",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/simule.json": {
+      "get": {
+        "summary": "Lê simule",
+        "responses": {
+          "200": {
+            "description": "JSON estático, somente leitura",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/extrato/ana.json": {
+      "get": {
+        "summary": "Lê extrato/ana",
+        "responses": {
+          "200": {
+            "description": "JSON estático, somente leitura",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/extrato/bruno.json": {
+      "get": {
+        "summary": "Lê extrato/bruno",
+        "responses": {
+          "200": {
+            "description": "JSON estático, somente leitura",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/extrato/carla.json": {
+      "get": {
+        "summary": "Lê extrato/carla",
+        "responses": {
+          "200": {
+            "description": "JSON estático, somente leitura",
+            "content": {
+              "application/json": {}
+            }
+          }
+        }
+      }
+    },
+    "/movimentos.csv": {
+      "get": {
+        "summary": "Livro-razão em CSV",
+        "responses": {
+          "200": {
+            "description": "CSV"
+          }
+        }
+      }
+    }
+  }
+}

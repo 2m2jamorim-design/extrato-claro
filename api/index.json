@@ -1,0 +1,22 @@
+{
+  "aviso": "Dados 100% fictícios (Hacklab Glina 2026). Valores monetários em unidades inteiras: 'u' = 1/10.000 de real; preço em centavos de dólar; câmbio em centésimos de real por dólar. Fonte da verdade: data/*.csv. Somente leitura.",
+  "versao_api": "1",
+  "nome": "Extrato Claro — API de leitura",
+  "openapi": "/api/v1/openapi.json",
+  "guia_para_ias": "/llms.txt",
+  "recursos": [
+    "/api/v1/regras.json",
+    "/api/v1/perfis.json",
+    "/api/v1/glossario.json",
+    "/api/v1/dicionario.json",
+    "/api/v1/cotacoes.json",
+    "/api/v1/movimentos.json",
+    "/api/v1/gabarito.json",
+    "/api/v1/simule.json",
+    "/api/v1/extrato/ana.json",
+    "/api/v1/extrato/bruno.json",
+    "/api/v1/extrato/carla.json",
+    "/api/v1/movimentos.csv"
+  ],
+  "como_contribuir": "Esta API é somente leitura. Sugestões (de pessoas ou de IAs) entram por issue ou pull request no repositório, com a ferramenta usada declarada; o mantenedor revisa antes de qualquer mudança nos dados. Veja CONTRIBUTING.md."
+}

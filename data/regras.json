@@ -1,0 +1,63 @@
+{
+  "versao": "2",
+  "aviso": "Todos os dados e regras deste projeto são fictícios, criados para o Hacklab Glina 2026. Nada aqui é recomendação de investimento.",
+  "regras": [
+    {
+      "id": "TAX-1.1",
+      "titulo": "Taxa de entrada",
+      "texto": "Cobra-se 1% sobre o valor em reais enviado, antes do câmbio.",
+      "parametro": {
+        "descontoBp": 100
+      }
+    },
+    {
+      "id": "CAM-1",
+      "titulo": "Câmbio aplicado",
+      "texto": "O câmbio aplicado é o câmbio de referência mais uma margem de 2% nos aportes e menos 2% nos resgates.",
+      "parametro": {
+        "margemBp": 200
+      }
+    },
+    {
+      "id": "CAM-2",
+      "titulo": "Arredondamentos",
+      "texto": "Câmbio e taxa arredondam meio acima; a conversão para dólar e o número de cotas arredondam para baixo. A sobra não vira cota."
+    },
+    {
+      "id": "TAX-2.1",
+      "titulo": "Tarifa fixa",
+      "texto": "Cada aporte e cada resgate paga tarifa fixa de US$ 10,00.",
+      "parametro": {
+        "tarifaUsd": 1000
+      }
+    },
+    {
+      "id": "TAX-3.1",
+      "titulo": "Custódia semestral",
+      "texto": "Uma taxa de custódia de R$ 25,00 é cobrada em junho e dezembro, registrada como linha do tipo taxa."
+    },
+    {
+      "id": "REG-7.2",
+      "titulo": "Carência",
+      "texto": "Cotas só podem ser resgatadas 30 dias depois da compra.",
+      "parametro": {
+        "carenciaDias": 30
+      }
+    },
+    {
+      "id": "REG-RET-1",
+      "titulo": "Sem percentual de retorno",
+      "texto": "O extrato mostra valores em reais e nunca um percentual de retorno, para não induzir comparações enganosas."
+    },
+    {
+      "id": "SIM-1",
+      "titulo": "Simulador",
+      "texto": "O simulador mostra cada passo da conta com a regra usada."
+    },
+    {
+      "id": "SIM-2",
+      "titulo": "Cotas inteiras",
+      "texto": "Só se compram cotas inteiras."
+    }
+  ]
+}

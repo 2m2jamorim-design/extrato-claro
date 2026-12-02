@@ -1,0 +1,270 @@
+{
+  "aviso": "Dados 100% fictícios (Hacklab Glina 2026). Valores monetários em unidades inteiras: 'u' = 1/10.000 de real; preço em centavos de dólar; câmbio em centésimos de real por dólar. Fonte da verdade: data/*.csv. Somente leitura.",
+  "versao_api": "1",
+  "movimentos": [
+    {
+      "id": "M-001",
+      "perfil": "ana",
+      "data": "2024-12-31",
+      "tipo": "abertura",
+      "quantidade": 100,
+      "preco_unitario": "10.00",
+      "moeda": "USD",
+      "cambio_aplicado": "5.00",
+      "tarifa": "0.00"
+    },
+    {
+      "id": "M-002",
+      "perfil": "ana",
+      "data": "2025-01-15",
+      "tipo": "aporte",
+      "quantidade": 10,
+      "preco_unitario": "10.10",
+      "moeda": "USD",
+      "cambio_aplicado": "5.15",
+      "tarifa": "10.00"
+    },
+    {
+      "id": "M-003",
+      "perfil": "ana",
+      "data": "2025-02-15",
+      "tipo": "aporte",
+      "quantidade": 10,
+      "preco_unitario": "10.28",
+      "moeda": "USD",
+      "cambio_aplicado": "5.18",
+      "tarifa": "10.00"
+    },
+    {
+      "id": "M-004",
+      "perfil": "ana",
+      "data": "2025-03-15",
+      "tipo": "aporte",
+      "quantidade": 80,
+      "preco_unitario": "10.08",
+      "moeda": "USD",
+      "cambio_aplicado": "5.28",
+      "tarifa": "10.00"
+    },
+    {
+      "id": "M-005",
+      "perfil": "ana",
+      "data": "2025-04-15",
+      "tipo": "aporte",
+      "quantidade": 10,
+      "preco_unitario": "9.70",
+      "moeda": "USD",
+      "cambio_aplicado": "5.36",
+      "tarifa": "10.00"
+    },
+    {
+      "id": "M-006",
+      "perfil": "ana",
+      "data": "2025-05-15",
+      "tipo": "aporte",
+      "quantidade": 10,
+      "preco_unitario": "9.85",
+      "moeda": "USD",
+      "cambio_aplicado": "5.20",
+      "tarifa": "10.00"
+    },
+    {
+      "id": "M-007",
+      "perfil": "ana",
+      "data": "2025-06-15",
+      "tipo": "aporte",
+      "quantidade": 10,
+      "preco_unitario": "10.30",
+      "moeda": "USD",
+      "cambio_aplicado": "5.00",
+      "tarifa": "10.00"
+    },
+    {
+      "id": "M-008",
+      "perfil": "ana",
+      "data": "2025-06-28",
+      "tipo": "taxa",
+      "quantidade": 1,
+      "preco_unitario": "25.00",
+      "moeda": "BRL",
+      "cambio_aplicado": "1.00",
+      "tarifa": "0.00"
+    },
+    {
+      "id": "M-009",
+      "perfil": "ana",
+      "data": "2025-07-15",
+      "tipo": "aporte",
+      "quantidade": 10,
+      "preco_unitario": "10.50",
+      "moeda": "USD",
+      "cambio_aplicado": "4.90",
+      "tarifa": "10.00"
+    },
+    {
+      "id": "M-010",
+      "perfil": "ana",
+      "data": "2025-08-15",
+      "tipo": "aporte",
+      "quantidade": 10,
+      "preco_unitario": "10.60",
+      "moeda": "USD",
+      "cambio_aplicado": "4.95",
+      "tarifa": "10.00"
+    },
+    {
+      "id": "M-011",
+      "perfil": "ana",
+      "data": "2025-09-15",
+      "tipo": "aporte",
+      "quantidade": 10,
+      "preco_unitario": "10.50",
+      "moeda": "USD",
+      "cambio_aplicado": "5.13",
+      "tarifa": "10.00"
+    },
+    {
+      "id": "M-012",
+      "perfil": "ana",
+      "data": "2025-10-15",
+      "tipo": "aporte",
+      "quantidade": 10,
+      "preco_unitario": "10.48",
+      "moeda": "USD",
+      "cambio_aplicado": "5.18",
+      "tarifa": "10.00"
+    },
+    {
+      "id": "M-013",
+      "perfil": "ana",
+      "data": "2025-11-15",
+      "tipo": "aporte",
+      "quantidade": 10,
+      "preco_unitario": "10.83",
+      "moeda": "USD",
+      "cambio_aplicado": "5.08",
+      "tarifa": "10.00"
+    },
+    {
+      "id": "M-014",
+      "perfil": "ana",
+      "data": "2025-12-15",
+      "tipo": "aporte",
+      "quantidade": 10,
+      "preco_unitario": "11.10",
+      "moeda": "USD",
+      "cambio_aplicado": "5.13",
+      "tarifa": "10.00"
+    },
+    {
+      "id": "M-015",
+      "perfil": "ana",
+      "data": "2025-12-28",
+      "tipo": "taxa",
+      "quantidade": 1,
+      "preco_unitario": "25.00",
+      "moeda": "BRL",
+      "cambio_aplicado": "1.00",
+      "tarifa": "0.00"
+    },
+    {
+      "id": "M-016",
+      "perfil": "bruno",
+      "data": "2024-12-31",
+      "tipo": "abertura",
+      "quantidade": 250,
+      "preco_unitario": "10.00",
+      "moeda": "USD",
+      "cambio_aplicado": "5.00",
+      "tarifa": "0.00"
+    },
+    {
+      "id": "M-017",
+      "perfil": "bruno",
+      "data": "2025-06-28",
+      "tipo": "taxa",
+      "quantidade": 1,
+      "preco_unitario": "25.00",
+      "moeda": "BRL",
+      "cambio_aplicado": "1.00",
+      "tarifa": "0.00"
+    },
+    {
+      "id": "M-018",
+      "perfil": "bruno",
+      "data": "2025-12-28",
+      "tipo": "taxa",
+      "quantidade": 1,
+      "preco_unitario": "25.00",
+      "moeda": "BRL",
+      "cambio_aplicado": "1.00",
+      "tarifa": "0.00"
+    },
+    {
+      "id": "M-019",
+      "perfil": "carla",
+      "data": "2024-12-31",
+      "tipo": "abertura",
+      "quantidade": 300,
+      "preco_unitario": "10.00",
+      "moeda": "USD",
+      "cambio_aplicado": "5.00",
+      "tarifa": "0.00"
+    },
+    {
+      "id": "M-020",
+      "perfil": "carla",
+      "data": "2025-02-15",
+      "tipo": "aporte",
+      "quantidade": 50,
+      "preco_unitario": "10.28",
+      "moeda": "USD",
+      "cambio_aplicado": "5.18",
+      "tarifa": "10.00"
+    },
+    {
+      "id": "M-021",
+      "perfil": "carla",
+      "data": "2025-06-15",
+      "tipo": "resgate",
+      "quantidade": 120,
+      "preco_unitario": "10.30",
+      "moeda": "USD",
+      "cambio_aplicado": "4.80",
+      "tarifa": "10.00"
+    },
+    {
+      "id": "M-022",
+      "perfil": "carla",
+      "data": "2025-06-28",
+      "tipo": "taxa",
+      "quantidade": 1,
+      "preco_unitario": "25.00",
+      "moeda": "BRL",
+      "cambio_aplicado": "1.00",
+      "tarifa": "0.00"
+    },
+    {
+      "id": "M-023",
+      "perfil": "carla",
+      "data": "2025-10-15",
+      "tipo": "resgate",
+      "quantidade": 40,
+      "preco_unitario": "10.48",
+      "moeda": "USD",
+      "cambio_aplicado": "4.98",
+      "tarifa": "10.00"
+    },
+    {
+      "id": "M-024",
+      "perfil": "carla",
+      "data": "2025-12-28",
+      "tipo": "taxa",
+      "quantidade": 1,
+      "preco_unitario": "25.00",
+      "moeda": "BRL",
+      "cambio_aplicado": "1.00",
+      "tarifa": "0.00"
+    }
+  ]
+}

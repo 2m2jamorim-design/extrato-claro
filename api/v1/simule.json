@@ -1,0 +1,136 @@
+{
+  "aviso": "Dados 100% fictícios (Hacklab Glina 2026). Valores monetários em unidades inteiras: 'u' = 1/10.000 de real; preço em centavos de dólar; câmbio em centésimos de real por dólar. Fonte da verdade: data/*.csv. Somente leitura.",
+  "versao_api": "1",
+  "parametros": {
+    "descontoBp": 100,
+    "margemBp": 200,
+    "tarifaUsd": 1000,
+    "precoCota": 1000
+  },
+  "cenarios": [
+    {
+      "nome": "cenario_a",
+      "entrada": {
+        "valor_centavos_brl": 1020000,
+        "cambio_referencia_centesimos": 500
+      },
+      "cotas": 197,
+      "taxa_entrada_centavos": 10200,
+      "cambio_aplicado_centesimos": 510,
+      "usd_centavos": 198000,
+      "passos": [
+        {
+          "n": 1,
+          "titulo": "Valor enviado",
+          "conta": "R$ 10.200,00",
+          "resultado": "R$ 10.200,00",
+          "regra": "SIM-1"
+        },
+        {
+          "n": 2,
+          "titulo": "Taxa de entrada",
+          "conta": "R$ 10.200,00 × 1%",
+          "resultado": "R$ 102,00",
+          "regra": "TAX-1.1"
+        },
+        {
+          "n": 3,
+          "titulo": "Valor que segue para câmbio",
+          "conta": "R$ 10.200,00 − R$ 102,00",
+          "resultado": "R$ 10.098,00",
+          "regra": "TAX-1.1"
+        },
+        {
+          "n": 4,
+          "titulo": "Câmbio aplicado (com margem)",
+          "conta": "5,00 × 1,02",
+          "resultado": "5,10",
+          "regra": "CAM-1"
+        },
+        {
+          "n": 5,
+          "titulo": "Conversão para dólar",
+          "conta": "R$ 10.098,00 ÷ 5,10",
+          "resultado": "US$ 1.980,00",
+          "regra": "CAM-2"
+        },
+        {
+          "n": 6,
+          "titulo": "Tarifa fixa",
+          "conta": "US$ 1.980,00 − US$ 10,00",
+          "resultado": "US$ 1.970,00",
+          "regra": "TAX-2.1"
+        },
+        {
+          "n": 7,
+          "titulo": "Cotas compradas",
+          "conta": "US$ 1.970,00 ÷ US$ 10,00 (só cotas inteiras)",
+          "resultado": "197 cotas",
+          "regra": "SIM-2"
+        }
+      ]
+    },
+    {
+      "nome": "cenario_b",
+      "entrada": {
+        "valor_centavos_brl": 1020000,
+        "cambio_referencia_centesimos": 550
+      },
+      "cotas": 179,
+      "taxa_entrada_centavos": 10200,
+      "cambio_aplicado_centesimos": 561,
+      "usd_centavos": 180000,
+      "passos": [
+        {
+          "n": 1,
+          "titulo": "Valor enviado",
+          "conta": "R$ 10.200,00",
+          "resultado": "R$ 10.200,00",
+          "regra": "SIM-1"
+        },
+        {
+          "n": 2,
+          "titulo": "Taxa de entrada",
+          "conta": "R$ 10.200,00 × 1%",
+          "resultado": "R$ 102,00",
+          "regra": "TAX-1.1"
+        },
+        {
+          "n": 3,
+          "titulo": "Valor que segue para câmbio",
+          "conta": "R$ 10.200,00 − R$ 102,00",
+          "resultado": "R$ 10.098,00",
+          "regra": "TAX-1.1"
+        },
+        {
+          "n": 4,
+          "titulo": "Câmbio aplicado (com margem)",
+          "conta": "5,50 × 1,02",
+          "resultado": "5,61",
+          "regra": "CAM-1"
+        },
+        {
+          "n": 5,
+          "titulo": "Conversão para dólar",
+          "conta": "R$ 10.098,00 ÷ 5,61",
+          "resultado": "US$ 1.800,00",
+          "regra": "CAM-2"
+        },
+        {
+          "n": 6,
+          "titulo": "Tarifa fixa",
+          "conta": "US$ 1.800,00 − US$ 10,00",
+          "resultado": "US$ 1.790,00",
+          "regra": "TAX-2.1"
+        },
+        {
+          "n": 7,
+          "titulo": "Cotas compradas",
+          "conta": "US$ 1.790,00 ÷ US$ 10,00 (só cotas inteiras)",
+          "resultado": "179 cotas",
+          "regra": "SIM-2"
+        }
+      ]
+    }
+  ]
+}

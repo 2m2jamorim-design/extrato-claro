@@ -1,0 +1,734 @@
+{
+  "aviso": "Dados 100% fictícios (Hacklab Glina 2026). Valores monetários em unidades inteiras: 'u' = 1/10.000 de real; preço em centavos de dólar; câmbio em centésimos de real por dólar. Fonte da verdade: data/*.csv. Somente leitura.",
+  "versao_api": "1",
+  "perfil": "bruno",
+  "reconciliacao": "saldo_inicial + entradas - saidas + resultado_liquido = saldo_final (exato, em u)",
+  "meses": [
+    {
+      "mes": "2025-01",
+      "cotas_inicio": 250,
+      "cotas_fim": 250,
+      "saldo_inicial_u": 125000000,
+      "entradas_u": 0,
+      "saidas_u": 0,
+      "custos_u": 0,
+      "efeito_ativo_u": 2500000,
+      "efeito_cambio_u": 2550000,
+      "resultado_liquido_u": 5050000,
+      "saldo_final_u": 130050000,
+      "exibicao_centavos": {
+        "saldoInicial": 1250000,
+        "entradas": 0,
+        "saidas": 0,
+        "efeitoAtivo": 25000,
+        "efeitoCambio": 25500,
+        "custos": 0,
+        "saldoFinal": 1300500,
+        "aportes": 0,
+        "custosEntrada": 0,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": 50500,
+        "ajuste": 0,
+        "variacaoSaldo": 50500
+      },
+      "sem_movimentos": true,
+      "frases": [
+        {
+          "texto": "No fim de janeiro de 2025 você tem R$ 13.005,00 (250 cotas).",
+          "linhas_fonte": [
+            "C-2025-01"
+          ]
+        },
+        {
+          "texto": "Neste mês você não aportou nem resgatou: nenhuma linha em movimentos.csv.",
+          "linhas_fonte": []
+        },
+        {
+          "texto": "O efeito do ativo foi + R$ 250,00 e o do câmbio foi + R$ 255,00.",
+          "linhas_fonte": [
+            "M-016",
+            "C-2024-12",
+            "C-2025-01"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi + R$ 505,00.",
+          "linhas_fonte": [
+            "M-016",
+            "C-2024-12",
+            "C-2025-01"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-02",
+      "cotas_inicio": 250,
+      "cotas_fim": 250,
+      "saldo_inicial_u": 130050000,
+      "entradas_u": 0,
+      "saidas_u": 0,
+      "custos_u": 0,
+      "efeito_ativo_u": 1912500,
+      "efeito_cambio_u": -1293750,
+      "resultado_liquido_u": 618750,
+      "saldo_final_u": 130668750,
+      "exibicao_centavos": {
+        "saldoInicial": 1300500,
+        "entradas": 0,
+        "saidas": 0,
+        "efeitoAtivo": 19125,
+        "efeitoCambio": -12938,
+        "custos": 0,
+        "saldoFinal": 1306688,
+        "aportes": 0,
+        "custosEntrada": 0,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": 6187,
+        "ajuste": 1,
+        "variacaoSaldo": 6188
+      },
+      "sem_movimentos": true,
+      "frases": [
+        {
+          "texto": "No fim de fevereiro de 2025 você tem R$ 13.066,88 (250 cotas).",
+          "linhas_fonte": [
+            "C-2025-02"
+          ]
+        },
+        {
+          "texto": "Neste mês você não aportou nem resgatou: nenhuma linha em movimentos.csv.",
+          "linhas_fonte": []
+        },
+        {
+          "texto": "O efeito do ativo foi + R$ 191,25 e o do câmbio foi − R$ 129,38.",
+          "linhas_fonte": [
+            "M-016",
+            "C-2025-01",
+            "C-2025-02"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi + R$ 61,87. O saldo variou + R$ 61,88, mas só + R$ 61,87 é resultado: o resto veio de aportes e resgates.",
+          "linhas_fonte": [
+            "M-016",
+            "C-2025-01",
+            "C-2025-02"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-03",
+      "cotas_inicio": 250,
+      "cotas_fim": 250,
+      "saldo_inicial_u": 130668750,
+      "entradas_u": 0,
+      "saidas_u": 0,
+      "custos_u": 0,
+      "efeito_ativo_u": -6943750,
+      "efeito_cambio_u": 6125000,
+      "resultado_liquido_u": -818750,
+      "saldo_final_u": 129850000,
+      "exibicao_centavos": {
+        "saldoInicial": 1306688,
+        "entradas": 0,
+        "saidas": 0,
+        "efeitoAtivo": -69438,
+        "efeitoCambio": 61250,
+        "custos": 0,
+        "saldoFinal": 1298500,
+        "aportes": 0,
+        "custosEntrada": 0,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": -8188,
+        "ajuste": 0,
+        "variacaoSaldo": -8188
+      },
+      "sem_movimentos": true,
+      "frases": [
+        {
+          "texto": "No fim de março de 2025 você tem R$ 12.985,00 (250 cotas).",
+          "linhas_fonte": [
+            "C-2025-03"
+          ]
+        },
+        {
+          "texto": "Neste mês você não aportou nem resgatou: nenhuma linha em movimentos.csv.",
+          "linhas_fonte": []
+        },
+        {
+          "texto": "O efeito do ativo foi − R$ 694,38 e o do câmbio foi + R$ 612,50.",
+          "linhas_fonte": [
+            "M-016",
+            "C-2025-02",
+            "C-2025-03"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi − R$ 81,88.",
+          "linhas_fonte": [
+            "M-016",
+            "C-2025-02",
+            "C-2025-03"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-04",
+      "cotas_inicio": 250,
+      "cotas_fim": 250,
+      "saldo_inicial_u": 129850000,
+      "entradas_u": 0,
+      "saidas_u": 0,
+      "custos_u": 0,
+      "efeito_ativo_u": -2650000,
+      "efeito_cambio_u": -2400000,
+      "resultado_liquido_u": -5050000,
+      "saldo_final_u": 124800000,
+      "exibicao_centavos": {
+        "saldoInicial": 1298500,
+        "entradas": 0,
+        "saidas": 0,
+        "efeitoAtivo": -26500,
+        "efeitoCambio": -24000,
+        "custos": 0,
+        "saldoFinal": 1248000,
+        "aportes": 0,
+        "custosEntrada": 0,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": -50500,
+        "ajuste": 0,
+        "variacaoSaldo": -50500
+      },
+      "sem_movimentos": true,
+      "frases": [
+        {
+          "texto": "No fim de abril de 2025 você tem R$ 12.480,00 (250 cotas).",
+          "linhas_fonte": [
+            "C-2025-04"
+          ]
+        },
+        {
+          "texto": "Neste mês você não aportou nem resgatou: nenhuma linha em movimentos.csv.",
+          "linhas_fonte": []
+        },
+        {
+          "texto": "O efeito do ativo foi − R$ 265,00 e o do câmbio foi − R$ 240,00.",
+          "linhas_fonte": [
+            "M-016",
+            "C-2025-03",
+            "C-2025-04"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi − R$ 505,00.",
+          "linhas_fonte": [
+            "M-016",
+            "C-2025-03",
+            "C-2025-04"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-05",
+      "cotas_inicio": 250,
+      "cotas_fim": 250,
+      "saldo_inicial_u": 124800000,
+      "entradas_u": 0,
+      "saidas_u": 0,
+      "custos_u": 0,
+      "efeito_ativo_u": 6500000,
+      "efeito_cambio_u": -5050000,
+      "resultado_liquido_u": 1450000,
+      "saldo_final_u": 126250000,
+      "exibicao_centavos": {
+        "saldoInicial": 1248000,
+        "entradas": 0,
+        "saidas": 0,
+        "efeitoAtivo": 65000,
+        "efeitoCambio": -50500,
+        "custos": 0,
+        "saldoFinal": 1262500,
+        "aportes": 0,
+        "custosEntrada": 0,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": 14500,
+        "ajuste": 0,
+        "variacaoSaldo": 14500
+      },
+      "sem_movimentos": true,
+      "frases": [
+        {
+          "texto": "No fim de maio de 2025 você tem R$ 12.625,00 (250 cotas).",
+          "linhas_fonte": [
+            "C-2025-05"
+          ]
+        },
+        {
+          "texto": "Neste mês você não aportou nem resgatou: nenhuma linha em movimentos.csv.",
+          "linhas_fonte": []
+        },
+        {
+          "texto": "O efeito do ativo foi + R$ 650,00 e o do câmbio foi − R$ 505,00.",
+          "linhas_fonte": [
+            "M-016",
+            "C-2025-04",
+            "C-2025-05"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi + R$ 145,00.",
+          "linhas_fonte": [
+            "M-016",
+            "C-2025-04",
+            "C-2025-05"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-06",
+      "cotas_inicio": 250,
+      "cotas_fim": 250,
+      "saldo_inicial_u": 126250000,
+      "entradas_u": 250000,
+      "saidas_u": 0,
+      "custos_u": 250000,
+      "efeito_ativo_u": 5000000,
+      "efeito_cambio_u": -5250000,
+      "resultado_liquido_u": -500000,
+      "saldo_final_u": 126000000,
+      "exibicao_centavos": {
+        "saldoInicial": 1262500,
+        "entradas": 2500,
+        "saidas": 0,
+        "efeitoAtivo": 50000,
+        "efeitoCambio": -52500,
+        "custos": 2500,
+        "saldoFinal": 1260000,
+        "aportes": 0,
+        "custosEntrada": 2500,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": -5000,
+        "ajuste": 0,
+        "variacaoSaldo": -2500
+      },
+      "sem_movimentos": false,
+      "frases": [
+        {
+          "texto": "No fim de junho de 2025 você tem R$ 12.600,00 (250 cotas).",
+          "linhas_fonte": [
+            "C-2025-06"
+          ]
+        },
+        {
+          "texto": "Você colocou R$ 25,00 do seu bolso (R$ 0,00 aplicados em cotas e R$ 25,00 de custos pagos à parte).",
+          "linhas_fonte": [
+            "M-017"
+          ]
+        },
+        {
+          "texto": "O efeito do ativo foi + R$ 500,00 e o do câmbio foi − R$ 525,00.",
+          "linhas_fonte": [
+            "M-016",
+            "C-2025-05",
+            "C-2025-06"
+          ]
+        },
+        {
+          "texto": "Os custos do mês somaram R$ 25,00.",
+          "linhas_fonte": [
+            "M-017"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi − R$ 50,00. O saldo variou − R$ 25,00, mas só − R$ 50,00 é resultado: o resto veio de aportes e resgates.",
+          "linhas_fonte": [
+            "M-016",
+            "C-2025-05",
+            "C-2025-06",
+            "M-017"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-07",
+      "cotas_inicio": 250,
+      "cotas_fim": 250,
+      "saldo_inicial_u": 126000000,
+      "entradas_u": 0,
+      "saidas_u": 0,
+      "custos_u": 0,
+      "efeito_ativo_u": 0,
+      "efeito_cambio_u": 0,
+      "resultado_liquido_u": 0,
+      "saldo_final_u": 126000000,
+      "exibicao_centavos": {
+        "saldoInicial": 1260000,
+        "entradas": 0,
+        "saidas": 0,
+        "efeitoAtivo": 0,
+        "efeitoCambio": 0,
+        "custos": 0,
+        "saldoFinal": 1260000,
+        "aportes": 0,
+        "custosEntrada": 0,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": 0,
+        "ajuste": 0,
+        "variacaoSaldo": 0
+      },
+      "sem_movimentos": true,
+      "frases": [
+        {
+          "texto": "No fim de julho de 2025 você tem R$ 12.600,00 (250 cotas).",
+          "linhas_fonte": [
+            "C-2025-07"
+          ]
+        },
+        {
+          "texto": "Neste mês você não aportou nem resgatou: nenhuma linha em movimentos.csv.",
+          "linhas_fonte": []
+        },
+        {
+          "texto": "O efeito do ativo foi R$ 0,00 e o do câmbio foi R$ 0,00.",
+          "linhas_fonte": [
+            "M-016",
+            "M-017",
+            "C-2025-06",
+            "C-2025-07"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi R$ 0,00.",
+          "linhas_fonte": [
+            "M-016",
+            "M-017",
+            "C-2025-06",
+            "C-2025-07"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-08",
+      "cotas_inicio": 250,
+      "cotas_fim": 250,
+      "saldo_inicial_u": 126000000,
+      "entradas_u": 0,
+      "saidas_u": 0,
+      "custos_u": 0,
+      "efeito_ativo_u": 2400000,
+      "efeito_cambio_u": 2675000,
+      "resultado_liquido_u": 5075000,
+      "saldo_final_u": 131075000,
+      "exibicao_centavos": {
+        "saldoInicial": 1260000,
+        "entradas": 0,
+        "saidas": 0,
+        "efeitoAtivo": 24000,
+        "efeitoCambio": 26750,
+        "custos": 0,
+        "saldoFinal": 1310750,
+        "aportes": 0,
+        "custosEntrada": 0,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": 50750,
+        "ajuste": 0,
+        "variacaoSaldo": 50750
+      },
+      "sem_movimentos": true,
+      "frases": [
+        {
+          "texto": "No fim de agosto de 2025 você tem R$ 13.107,50 (250 cotas).",
+          "linhas_fonte": [
+            "C-2025-08"
+          ]
+        },
+        {
+          "texto": "Neste mês você não aportou nem resgatou: nenhuma linha em movimentos.csv.",
+          "linhas_fonte": []
+        },
+        {
+          "texto": "O efeito do ativo foi + R$ 240,00 e o do câmbio foi + R$ 267,50.",
+          "linhas_fonte": [
+            "M-016",
+            "M-017",
+            "C-2025-07",
+            "C-2025-08"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi + R$ 507,50.",
+          "linhas_fonte": [
+            "M-016",
+            "M-017",
+            "C-2025-07",
+            "C-2025-08"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-09",
+      "cotas_inicio": 250,
+      "cotas_fim": 250,
+      "saldo_inicial_u": 131075000,
+      "entradas_u": 0,
+      "saidas_u": 0,
+      "custos_u": 0,
+      "efeito_ativo_u": -4900000,
+      "efeito_cambio_u": 6437500,
+      "resultado_liquido_u": 1537500,
+      "saldo_final_u": 132612500,
+      "exibicao_centavos": {
+        "saldoInicial": 1310750,
+        "entradas": 0,
+        "saidas": 0,
+        "efeitoAtivo": -49000,
+        "efeitoCambio": 64375,
+        "custos": 0,
+        "saldoFinal": 1326125,
+        "aportes": 0,
+        "custosEntrada": 0,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": 15375,
+        "ajuste": 0,
+        "variacaoSaldo": 15375
+      },
+      "sem_movimentos": true,
+      "frases": [
+        {
+          "texto": "No fim de setembro de 2025 você tem R$ 13.261,25 (250 cotas).",
+          "linhas_fonte": [
+            "C-2025-09"
+          ]
+        },
+        {
+          "texto": "Neste mês você não aportou nem resgatou: nenhuma linha em movimentos.csv.",
+          "linhas_fonte": []
+        },
+        {
+          "texto": "O efeito do ativo foi − R$ 490,00 e o do câmbio foi + R$ 643,75.",
+          "linhas_fonte": [
+            "M-016",
+            "M-017",
+            "C-2025-08",
+            "C-2025-09"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi + R$ 153,75.",
+          "linhas_fonte": [
+            "M-016",
+            "M-017",
+            "C-2025-08",
+            "C-2025-09"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-10",
+      "cotas_inicio": 250,
+      "cotas_fim": 250,
+      "saldo_inicial_u": 132612500,
+      "entradas_u": 0,
+      "saidas_u": 0,
+      "custos_u": 0,
+      "efeito_ativo_u": 4506250,
+      "efeito_cambio_u": -3993750,
+      "resultado_liquido_u": 512500,
+      "saldo_final_u": 133125000,
+      "exibicao_centavos": {
+        "saldoInicial": 1326125,
+        "entradas": 0,
+        "saidas": 0,
+        "efeitoAtivo": 45063,
+        "efeitoCambio": -39938,
+        "custos": 0,
+        "saldoFinal": 1331250,
+        "aportes": 0,
+        "custosEntrada": 0,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": 5125,
+        "ajuste": 0,
+        "variacaoSaldo": 5125
+      },
+      "sem_movimentos": true,
+      "frases": [
+        {
+          "texto": "No fim de outubro de 2025 você tem R$ 13.312,50 (250 cotas).",
+          "linhas_fonte": [
+            "C-2025-10"
+          ]
+        },
+        {
+          "texto": "Neste mês você não aportou nem resgatou: nenhuma linha em movimentos.csv.",
+          "linhas_fonte": []
+        },
+        {
+          "texto": "O efeito do ativo foi + R$ 450,63 e o do câmbio foi − R$ 399,38.",
+          "linhas_fonte": [
+            "M-016",
+            "M-017",
+            "C-2025-09",
+            "C-2025-10"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi + R$ 51,25.",
+          "linhas_fonte": [
+            "M-016",
+            "M-017",
+            "C-2025-09",
+            "C-2025-10"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-11",
+      "cotas_inicio": 250,
+      "cotas_fim": 250,
+      "saldo_inicial_u": 133125000,
+      "entradas_u": 0,
+      "saidas_u": 0,
+      "custos_u": 0,
+      "efeito_ativo_u": 4375000,
+      "efeito_cambio_u": -1375000,
+      "resultado_liquido_u": 3000000,
+      "saldo_final_u": 136125000,
+      "exibicao_centavos": {
+        "saldoInicial": 1331250,
+        "entradas": 0,
+        "saidas": 0,
+        "efeitoAtivo": 43750,
+        "efeitoCambio": -13750,
+        "custos": 0,
+        "saldoFinal": 1361250,
+        "aportes": 0,
+        "custosEntrada": 0,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": 30000,
+        "ajuste": 0,
+        "variacaoSaldo": 30000
+      },
+      "sem_movimentos": true,
+      "frases": [
+        {
+          "texto": "No fim de novembro de 2025 você tem R$ 13.612,50 (250 cotas).",
+          "linhas_fonte": [
+            "C-2025-11"
+          ]
+        },
+        {
+          "texto": "Neste mês você não aportou nem resgatou: nenhuma linha em movimentos.csv.",
+          "linhas_fonte": []
+        },
+        {
+          "texto": "O efeito do ativo foi + R$ 437,50 e o do câmbio foi − R$ 137,50.",
+          "linhas_fonte": [
+            "M-016",
+            "M-017",
+            "C-2025-10",
+            "C-2025-11"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi + R$ 300,00.",
+          "linhas_fonte": [
+            "M-016",
+            "M-017",
+            "C-2025-10",
+            "C-2025-11"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-12",
+      "cotas_inicio": 250,
+      "cotas_fim": 250,
+      "saldo_inicial_u": 136125000,
+      "entradas_u": 250000,
+      "saidas_u": 0,
+      "custos_u": 250000,
+      "efeito_ativo_u": 2475000,
+      "efeito_cambio_u": 4200000,
+      "resultado_liquido_u": 6425000,
+      "saldo_final_u": 142800000,
+      "exibicao_centavos": {
+        "saldoInicial": 1361250,
+        "entradas": 2500,
+        "saidas": 0,
+        "efeitoAtivo": 24750,
+        "efeitoCambio": 42000,
+        "custos": 2500,
+        "saldoFinal": 1428000,
+        "aportes": 0,
+        "custosEntrada": 2500,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": 64250,
+        "ajuste": 0,
+        "variacaoSaldo": 66750
+      },
+      "sem_movimentos": false,
+      "frases": [
+        {
+          "texto": "No fim de dezembro de 2025 você tem R$ 14.280,00 (250 cotas).",
+          "linhas_fonte": [
+            "C-2025-12"
+          ]
+        },
+        {
+          "texto": "Você colocou R$ 25,00 do seu bolso (R$ 0,00 aplicados em cotas e R$ 25,00 de custos pagos à parte).",
+          "linhas_fonte": [
+            "M-018"
+          ]
+        },
+        {
+          "texto": "O efeito do ativo foi + R$ 247,50 e o do câmbio foi + R$ 420,00.",
+          "linhas_fonte": [
+            "M-016",
+            "M-017",
+            "C-2025-11",
+            "C-2025-12"
+          ]
+        },
+        {
+          "texto": "Os custos do mês somaram R$ 25,00.",
+          "linhas_fonte": [
+            "M-018"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi + R$ 642,50. O saldo variou + R$ 667,50, mas só + R$ 642,50 é resultado: o resto veio de aportes e resgates.",
+          "linhas_fonte": [
+            "M-016",
+            "M-017",
+            "C-2025-11",
+            "C-2025-12",
+            "M-018"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,487 @@
+// Interface. Toda a lógica de cálculo está em engine.js; aqui só se lê, mostra e exporta.
+// Nada é escrito com innerHTML: todo texto entra por textContent (regra do estudo de segurança).
+import {
+  lerCotacoes, lerMovimentos, validarLivro, calcularExtrato, gerarFrases, verificarRastro, idsConhecidosDe,
+  simular, reciboParaLinhas, PARAMETROS_PADRAO, decimalParaInteiro,
+  fmtCentavosBRL, fmtUSD, fmtCambio, nomeMes, exportarCSV, COLUNAS_MOVIMENTOS,
+} from "./engine.js";
+
+const NS = "http://www.w3.org/2000/svg";
+const principal = document.getElementById("principal");
+
+function h(tag, attrs = {}, ...filhos) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs || {})) {
+    if (v == null || v === false) continue;
+    if (k === "class") el.className = v;
+    else if (k.startsWith("on")) el.addEventListener(k.slice(2), v);
+    else el.setAttribute(k, v === true ? "" : v);
+  }
+  for (const f of filhos.flat(Infinity)) {
+    if (f == null || f === false) continue;
+    el.append(f.nodeType ? f : document.createTextNode(String(f)));
+  }
+  return el;
+}
+function s(tag, attrs = {}, ...filhos) {
+  const el = document.createElementNS(NS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  for (const f of filhos.flat()) if (f != null) el.append(f.nodeType ? f : document.createTextNode(String(f)));
+  return el;
+}
+
+// ---------- dados ----------
+const estado = { carregado: false, perfil: "ana", mes: "2025-12", nivel: "facil" };
+let D = null;
+
+async function carregar() {
+  const buscar = async (p, tipo = "text") => {
+    const r = await fetch(p, { cache: "no-cache" });
+    if (!r.ok) throw new Error(`${p}: ${r.status}`);
+    return tipo === "json" ? r.json() : r.text();
+  };
+  const [csvCot, csvMov, glossario, perfis, regras] = await Promise.all([
+    buscar("data/cotacoes.csv"), buscar("data/movimentos.csv"),
+    buscar("data/glossario.json", "json"), buscar("data/perfis.json", "json"), buscar("data/regras.json", "json"),
+  ]);
+  const cotacoes = lerCotacoes(csvCot);
+  const movimentos = lerMovimentos(csvMov);
+  const valid = validarLivro(movimentos, cotacoes);
+  const extratos = {};
+  if (valid.ok) for (const p of perfis.perfis) extratos[p.id] = calcularExtrato(movimentos.filter((l) => l.perfil === p.id), cotacoes);
+  D = { csvCot, csvMov, cotacoes, movimentos, glossario, perfis: perfis.perfis, regras, valid, extratos, conhecidos: idsConhecidosDe(movimentos, cotacoes) };
+  estado.carregado = true;
+}
+
+// ---------- componentes ----------
+let seqAjuda = 0;
+function ajuda(chave) {
+  const t = D.glossario.termos[chave];
+  if (!t) return { btn: null, painel: null };
+  const id = "ajuda-" + ++seqAjuda;
+  const painel = h("div", { id, class: "ajuda-painel", role: "note", hidden: true }, h("strong", {}, t.titulo + ": "), t.curto + " " + t.longo);
+  const btn = h("button", { type: "button", class: "ajuda-btn", "aria-expanded": "false", "aria-controls": id, "aria-label": `O que é ${t.titulo}?` });
+  btn.addEventListener("click", () => {
+    const aberto = btn.getAttribute("aria-expanded") === "true";
+    btn.setAttribute("aria-expanded", String(!aberto));
+    painel.hidden = aberto;
+  });
+  return { btn, painel };
+}
+document.addEventListener("keydown", (e) => {
+  if (e.key !== "Escape") return;
+  const abertos = [...document.querySelectorAll('.ajuda-btn[aria-expanded="true"]')];
+  if (!abertos.length) return;
+  const ultimo = abertos[abertos.length - 1];
+  ultimo.setAttribute("aria-expanded", "false");
+  document.getElementById(ultimo.getAttribute("aria-controls")).hidden = true;
+  ultimo.focus();
+});
+
+function cartao(titulo, chave, valor, sub, classeValor = "") {
+  const a = ajuda(chave);
+  return h("article", { class: "cartao" },
+    h("div", { class: "cab" }, h("h3", {}, titulo), a.btn),
+    h("div", { class: "valor " + classeValor }, valor),
+    h("div", { class: "sub" }, sub),
+    a.painel);
+}
+const sinalClasse = (v) => (v > 0 ? "positivo" : v < 0 ? "negativo" : "");
+const brl = (c, o) => fmtCentavosBRL(c, o);
+
+function termoComAjuda(texto, chave) {
+  const a = ajuda(chave);
+  return h("span", {}, texto, " ", a.btn, a.painel);
+}
+
+// ---------- páginas ----------
+function paginaInicio() {
+  return h("div", {},
+    h("section", { class: "heroi" },
+      h("h1", {}, "Seu extrato, sem mistério."),
+      h("p", {}, "Quando você investe em cotas em dólar, o saldo muda por vários motivos ao mesmo tempo: você colocou dinheiro, retirou, a cota subiu ou caiu, o dólar mexeu, e houve custos. Aqui cada um desses motivos aparece separado, e a conta sempre fecha."),
+      h("p", { class: "suave" }, "A primeira tela de cada mês responde a cinco perguntas:"),
+      h("ul", { class: "cinco" }, ["Quanto eu tenho?", "Quanto eu coloquei?", "Quanto eu retirei?", "O que mudou?", "Quanto isso custou?"].map((t) => h("li", {}, t))),
+      h("div", { class: "acoes" },
+        h("a", { class: "botao", href: "#/extrato" }, "Ver um extrato de exemplo"),
+        h("a", { class: "botao claro", href: "#/simule" }, "Simular uma entrada"),
+        h("a", { class: "botao claro", href: "#/confianca" }, "Por que confiar?"))),
+    h("section", {},
+      h("h2", {}, "Três pessoas fictícias, doze meses"),
+      h("ul", {}, D.perfis.map((p) => h("li", {}, h("strong", {}, p.nome), ": ", p.descricao)))),
+    h("p", { class: "aviso" }, "Todos os números são inventados para esta demonstração. Se algum dado faltar ou a conta não fechar, o site diz \"não foi possível calcular\" em vez de inventar um valor."));
+}
+
+function ligar(selectPerfil, selectMes) {
+  selectPerfil.addEventListener("change", () => { estado.perfil = selectPerfil.value; atualizarHash(); renderizar(); });
+  selectMes.addEventListener("change", () => { estado.mes = selectMes.value; atualizarHash(); renderizar(); });
+}
+function atualizarHash() { history.replaceState(null, "", `#/extrato?perfil=${estado.perfil}&mes=${estado.mes}`); }
+
+function paginaExtrato() {
+  if (!D.valid.ok) {
+    return h("div", { class: "caixa-erro", role: "alert" }, h("strong", {}, "Não foi possível calcular."), " Os dados de origem têm problemas e, por segurança, nenhum extrato é mostrado:", h("ul", {}, D.valid.erros.map((e) => h("li", {}, e))));
+  }
+  const r = D.extratos[estado.perfil];
+  const selPerfil = h("select", { id: "sel-perfil" }, D.perfis.map((p) => h("option", { value: p.id, selected: p.id === estado.perfil }, p.nome)));
+  const mesesDisp = D.cotacoes.map((c) => c.mes).sort().slice(1);
+  if (!mesesDisp.includes(estado.mes)) estado.mes = mesesDisp[mesesDisp.length - 1];
+  const selMes = h("select", { id: "sel-mes" }, mesesDisp.map((m) => h("option", { value: m, selected: m === estado.mes }, nomeMes(m))));
+  ligar(selPerfil, selMes);
+  const perfilInfo = D.perfis.find((p) => p.id === estado.perfil);
+  const topo = h("div", {},
+    h("h1", {}, "Meu extrato"),
+    h("p", { class: "suave" }, `${perfilInfo.nome} (fictícia): ${perfilInfo.descricao}`),
+    h("div", { class: "controles" },
+      h("div", {}, h("label", { for: "sel-perfil" }, "Quem"), selPerfil),
+      h("div", {}, h("label", { for: "sel-mes" }, "Mês"), selMes)));
+  if (!r.ok) return h("div", {}, topo, h("div", { class: "caixa-erro", role: "alert" }, h("strong", {}, "Não foi possível calcular. "), r.erro));
+  const m = r.meses.find((x) => x.mes === estado.mes);
+  return h("div", {}, topo, blocoCinco(m), blocoReconciliacao(m), blocoFrases(m), blocoGrafico(r.meses), blocoTabela(r.meses), blocoConta(m), blocoLinhas(m), blocoExportar(r.meses));
+}
+
+function blocoCinco(m) {
+  const e = m.exibicao;
+  return h("section", { "aria-labelledby": "h-cinco" },
+    h("h2", { id: "h-cinco" }, `${nomeMes(m.mes)[0].toUpperCase() + nomeMes(m.mes).slice(1)} em cinco respostas`),
+    h("div", { class: "cartoes" },
+      cartao("Quanto eu tenho?", "saldo_final", brl(e.saldoFinal), `${m.qtdFinal} cotas no fim do mês`),
+      cartao("Quanto eu coloquei?", "aporte", brl(e.entradas), m.ids.aportes.length || e.custosEntrada ? `${brl(e.aportes)} em cotas + ${brl(e.custosEntrada)} de custos` : "Nenhum aporte neste mês"),
+      cartao("Quanto eu retirei?", "resgate", brl(e.saidas), m.ids.resgates.length ? `${brl(e.resgatesBrutos)} em cotas − ${brl(e.custosSaida)} de tarifa` : "Nenhum resgate neste mês"),
+      cartao("O que mudou?", "resultado_liquido", brl(e.resultadoLiquido, { sinal: true }), `Ativo ${brl(e.efeitoAtivo, { sinal: true })} · câmbio ${brl(e.efeitoCambio, { sinal: true })} · custos − ${brl(e.custos)}`, sinalClasse(e.resultadoLiquido)),
+      cartao("Quanto isso custou?", "custos", brl(e.custos), e.custos ? "Tarifas e taxas do mês" : "Sem custos neste mês")));
+}
+
+function blocoReconciliacao(m) {
+  const e = m.exibicao;
+  const linha = (rot, v, chave, classe = "") => h("tr", { class: classe }, h("td", {}, chave ? termoComAjuda(rot, chave) : rot), h("td", {}, v));
+  return h("section", { "aria-labelledby": "h-rec" },
+    h("h2", { id: "h-rec" }, "A conta fecha?"),
+    h("p", { class: "suave" }, "Antes de qualquer gráfico, conferimos que o saldo inicial, o que entrou, o que saiu e o resultado levam exatamente ao saldo final."),
+    h("table", { class: "recon" },
+      h("caption", {}, `Reconciliação de ${nomeMes(m.mes)} (em reais)`),
+      h("tbody", {},
+        linha("Saldo no início do mês", brl(e.saldoInicial), "saldo_inicial"),
+        linha("+ O que você colocou", brl(e.entradas), "aporte"),
+        linha("− O que você retirou", brl(e.saidas), "resgate"),
+        linha("± Resultado líquido do mês", brl(e.resultadoLiquido, { sinal: true }), "resultado_liquido"),
+        e.ajuste !== 0 ? linha("± Ajuste de arredondamento", brl(e.ajuste, { sinal: true })) : null,
+        linha("= Saldo no fim do mês", brl(e.saldoFinal), "saldo_final", "total"))),
+    h("p", { class: "selo-ok", role: "status" }, "✓ A conta fecha", e.ajuste !== 0 ? ` (com ${brl(Math.abs(e.ajuste))} de ajuste de arredondamento, mostrado acima)` : " ao centavo"));
+}
+
+function blocoFrases(m) {
+  const frases = gerarFrases(m);
+  const itens = frases.map((f) => {
+    const v = verificarRastro(f, D.conhecidos);
+    if (!v.ok) return h("li", {}, h("em", {}, "Não foi possível confirmar a origem desta informação, por isso ela não é mostrada."), h("span", { class: "fonte" }, `Origem não encontrada: ${v.ausentes.join(", ")}`));
+    const fontes = [...new Set(f.fontes.map((x) => x.replace(/^abertura\//, "")))].filter((x) => x !== "mes-anterior");
+    return h("li", {}, f.texto, h("span", { class: "fonte" }, fontes.length ? ["Linhas de origem: ", fontes.map((x, i) => [i ? ", " : "", h("code", {}, x)])] : "Sem linhas de origem: não houve movimentos."));
+  });
+  return h("section", { "aria-labelledby": "h-frases" }, h("h2", { id: "h-frases" }, "Em palavras"), h("ul", { class: "frases" }, itens));
+}
+
+function blocoGrafico(meses) {
+  const serie = h("select", { id: "sel-serie" },
+    h("option", { value: "resultado" }, "Resultado líquido de cada mês"),
+    h("option", { value: "saldo" }, "Saldo no fim de cada mês"));
+  const area = h("div", {});
+  const desenhar = () => {
+    area.replaceChildren(grafico(meses, serie.value));
+    const rot = h("p", { class: "pequeno suave" }, serie.value === "resultado" ? "Valores em reais (R$). Barras para baixo e sinal − indicam resultado negativo no mês. A tabela abaixo traz os mesmos números." : "Valores em reais (R$). A tabela abaixo traz os mesmos números.");
+    area.append(rot);
+  };
+  serie.addEventListener("change", desenhar);
+  desenhar();
+  return h("section", { "aria-labelledby": "h-graf" }, h("h2", { id: "h-graf" }, "Os 12 meses"),
+    h("div", { class: "controles" }, h("div", {}, h("label", { for: "sel-serie" }, "O que mostrar"), serie)), area);
+}
+
+function grafico(meses, tipo) {
+  const L = 720, A = 280, mE = 56, mD = 12, mT = 22, mB = 38;
+  const valores = meses.map((m) => (tipo === "saldo" ? m.exibicao.saldoFinal : m.exibicao.resultadoLiquido));
+  const max = Math.max(0, ...valores), min = Math.min(0, ...valores);
+  const faixa = max - min || 1;
+  const y = (v) => mT + ((max - v) / faixa) * (A - mT - mB);
+  const largura = (L - mE - mD) / meses.length;
+  const titulo = tipo === "saldo" ? "Saldo no fim de cada mês" : "Resultado líquido de cada mês";
+  const resumo = `${titulo}, de ${nomeMes(meses[0].mes)} a ${nomeMes(meses[meses.length - 1].mes)}. Os valores exatos estão na tabela logo abaixo.`;
+  const g = s("svg", { class: "grafico", viewBox: `0 0 ${L} ${A}`, role: "img", "aria-label": resumo });
+  g.append(s("title", {}, titulo));
+  for (const t of [max, 0, min].filter((v, i, a) => a.indexOf(v) === i)) {
+    g.append(s("line", { class: "eixo", x1: mE, x2: L - mD, y1: y(t), y2: y(t) }));
+    g.append(s("text", { x: mE - 6, y: y(t) + 4, "text-anchor": "end" }, fmtCentavosBRL(t).replace("R$ ", "")));
+  }
+  meses.forEach((m, i) => {
+    const v = valores[i];
+    const x = mE + i * largura + largura * 0.15, w = largura * 0.7;
+    const top = Math.min(y(v), y(0)), alt = Math.max(Math.abs(y(v) - y(0)), 1);
+    const cls = tipo === "saldo" ? "barra-neutra" : v < 0 ? "barra-neg" : "barra-pos";
+    g.append(s("rect", { class: cls + (m.mes === estado.mes ? " selecionado" : ""), x, y: top, width: w, height: alt }, s("title", {}, `${nomeMes(m.mes)}: ${fmtCentavosBRL(v, { sinal: tipo !== "saldo" })}`)));
+    const rotulo = nomeMes(m.mes).slice(0, 3);
+    g.append(s("text", { x: x + w / 2, y: A - 20, "text-anchor": "middle" }, rotulo));
+    if (i === 0 || m.mes.endsWith("-01")) g.append(s("text", { x: x + w / 2, y: A - 7, "text-anchor": "middle" }, m.mes.slice(0, 4)));
+  });
+  return g;
+}
+
+function blocoTabela(meses) {
+  const cab = ["Mês", "Saldo inicial", "Colocou", "Retirou", "Ativo", "Câmbio", "Custos", "Resultado", "Saldo final"];
+  const linhas = meses.map((m) => {
+    const e = m.exibicao;
+    const cel = [nomeMes(m.mes), brl(e.saldoInicial), brl(e.entradas), brl(e.saidas), brl(e.efeitoAtivo, { sinal: true }), brl(e.efeitoCambio, { sinal: true }), brl(e.custos), brl(e.resultadoLiquido, { sinal: true }), brl(e.saldoFinal)];
+    return h("tr", { class: m.mes === estado.mes ? "destaque" : "" }, cel.map((c, i) => h("td", { "data-rotulo": cab[i] }, c)));
+  });
+  const negativos = meses.filter((m) => m.exibicao.resultadoLiquido < 0);
+  const explic = negativos.length
+    ? h("div", {},
+      h("h3", {}, "Por que alguns meses ficam negativos?"),
+      h("p", {}, "Um mês negativo significa que, naquele mês, a cota ou o dólar caíram ou os custos pesaram mais do que o ganho. Não significa que seus aportes sumiram. Neste perfil:"),
+      h("ul", {}, negativos.map((m) => {
+        const e = m.exibicao, causas = [];
+        if (e.efeitoAtivo < 0) causas.push(`a cota caiu (${brl(e.efeitoAtivo, { sinal: true })})`);
+        if (e.efeitoCambio < 0) causas.push(`o dólar caiu (${brl(e.efeitoCambio, { sinal: true })})`);
+        if (e.custos > 0) causas.push(`houve custos de ${brl(e.custos)}`);
+        return h("li", {}, h("strong", {}, nomeMes(m.mes)), `: resultado ${brl(e.resultadoLiquido, { sinal: true })}, porque ${causas.join(", ")}.`);
+      })))
+    : h("p", {}, "Neste perfil, nenhum mês teve resultado negativo.");
+  return h("section", { "aria-labelledby": "h-tab" },
+    h("h2", { id: "h-tab" }, "Tabela dos 12 meses"),
+    h("p", { class: "pequeno suave" }, "Todos os valores em reais (R$). Em telas pequenas, cada mês aparece como um cartão."),
+    h("div", { class: "rolagem" }, h("table", { class: "tabela-cartoes" },
+      h("caption", {}, "Mesmos números do gráfico, mês a mês"),
+      h("thead", {}, h("tr", {}, cab.map((c) => h("th", { scope: "col" }, c)))),
+      h("tbody", {}, linhas))),
+    explic);
+}
+
+function blocoConta(m) {
+  // valores intermediários em u -> mostrados em reais com centavos
+  const fmt = (u) => fmtCentavosBRL(Math.sign(u) * Math.floor((Math.abs(u) + 50) / 100), { sinal: true });
+  const g = (titulo, itens, sinal) => itens.length ? h("div", {}, h("h4", {}, titulo), h("ul", {}, itens.map((p) => h("li", {}, h("code", {}, p.id.replace(/^abertura\//, "")), " ", p.texto, " = ", sinal ? fmt(p.valor) : fmtCentavosBRL(Math.floor((p.valor + 50) / 100))))) ) : null;
+  return h("details", {}, h("summary", {}, "Mostre a conta deste mês"),
+    h("p", { class: "pequeno suave" }, "Cada linha mostra a multiplicação feita. Os centavos de cada parcela são arredondados só na hora de mostrar."),
+    g("O que você colocou", m.passos.aportes, false), g("O que você retirou", m.passos.resgates, false),
+    g("Custos", m.passos.custos, false), g("Efeito do ativo", m.passos.ativo, true), g("Efeito do câmbio", m.passos.cambio, true));
+}
+
+function blocoLinhas(m) {
+  const ids = new Set([...m.linhasDoMes, ...(m.idAbertura ? [m.idAbertura] : [])]);
+  const linhas = D.movimentos.filter((l) => ids.has(l.id) && l.perfil === estado.perfil);
+  return h("details", {}, h("summary", {}, `Linhas de origem de ${nomeMes(m.mes)}`),
+    linhas.length ? h("div", { class: "rolagem" }, h("table", {},
+      h("thead", {}, h("tr", {}, ["id", "data", "tipo", "cotas", "preço", "câmbio", "tarifa"].map((c) => h("th", { scope: "col" }, c)))),
+      h("tbody", {}, linhas.map((l) => h("tr", {}, [l.id, l.data, l.tipo, l.quantidade, l.moeda === "BRL" ? fmtCentavosBRL(l.preco) : fmtUSD(l.preco), fmtCambio(l.cambio), l.tarifa ? fmtUSD(l.tarifa) : "—"].map((c) => h("td", {}, c)))))))
+      : h("p", {}, "Nenhuma linha em movimentos.csv neste mês: não houve aportes nem resgates."),
+    h("p", { class: "pequeno suave" }, `Cotações usadas: ${m.idsCotacao.join(" e ")} (${fmtUSD(m.precoIni)} a ${fmtUSD(m.precoFim)}; câmbio ${fmtCambio(m.cambioIni)} a ${fmtCambio(m.cambioFim)}).`));
+}
+
+function blocoExportar(meses) {
+  const cols = ["mes", "saldo_inicial", "entradas", "saidas", "efeito_ativo", "efeito_cambio", "custos", "resultado_liquido", "ajuste_arredondamento", "saldo_final"];
+  const dec = (c) => (c < 0 ? "-" : "") + Math.floor(Math.abs(c) / 100) + "." + String(Math.abs(c) % 100).padStart(2, "0");
+  const botao = h("button", { type: "button", class: "botao claro" }, "Baixar este extrato em CSV");
+  botao.addEventListener("click", () => {
+    const linhas = meses.map((m) => ({ mes: m.mes, saldo_inicial: dec(m.exibicao.saldoInicial), entradas: dec(m.exibicao.entradas), saidas: dec(m.exibicao.saidas), efeito_ativo: dec(m.exibicao.efeitoAtivo), efeito_cambio: dec(m.exibicao.efeitoCambio), custos: dec(m.exibicao.custos), resultado_liquido: dec(m.exibicao.resultadoLiquido), ajuste_arredondamento: dec(m.exibicao.ajuste), saldo_final: dec(m.exibicao.saldoFinal) }));
+    const url = URL.createObjectURL(new Blob([exportarCSV(cols, linhas)], { type: "text/csv;charset=utf-8" }));
+    const a = h("a", { href: url, download: `extrato-${estado.perfil}.csv` });
+    document.body.append(a); a.click(); a.remove(); URL.revokeObjectURL(url);
+  });
+  return h("div", { class: "acoes" }, botao);
+}
+
+// ---------- simulador ----------
+function lerCampo(txt, casas) {
+  const t = String(txt).trim().replace(/\s/g, "").replace(/\./g, "").replace(",", ".");
+  return decimalParaInteiro(t, casas);
+}
+
+function paginaSimule() {
+  const niveis = [["facil", "Fácil"], ["medio", "Médio"], ["dificil", "Difícil"]];
+  const campos = {
+    valor: h("input", { type: "text", id: "c-valor", inputmode: "decimal", value: "10.200,00", autocomplete: "off" }),
+    cambio: h("input", { type: "text", id: "c-cambio", inputmode: "decimal", value: "5,00", autocomplete: "off" }),
+    desc: h("input", { type: "text", id: "c-desc", inputmode: "decimal", value: "1,00", autocomplete: "off" }),
+    margem: h("input", { type: "text", id: "c-margem", inputmode: "decimal", value: "2,00", autocomplete: "off" }),
+    tarifa: h("input", { type: "text", id: "c-tarifa", inputmode: "decimal", value: "10,00", autocomplete: "off" }),
+    cota: h("input", { type: "text", id: "c-cota", inputmode: "decimal", value: "10,00", autocomplete: "off" }),
+  };
+  const saida = h("div", { "aria-live": "polite" });
+  const avancados = h("div", { class: "grade-campos" },
+    h("div", { class: "campo" }, h("label", { for: "c-desc" }, "Taxa de entrada (%)"), campos.desc),
+    h("div", { class: "campo" }, h("label", { for: "c-margem" }, "Margem do câmbio (%)"), campos.margem),
+    h("div", { class: "campo" }, h("label", { for: "c-tarifa" }, "Tarifa fixa (US$)"), campos.tarifa),
+    h("div", { class: "campo" }, h("label", { for: "c-cota" }, "Preço da cota (US$)"), campos.cota));
+  const fieldset = h("fieldset", { class: "segmentos" }, h("legend", {}, "Nível"),
+    niveis.map(([v, rot]) => h("label", {}, h("input", { type: "radio", name: "nivel", value: v, checked: v === estado.nivel }), h("span", {}, rot))));
+  const botaoB = h("button", { type: "button", class: "botao claro" }, "E se o câmbio fosse R$ 5,50?");
+  botaoB.addEventListener("click", () => { campos.cambio.value = "5,50"; calcular(); });
+
+  const calcular = () => {
+    estado.nivel = fieldset.querySelector("input:checked").value;
+    avancados.hidden = estado.nivel !== "dificil";
+    botaoB.hidden = estado.nivel === "facil";
+    const v = {
+      valorBRL: lerCampo(campos.valor.value, 2), cambioRef: lerCampo(campos.cambio.value, 2),
+      descontoBp: estado.nivel === "dificil" ? lerCampo(campos.desc.value, 2) : PARAMETROS_PADRAO.descontoBp,
+      margemBp: estado.nivel === "dificil" ? lerCampo(campos.margem.value, 2) : PARAMETROS_PADRAO.margemBp,
+      tarifaUsd: estado.nivel === "dificil" ? lerCampo(campos.tarifa.value, 2) : PARAMETROS_PADRAO.tarifaUsd,
+      precoCota: estado.nivel === "dificil" ? lerCampo(campos.cota.value, 2) : PARAMETROS_PADRAO.precoCota,
+    };
+    const r = simular(v);
+    if (!r.ok) { saida.replaceChildren(h("div", { class: "caixa-erro", role: "alert" }, r.erro)); return; }
+    saida.replaceChildren(resultadoSimulacao(r));
+  };
+  fieldset.addEventListener("change", calcular);
+  for (const c of Object.values(campos)) c.addEventListener("input", calcular);
+  setTimeout(calcular, 0);
+  return h("div", {},
+    h("h1", {}, "Simule antes de enviar"),
+    h("p", { class: "suave" }, "Veja, passo a passo, o que acontece com o dinheiro que você envia: taxa, câmbio, tarifa e quantas cotas você leva."),
+    fieldset,
+    h("div", { class: "grade-campos" },
+      h("div", { class: "campo" }, h("label", { for: "c-valor" }, "Quanto você envia (R$)"), campos.valor),
+      h("div", { class: "campo" }, h("label", { for: "c-cambio" }, "Câmbio de referência (R$ por US$)"), campos.cambio)),
+    avancados, h("div", { class: "acoes" }, botaoB), saida);
+}
+
+function resultadoSimulacao(r) {
+  const custo = r.custoTotalBRL;
+  const partes = [
+    h("p", { class: "resultado-grande", role: "status" }, `Você leva ${r.cotas} cotas.`),
+    h("p", {}, `De ${brl(r.entrada.valorBRL)} enviados, ${brl(custo)} ficam em custos (taxa, margem do câmbio, tarifa e sobra). O resto, ${brl(r.entrada.valorBRL - custo)}, vira cotas.`),
+  ];
+  if (estado.nivel !== "facil") {
+    partes.push(h("div", { class: "rolagem" }, h("table", { class: "passos" },
+      h("caption", {}, "A conta, passo a passo"),
+      h("thead", {}, h("tr", {}, ["Passo", "O que acontece", "Conta", "Resultado", "Regra"].map((c) => h("th", { scope: "col" }, c)))),
+      h("tbody", {}, r.passos.map((p) => h("tr", {}, [p.n, p.titulo, p.conta, p.resultado, p.regra].map((c) => h("td", {}, c))))))));
+  } else {
+    partes.push(h("details", {}, h("summary", {}, "Mostre a conta"), h("ol", {}, r.passos.map((p) => h("li", {}, `${p.titulo}: ${p.conta} = ${p.resultado}`)))));
+  }
+  partes.push(h("p", { class: "pequeno suave" }, "Simulação com regras fictícias da demonstração (veja a lista em Confiança). Não é uma oferta nem recomendação."));
+  partes.push(verNoExtrato(r));
+  return h("div", {}, partes);
+}
+
+function verNoExtrato(r) {
+  const area = h("div", {});
+  const botao = h("button", { type: "button", class: "botao" }, "Ver como isso aparece no meu extrato");
+  botao.addEventListener("click", () => {
+    const linhas = reciboParaLinhas(r);
+    const ext = calcularExtrato(linhas, D.cotacoes);
+    if (!ext.ok) { area.replaceChildren(h("div", { class: "caixa-erro", role: "alert" }, ext.erro)); return; }
+    const m = ext.meses[0];
+    estado.perfilSimulado = true;
+    area.replaceChildren(
+      h("h2", {}, "No extrato de janeiro de 2025"),
+      h("p", { class: "suave" }, "Se você tivesse enviado esse valor no início de janeiro, o extrato do mês ficaria assim:"),
+      blocoCinco(m), blocoReconciliacao(m));
+    area.querySelector("h2").setAttribute("tabindex", "-1");
+    area.querySelector("h2").focus();
+  });
+  return h("div", {}, h("div", { class: "acoes" }, botao), area);
+}
+
+// ---------- confiança ----------
+async function impressao(texto) {
+  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(texto));
+  return [...new Uint8Array(buf)].map((b) => b.toString(16).padStart(2, "0")).join("");
+}
+
+function paginaConfianca() {
+  const filhos = [];
+  let fechamentos = 0, total = 0, frasesOk = 0, frasesTotal = 0;
+  for (const p of D.perfis) {
+    const r = D.extratos[p.id];
+    if (!r || !r.ok) continue;
+    for (const m of r.meses) {
+      total++;
+      const e = m.exibicao;
+      if (e.saldoInicial + e.entradas - e.saidas + e.resultadoLiquido + e.ajuste === e.saldoFinal) fechamentos++;
+      for (const f of gerarFrases(m)) { frasesTotal++; if (verificarRastro(f, D.conhecidos).ok) frasesOk++; }
+    }
+  }
+  const hashes = h("dl", {});
+  Promise.all([impressao(D.csvMov), impressao(D.csvCot)]).then(([a, b]) => {
+    hashes.replaceChildren(h("dt", {}, "movimentos.csv"), h("dd", {}, h("code", {}, a)), h("dt", {}, "cotacoes.csv"), h("dd", {}, h("code", {}, b)));
+  });
+  filhos.push(
+    h("h1", {}, "Por que confiar neste extrato?"),
+    h("p", { class: "suave" }, "Confiança aqui não é uma promessa: são verificações que você pode ver e refazer. E há limites que dizemos com clareza."),
+    h("h2", {}, "O que foi conferido agora, no seu navegador"),
+    h("ul", {},
+      h("li", {}, D.valid.ok ? "✓ O livro de movimentos passou na validação (sem id repetido, sem tipo ou moeda desconhecidos, sem custo contado duas vezes)." : "✗ O livro de movimentos tem problemas e nenhum extrato é mostrado."),
+      h("li", {}, `${fechamentos < total ? "✗" : "✓"} A conta fecha em ${fechamentos} de ${total} meses (3 perfis × 12 meses).`),
+      h("li", {}, `${frasesOk < frasesTotal ? "✗" : "✓"} ${frasesOk} de ${frasesTotal} frases automáticas apontam para linhas que existem nos dados.`)),
+    h("h2", {}, "Impressão digital dos dados"),
+    h("p", { class: "pequeno suave" }, "Código SHA-256 dos arquivos de dados. Se alguém mudar uma vírgula, o código muda. Você pode calcular o mesmo código no seu computador e comparar."),
+    hashes,
+    h("h2", {}, "Regras desta demonstração (versão " + D.regras.versao + ")"),
+    h("ul", {}, D.regras.regras.map((r) => h("li", {}, h("code", {}, r.id), " ", h("strong", {}, r.titulo), ": ", r.texto))),
+    h("h2", {}, "O que este site faz e não faz"),
+    h("ul", {},
+      h("li", {}, "Não pede cadastro, senha, CPF nem qualquer dado pessoal. Não usa cookies nem rastreadores."),
+      h("li", {}, "Calcula tudo no seu navegador, com números inteiros (sem arredondar no meio do caminho)."),
+      h("li", {}, "Quando um dado falta ou a conta não fecha, diz \"não foi possível calcular\" e não mostra valor."),
+      h("li", {}, "Usa só dados inventados. Não é um produto financeiro, não recomenda investimento e não promete retorno."),
+      h("li", {}, "Os dados, as regras e as contas estão abertos em /api para qualquer pessoa conferir."),
+      h("li", {}, "Foi construído com apoio de inteligência artificial, e os testes automáticos conferem o cálculo contra uma planilha independente.")),
+    h("p", { class: "aviso" }, "Nenhum sistema é \"100% seguro\". Esta demonstração reduz o risco ao não guardar dados de ninguém. Um produto real exigiria login, controle de acesso no servidor, auditoria e revisão jurídica, o que está fora desta demonstração."));
+  return h("div", {}, filhos);
+}
+
+// ---------- API ----------
+function paginaAPI() {
+  const rec = ["regras", "perfis", "glossario", "dicionario", "cotacoes", "movimentos", "gabarito", "simule", ...D.perfis.map((p) => `extrato/${p.id}`)];
+  return h("div", {},
+    h("h1", {}, "Dados abertos para pessoas e para IAs"),
+    h("p", {}, "Tudo que o site mostra está disponível em arquivos JSON de leitura. Qualquer pessoa, ou qualquer assistente de IA (ChatGPT, Gemini, Claude e outros), pode ler e conferir os números sem chave nem cadastro."),
+    h("h2", {}, "Endereços (somente leitura)"),
+    h("ul", { class: "lista-api" },
+      h("li", {}, h("a", { href: "api/index.json" }, "api/index.json"), " — o índice"),
+      h("li", {}, h("a", { href: "api/v1/openapi.json" }, "api/v1/openapi.json"), " — descrição no padrão OpenAPI"),
+      h("li", {}, h("a", { href: "llms.txt" }, "llms.txt"), " — guia curto para assistentes de IA"),
+      rec.map((r) => h("li", {}, h("a", { href: `api/v1/${r}.json` }, `api/v1/${r}.json`))),
+      h("li", {}, h("a", { href: "api/v1/movimentos.csv" }, "api/v1/movimentos.csv"), " — o livro de movimentos em CSV")),
+    h("h2", {}, "Exemplo"),
+    h("pre", {}, h("code", {}, "const r = await fetch('api/v1/extrato/ana.json');\nconst { meses } = await r.json();\nconsole.log(meses[2].frases);")),
+    h("h2", {}, "Como uma IA (ou uma pessoa) pode contribuir"),
+    h("p", {}, "A API é só de leitura, de propósito: ninguém consegue alterar os dados por ela. Quem quiser sugerir uma correção, uma regra nova ou um caso de teste abre uma sugestão no repositório (issue ou pull request), dizendo qual ferramenta usou. A mudança só entra depois de revisada por uma pessoa e de os testes passarem."),
+    h("p", { class: "pequeno suave" }, "Detalhes em CONTRIBUTING.md e AI_USE.md, no repositório."));
+}
+
+// ---------- roteador ----------
+function rota() {
+  const bruto = location.hash.replace(/^#\/?/, "");
+  const [nome, query = ""] = bruto.split("?");
+  const q = new URLSearchParams(query);
+  if (q.get("perfil") && D?.perfis.some((p) => p.id === q.get("perfil"))) estado.perfil = q.get("perfil");
+  if (q.get("mes") && /^\d{4}-\d{2}$/.test(q.get("mes"))) estado.mes = q.get("mes");
+  return nome || "inicio";
+}
+
+function renderizar() {
+  if (!estado.carregado) return;
+  const nome = rota();
+  const paginas = { inicio: paginaInicio, extrato: paginaExtrato, simule: paginaSimule, confianca: paginaConfianca, api: paginaAPI };
+  const pagina = paginas[nome] || paginaInicio;
+  document.querySelectorAll(".topo nav a").forEach((a) => (a.dataset.rota === (paginas[nome] ? nome : "inicio") ? a.setAttribute("aria-current", "page") : a.removeAttribute("aria-current")));
+  const foco = document.activeElement?.id;
+  principal.replaceChildren(pagina());
+  document.title = `${{ inicio: "Início", extrato: "Meu extrato", simule: "Simule", confianca: "Confiança", api: "API" }[paginas[nome] ? nome : "inicio"]} — Extrato Claro`;
+  if (foco) document.getElementById(foco)?.focus();
+}
+
+let ultimaRota = null;
+window.addEventListener("hashchange", () => {
+  const nome = rota();
+  renderizar();
+  if (nome !== ultimaRota) { principal.focus(); window.scrollTo(0, 0); }
+  ultimaRota = nome;
+});
+
+carregar().then(() => { ultimaRota = rota(); renderizar(); }).catch((e) => {
+  principal.replaceChildren(h("div", { class: "caixa-erro", role: "alert" }, h("strong", {}, "Não foi possível carregar os dados. "), "Abra este site por um endereço web (não direto do arquivo). Detalhe técnico: " + e.message));
+});
+
+void COLUNAS_MOVIMENTOS;

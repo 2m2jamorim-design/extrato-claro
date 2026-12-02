@@ -1,0 +1,351 @@
+// Motor de cálculo: funções puras, sem DOM, sem rede, sem ponto flutuante nas contas de dinheiro.
+//
+// Unidades inteiras:
+//   preço da cota: centavos de dólar        (US$ 10,50  -> 1050)
+//   câmbio: centésimos de real por dólar    (R$ 4,80    -> 480)
+//   dinheiro: "u" = 1/10.000 de real        (R$ 1,00    -> 10000)
+// Como centavos de dólar x centésimos de real = 1/10.000 de real, as contas são exatas.
+// Convenções (ordem da decomposição, momento dos movimentos, custos): docs/CONVENCOES.md
+
+export const U = 10000;
+const TIPOS = new Set(["abertura", "aporte", "resgate", "taxa"]);
+const MOEDAS = new Set(["USD", "BRL"]);
+export const COLUNAS_MOVIMENTOS = ["id", "perfil", "data", "tipo", "quantidade", "preco_unitario", "moeda", "cambio_aplicado", "tarifa"];
+
+// ---------- leitura de números e CSV ----------
+export function decimalParaInteiro(texto, casas) {
+  const t = String(texto ?? "").trim();
+  if (!/^-?\d+(\.\d+)?$/.test(t)) return NaN;
+  const [inteiro, frac = ""] = t.split(".");
+  if (frac.length > casas) return NaN;
+  const neg = inteiro.startsWith("-");
+  const v = Number(inteiro.replace("-", "") + frac.padEnd(casas, "0"));
+  return neg ? -v : v;
+}
+
+export function lerCSV(texto) {
+  const linhas = [];
+  let campo = "", linha = [], aspas = false;
+  const t = texto.replace(/^﻿/, "");
+  for (let i = 0; i < t.length; i++) {
+    const c = t[i];
+    if (aspas) {
+      if (c === '"' && t[i + 1] === '"') { campo += '"'; i++; }
+      else if (c === '"') aspas = false;
+      else campo += c;
+    } else if (c === '"') aspas = true;
+    else if (c === ",") { linha.push(campo); campo = ""; }
+    else if (c === "\n" || c === "\r") {
+      if (c === "\r" && t[i + 1] === "\n") i++;
+      linha.push(campo); campo = "";
+      if (linha.some((x) => x !== "")) linhas.push(linha);
+      linha = [];
+    } else campo += c;
+  }
+  if (campo !== "" || linha.length) { linha.push(campo); if (linha.some((x) => x !== "")) linhas.push(linha); }
+  if (!linhas.length) return [];
+  const cab = linhas[0].map((x) => x.trim());
+  return linhas.slice(1).map((l) => Object.fromEntries(cab.map((k, i) => [k, (l[i] ?? "").trim()])));
+}
+
+export function lerCotacoes(texto) {
+  return lerCSV(texto).map((r) => ({
+    id: r.id, mes: r.mes,
+    preco: decimalParaInteiro(r.preco_cota_usd, 2),
+    cambio: decimalParaInteiro(r.cambio_referencia, 2),
+  }));
+}
+
+export function lerMovimentos(texto) {
+  return lerCSV(texto).map((r) => ({
+    id: r.id, perfil: r.perfil, data: r.data, tipo: r.tipo,
+    quantidade: Number(r.quantidade), preco: decimalParaInteiro(r.preco_unitario, 2),
+    moeda: r.moeda, cambio: decimalParaInteiro(r.cambio_aplicado, 2), tarifa: decimalParaInteiro(r.tarifa, 2),
+    _bruto: r,
+  }));
+}
+
+// ---------- validação do livro-razão ----------
+export function validarLivro(linhas, cotacoes = []) {
+  const erros = [];
+  const vistos = new Map();
+  for (const l of linhas) {
+    const ref = l.id || "(sem id)";
+    if (!l.id) erros.push("Linha sem id.");
+    if (vistos.has(l.id)) erros.push(`Id duplicado: ${l.id}.`);
+    vistos.set(l.id, true);
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(l.data || "")) erros.push(`${ref}: data inválida.`);
+    if (!TIPOS.has(l.tipo)) erros.push(`${ref}: tipo desconhecido "${l.tipo}".`);
+    if (!MOEDAS.has(l.moeda)) erros.push(`${ref}: moeda desconhecida "${l.moeda}".`);
+    if (!Number.isInteger(l.quantidade) || l.quantidade <= 0) erros.push(`${ref}: quantidade deve ser inteiro positivo.`);
+    if (!Number.isFinite(l.preco) || l.preco < 0) erros.push(`${ref}: preço unitário inválido.`);
+    if (!Number.isFinite(l.cambio) || l.cambio <= 0) erros.push(`${ref}: câmbio aplicado inválido.`);
+    if (!Number.isFinite(l.tarifa) || l.tarifa < 0) erros.push(`${ref}: tarifa inválida.`);
+    if (l.tipo === "taxa" && l.tarifa !== 0) erros.push(`${ref}: linha de taxa não pode ter tarifa (evita contar o custo duas vezes).`);
+    if (l.tipo === "abertura" && l.tarifa !== 0) erros.push(`${ref}: abertura não tem tarifa.`);
+    if (l.moeda === "BRL" && l.cambio !== 100) erros.push(`${ref}: em reais o câmbio deve ser 1,00.`);
+  }
+  const m0 = cotacoes.find((c) => c.mes === mesAnterior(primeiroMes(cotacoes)));
+  for (const l of linhas.filter((x) => x.tipo === "abertura")) {
+    if (m0 && (l.preco !== m0.preco || l.cambio !== m0.cambio)) {
+      erros.push(`${l.id}: a abertura deve usar a cotação de ${m0.mes} (${fmtNum(m0.preco, 2)} / ${fmtNum(m0.cambio, 2)}).`);
+    }
+  }
+  return { ok: erros.length === 0, erros };
+}
+
+function primeiroMes(cotacoes) {
+  return cotacoes.map((c) => c.mes).sort()[1];
+}
+function mesAnterior(mes) {
+  if (!mes) return null;
+  let [a, m] = mes.split("-").map(Number);
+  m -= 1; if (m === 0) { m = 12; a -= 1; }
+  return `${a}-${String(m).padStart(2, "0")}`;
+}
+
+// ---------- arredondamento e formatação ----------
+export function arredondarCentavos(u) {
+  // u (1/10.000 de real) -> centavos, empate para longe do zero (meio acima)
+  const s = Math.sign(u) || 1;
+  return s * Math.floor((Math.abs(u) + U / 200) / (U / 100));
+}
+export function fmtNum(inteiro, casas) {
+  const neg = inteiro < 0;
+  const s = String(Math.abs(inteiro)).padStart(casas + 1, "0");
+  return (neg ? "-" : "") + s.slice(0, -casas) + "." + s.slice(-casas);
+}
+export function fmtBRL(u, { sinal = false } = {}) {
+  const c = arredondarCentavos(u);
+  return fmtCentavosBRL(c, { sinal });
+}
+export function fmtCentavosBRL(c, { sinal = false } = {}) {
+  const abs = Math.abs(c);
+  const reais = Math.floor(abs / 100);
+  const cent = String(abs % 100).padStart(2, "0");
+  const milhar = String(reais).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const pre = c < 0 ? "− " : sinal && c > 0 ? "+ " : "";
+  return `${pre}R$ ${milhar},${cent}`;
+}
+export function fmtUSD(cents, { sinal = false } = {}) {
+  const abs = Math.abs(cents);
+  const inteiro = Math.floor(abs / 100);
+  const cent = String(abs % 100).padStart(2, "0");
+  const milhar = String(inteiro).replace(/\B(?=(\d{3})+(?!\d))/g, ".");
+  const pre = cents < 0 ? "− " : sinal && cents > 0 ? "+ " : "";
+  return `${pre}US$ ${milhar},${cent}`;
+}
+export function fmtCambio(h) {
+  return fmtNum(h, 2).replace(".", ",");
+}
+export const NOMES_MES = ["janeiro", "fevereiro", "março", "abril", "maio", "junho", "julho", "agosto", "setembro", "outubro", "novembro", "dezembro"];
+export function nomeMes(mes) {
+  const [a, m] = mes.split("-").map(Number);
+  return `${NOMES_MES[m - 1]} de ${a}`;
+}
+
+// ---------- cálculo do extrato ----------
+function diasEntre(d1, d2) {
+  const t = (s) => Date.UTC(+s.slice(0, 4), +s.slice(5, 7) - 1, +s.slice(8, 10));
+  return Math.round((t(d2) - t(d1)) / 86400000);
+}
+
+/**
+ * Calcula o extrato mensal de um perfil. Se algo faltar ou não fechar, devolve { ok:false, erro }
+ * (nunca inventa valor). Convenções em docs/CONVENCOES.md (CONV-1 a CONV-5).
+ */
+export function calcularExtrato(linhasPerfil, cotacoes, { carenciaDias = 30 } = {}) {
+  const porMes = new Map(cotacoes.map((c) => [c.mes, c]));
+  const meses = cotacoes.map((c) => c.mes).sort().slice(1);
+  const aberturas = linhasPerfil.filter((l) => l.tipo === "abertura");
+  if (aberturas.length > 1) return { ok: false, erro: "Mais de uma linha de abertura para o mesmo perfil." };
+  let qtd = aberturas.length ? aberturas[0].quantidade : 0;
+  const idAbertura = aberturas.length ? aberturas[0].id : null;
+  const resultado = [];
+
+  for (const mes of meses) {
+    const ant = porMes.get(mesAnterior(mes));
+    const atu = porMes.get(mes);
+    if (!ant || !atu || ![ant.preco, ant.cambio, atu.preco, atu.cambio].every(Number.isFinite)) {
+      return { ok: false, erro: `Não foi possível calcular ${mes}: falta cotação do fim do mês ou do mês anterior.` };
+    }
+    const mov = linhasPerfil
+      .filter((l) => l.tipo !== "abertura" && l.data.slice(0, 7) === mes)
+      .sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : a.id < b.id ? -1 : 1));
+
+    const lotes = [{ qtd, preco: ant.preco, cambio: ant.cambio, data: null, id: "abertura/" + (idAbertura || "mes-anterior") }];
+    let aportes = 0, resgatesBrutos = 0, custosEntrada = 0, custosSaida = 0, efAtivo = 0, efCambio = 0;
+    const ids = { aportes: [], resgates: [], custos: [], taxas: [] };
+    const passos = { aportes: [], resgates: [], custos: [], ativo: [], cambio: [] };
+
+    for (const l of mov) {
+      const valorTarifa = l.tarifa * l.cambio; // tarifa em USD (centavos) x câmbio (centésimos) -> u
+      if (l.tipo === "aporte") {
+        const v = l.quantidade * l.preco * l.cambio;
+        aportes += v; ids.aportes.push(l.id);
+        passos.aportes.push({ id: l.id, texto: `${l.quantidade} cotas × ${fmtUSD(l.preco)} × câmbio ${fmtCambio(l.cambio)}`, valor: v });
+        if (valorTarifa) { custosEntrada += valorTarifa; ids.custos.push(l.id); passos.custos.push({ id: l.id, texto: `tarifa fixa ${fmtUSD(l.tarifa)} × câmbio ${fmtCambio(l.cambio)}`, valor: valorTarifa }); }
+        lotes.push({ qtd: l.quantidade, preco: l.preco, cambio: l.cambio, data: l.data, id: l.id });
+      } else if (l.tipo === "resgate") {
+        const v = l.quantidade * l.preco * l.cambio;
+        resgatesBrutos += v; ids.resgates.push(l.id);
+        passos.resgates.push({ id: l.id, texto: `${l.quantidade} cotas × ${fmtUSD(l.preco)} × câmbio ${fmtCambio(l.cambio)}`, valor: v });
+        if (valorTarifa) { custosSaida += valorTarifa; ids.custos.push(l.id); passos.custos.push({ id: l.id, texto: `tarifa fixa ${fmtUSD(l.tarifa)} × câmbio ${fmtCambio(l.cambio)} (descontada do valor recebido)`, valor: valorTarifa }); }
+        let falta = l.quantidade;
+        for (const lote of lotes) {
+          if (!falta) break;
+          const usa = Math.min(falta, lote.qtd);
+          if (!usa) continue;
+          if (lote.data && carenciaDias && diasEntre(lote.data, l.data) < carenciaDias) {
+            return { ok: false, erro: `O resgate ${l.id} usa cotas compradas há menos de ${carenciaDias} dias (carência, regra REG-7.2 v2).` };
+          }
+          const dA = usa * (l.preco - lote.preco) * lote.cambio;
+          const dC = usa * l.preco * (l.cambio - lote.cambio);
+          efAtivo += dA; efCambio += dC;
+          passos.ativo.push({ id: l.id, texto: `${usa} cotas vendidas: (${fmtUSD(l.preco)} − ${fmtUSD(lote.preco)}) × câmbio base ${fmtCambio(lote.cambio)}`, valor: dA });
+          passos.cambio.push({ id: l.id, texto: `${usa} cotas vendidas: ${fmtUSD(l.preco)} × (${fmtCambio(l.cambio)} − ${fmtCambio(lote.cambio)})`, valor: dC });
+          lote.qtd -= usa; falta -= usa;
+        }
+        if (falta) return { ok: false, erro: `O resgate ${l.id} pede mais cotas do que existem na posição.` };
+      } else if (l.tipo === "taxa") {
+        const v = l.quantidade * l.preco * l.cambio;
+        custosEntrada += v; ids.taxas.push(l.id); ids.custos.push(l.id);
+        passos.custos.push({ id: l.id, texto: `taxa avulsa ${l.quantidade} × ${l.moeda === "BRL" ? fmtCentavosBRL(l.preco) : fmtUSD(l.preco)}`, valor: v });
+      }
+    }
+    for (const lote of lotes) {
+      if (!lote.qtd) continue;
+      const dA = lote.qtd * (atu.preco - lote.preco) * lote.cambio;
+      const dC = lote.qtd * atu.preco * (atu.cambio - lote.cambio);
+      efAtivo += dA; efCambio += dC;
+      const origem = lote.data ? `compra ${lote.id}` : "posição do início do mês";
+      passos.ativo.push({ id: lote.id, texto: `${lote.qtd} cotas (${origem}): (${fmtUSD(atu.preco)} − ${fmtUSD(lote.preco)}) × câmbio base ${fmtCambio(lote.cambio)}`, valor: dA });
+      passos.cambio.push({ id: lote.id, texto: `${lote.qtd} cotas (${origem}): ${fmtUSD(atu.preco)} × (${fmtCambio(atu.cambio)} − ${fmtCambio(lote.cambio)})`, valor: dC });
+    }
+    const qtdFinal = lotes.reduce((s, l) => s + l.qtd, 0);
+    const saldoInicial = qtd * ant.preco * ant.cambio;
+    const saldoFinal = qtdFinal * atu.preco * atu.cambio;
+    const custos = custosEntrada + custosSaida;
+    const entradas = aportes + custosEntrada;
+    const saidas = resgatesBrutos - custosSaida;
+    const resultadoLiq = efAtivo + efCambio - custos;
+    const diferenca = saldoInicial + entradas - saidas + resultadoLiq - saldoFinal;
+    if (diferenca !== 0) return { ok: false, erro: `Não foi possível calcular ${mes}: a reconciliação não fecha (diferença de ${diferenca} u).` };
+
+    const m = {
+      mes, qtdInicial: qtd, qtdFinal, precoFim: atu.preco, cambioFim: atu.cambio, precoIni: ant.preco, cambioIni: ant.cambio,
+      saldoInicial, aportes, custosEntrada, entradas, resgatesBrutos, custosSaida, saidas, custos,
+      efeitoAtivo: efAtivo, efeitoCambio: efCambio, resultadoLiquido: resultadoLiq, saldoFinal,
+      semMovimentos: mov.length === 0, ids, passos, idsCotacao: [ant.id, atu.id], idAbertura,
+      linhasDoMes: mov.map((l) => l.id),
+      idsAnteriores: linhasPerfil.filter((l) => l.tipo !== "abertura" && l.data.slice(0, 7) < mes).map((l) => l.id),
+    };
+    m.exibicao = montarExibicao(m);
+    resultado.push(m);
+    qtd = qtdFinal;
+  }
+  return { ok: true, meses: resultado };
+}
+
+// Valores em centavos como o usuário os lê, com linha de ajuste quando os arredondamentos não fecham.
+function montarExibicao(m) {
+  const c = arredondarCentavos;
+  const e = {
+    saldoInicial: c(m.saldoInicial), entradas: c(m.entradas), saidas: c(m.saidas),
+    efeitoAtivo: c(m.efeitoAtivo), efeitoCambio: c(m.efeitoCambio), custos: c(m.custos), saldoFinal: c(m.saldoFinal),
+    aportes: c(m.aportes), custosEntrada: c(m.custosEntrada), resgatesBrutos: c(m.resgatesBrutos), custosSaida: c(m.custosSaida),
+  };
+  e.resultadoLiquido = e.efeitoAtivo + e.efeitoCambio - e.custos;
+  e.ajuste = e.saldoFinal - (e.saldoInicial + e.entradas - e.saidas + e.resultadoLiquido);
+  e.variacaoSaldo = e.saldoFinal - e.saldoInicial;
+  return e;
+}
+
+// ---------- frases automáticas rastreáveis ----------
+export function gerarFrases(m) {
+  const e = m.exibicao;
+  const f = [];
+  const idsPosicao = [...(m.idAbertura ? [m.idAbertura] : []), ...m.idsAnteriores, ...m.idsCotacao];
+  f.push({ id: "saldo", texto: `No fim de ${nomeMes(m.mes)} você tem ${fmtCentavosBRL(e.saldoFinal)} (${m.qtdFinal} cotas).`, fontes: [m.idsCotacao[1]] });
+  if (m.semMovimentos) {
+    f.push({ id: "entrada", texto: "Neste mês você não aportou nem resgatou: nenhuma linha em movimentos.csv.", fontes: [] , semLinhas: true });
+  }
+  if (m.ids.aportes.length || e.custosEntrada) {
+    const quais = [...new Set([...m.ids.aportes, ...m.ids.taxas])];
+    f.push({ id: "entrada", texto: `Você colocou ${fmtCentavosBRL(e.entradas)} do seu bolso (${fmtCentavosBRL(e.aportes)} aplicados em cotas e ${fmtCentavosBRL(e.custosEntrada)} de custos pagos à parte).`, fontes: quais });
+  }
+  if (m.ids.resgates.length) {
+    f.push({ id: "saida", texto: `Você recebeu ${fmtCentavosBRL(e.saidas)} de resgates (${fmtCentavosBRL(e.resgatesBrutos)} em cotas menos ${fmtCentavosBRL(e.custosSaida)} de tarifa).`, fontes: [...m.ids.resgates] });
+  }
+  f.push({ id: "mudou", texto: `O efeito do ativo foi ${fmtCentavosBRL(e.efeitoAtivo, { sinal: true })} e o do câmbio foi ${fmtCentavosBRL(e.efeitoCambio, { sinal: true })}.`, fontes: [...idsPosicao, ...m.ids.aportes, ...m.ids.resgates] });
+  if (e.custos) f.push({ id: "custos", texto: `Os custos do mês somaram ${fmtCentavosBRL(e.custos)}.`, fontes: [...new Set(m.ids.custos)] });
+  const explic = e.variacaoSaldo !== e.resultadoLiquido
+    ? ` O saldo variou ${fmtCentavosBRL(e.variacaoSaldo, { sinal: true })}, mas só ${fmtCentavosBRL(e.resultadoLiquido, { sinal: true })} é resultado: o resto veio de aportes e resgates.`
+    : "";
+  f.push({ id: "resultado", texto: `O resultado líquido do mês foi ${fmtCentavosBRL(e.resultadoLiquido, { sinal: true })}.${explic}`, fontes: [...idsPosicao, ...new Set([...m.ids.aportes, ...m.ids.resgates, ...m.ids.custos])] });
+  return f;
+}
+
+/** Confere se cada id citado numa frase existe no livro-razão ou nas cotações. */
+export function verificarRastro(frase, idsConhecidos) {
+  const ausentes = frase.fontes.filter((id) => {
+    const base = id.startsWith("abertura/") ? id.slice(9) : id;
+    return base !== "mes-anterior" && !idsConhecidos.has(base);
+  });
+  if (frase.semLinhas) return { ok: true, ausentes: [] };
+  if (!frase.fontes.length) return { ok: false, ausentes: ["(frase sem fonte)"] };
+  return { ok: ausentes.length === 0, ausentes };
+}
+
+export function idsConhecidosDe(linhas, cotacoes) {
+  return new Set([...linhas.map((l) => l.id), ...cotacoes.map((c) => c.id)]);
+}
+
+// ---------- simulador (Desafio 2) ----------
+export const PARAMETROS_PADRAO = { descontoBp: 100, margemBp: 200, tarifaUsd: 1000, precoCota: 1000 };
+
+/**
+ * valorBRL em centavos, cambioRef em centésimos. Regras: TAX-1.1 (entrada 1%), CAM-1 (margem 2%),
+ * TAX-2.1 (tarifa US$ 10), CAM-2 (arredondamentos). Cotas inteiras; a sobra não vira cota.
+ */
+export function simular({ valorBRL, cambioRef, descontoBp = 100, margemBp = 200, tarifaUsd = 1000, precoCota = 1000 }) {
+  if (![valorBRL, cambioRef, descontoBp, margemBp, tarifaUsd, precoCota].every(Number.isInteger) || valorBRL <= 0 || cambioRef <= 0 || precoCota <= 0) {
+    return { ok: false, erro: "Preencha valores válidos (números positivos)." };
+  }
+  const taxaEntrada = Math.floor((valorBRL * descontoBp + 5000) / 10000);        // centavos de real, meio acima
+  const liquido = valorBRL - taxaEntrada;
+  const cambioAplicado = Math.floor((cambioRef * (10000 + margemBp) + 5000) / 10000); // centésimos, meio acima
+  const usd = Math.floor((liquido * 100) / cambioAplicado);                       // centavos de dólar, para baixo
+  const usdInvestivel = usd - tarifaUsd;
+  if (usdInvestivel < precoCota) return { ok: false, erro: "O valor não cobre a tarifa e pelo menos uma cota." };
+  const cotas = Math.floor(usdInvestivel / precoCota);
+  const sobraUsd = usdInvestivel - cotas * precoCota;
+  const passos = [
+    { n: 1, titulo: "Valor enviado", conta: fmtCentavosBRL(valorBRL), resultado: fmtCentavosBRL(valorBRL), regra: "SIM-1" },
+    { n: 2, titulo: "Taxa de entrada", conta: `${fmtCentavosBRL(valorBRL)} × ${(descontoBp / 100).toString().replace(".", ",")}%`, resultado: fmtCentavosBRL(taxaEntrada), regra: "TAX-1.1" },
+    { n: 3, titulo: "Valor que segue para câmbio", conta: `${fmtCentavosBRL(valorBRL)} − ${fmtCentavosBRL(taxaEntrada)}`, resultado: fmtCentavosBRL(liquido), regra: "TAX-1.1" },
+    { n: 4, titulo: "Câmbio aplicado (com margem)", conta: `${fmtCambio(cambioRef)} × ${(10000 + margemBp) / 10000}`.replace(".", ","), resultado: fmtCambio(cambioAplicado), regra: "CAM-1" },
+    { n: 5, titulo: "Conversão para dólar", conta: `${fmtCentavosBRL(liquido)} ÷ ${fmtCambio(cambioAplicado)}`, resultado: fmtUSD(usd), regra: "CAM-2" },
+    { n: 6, titulo: "Tarifa fixa", conta: `${fmtUSD(usd)} − ${fmtUSD(tarifaUsd)}`, resultado: fmtUSD(usdInvestivel), regra: "TAX-2.1" },
+    { n: 7, titulo: "Cotas compradas", conta: `${fmtUSD(usdInvestivel)} ÷ ${fmtUSD(precoCota)} (só cotas inteiras)`, resultado: `${cotas} cotas`, regra: "SIM-2" },
+  ];
+  return { ok: true, entrada: { valorBRL, cambioRef, descontoBp, margemBp, tarifaUsd, precoCota }, taxaEntrada, liquido, cambioAplicado, usd, usdInvestivel, cotas, sobraUsd, passos,
+    custoTotalBRL: valorBRL - Math.floor((cotas * precoCota * cambioAplicado) / 100) };
+}
+
+/** Linhas de livro-razão equivalentes a um recibo do simulador (para ver no extrato do visitante). */
+export function reciboParaLinhas(sim, { data = "2025-01-02", idBase = "S-001" } = {}) {
+  const linhas = [{
+    id: idBase + "-a", perfil: "voce", data, tipo: "aporte", quantidade: sim.cotas, preco: sim.entrada.precoCota,
+    moeda: "USD", cambio: sim.cambioAplicado, tarifa: sim.entrada.tarifaUsd, _bruto: {},
+  }];
+  if (sim.taxaEntrada > 0) {
+    linhas.push({ id: idBase + "-t", perfil: "voce", data, tipo: "taxa", quantidade: 1, preco: sim.taxaEntrada, moeda: "BRL", cambio: 100, tarifa: 0, _bruto: {} });
+  }
+  return linhas;
+}
+
+export function exportarCSV(colunas, linhas) {
+  const esc = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  return [colunas.join(","), ...linhas.map((l) => colunas.map((c) => esc(l[c])).join(","))].join("\n") + "\n";
+}

@@ -1,0 +1,25 @@
+name: Sugestão (pessoa ou IA)
+description: Sugerir correção, regra ou caso de teste. Não envie dados pessoais nem segredos.
+labels: ["sugestao"]
+body:
+  - type: input
+    id: ferramenta
+    attributes:
+      label: Ferramenta usada
+      description: Ex.: ChatGPT, Gemini, Claude, Radar M-GBI, nenhuma
+    validations:
+      required: true
+  - type: textarea
+    id: problema
+    attributes:
+      label: O que você encontrou ou quer propor
+      description: Em linguagem simples. Se for erro de cálculo, diga perfil, mês e o valor esperado.
+    validations:
+      required: true
+  - type: checkboxes
+    id: ciencia
+    attributes:
+      label: Confirmações
+      options:
+        - label: Não incluí dados pessoais, reais ou segredos.
+          required: true

@@ -1,0 +1,974 @@
+{
+  "aviso": "Dados 100% fictícios (Hacklab Glina 2026). Valores monetários em unidades inteiras: 'u' = 1/10.000 de real; preço em centavos de dólar; câmbio em centésimos de real por dólar. Fonte da verdade: data/*.csv. Somente leitura.",
+  "versao_api": "1",
+  "perfil": "ana",
+  "reconciliacao": "saldo_inicial + entradas - saidas + resultado_liquido = saldo_final (exato, em u)",
+  "meses": [
+    {
+      "mes": "2025-01",
+      "cotas_inicio": 100,
+      "cotas_fim": 110,
+      "saldo_inicial_u": 50000000,
+      "entradas_u": 5716500,
+      "saidas_u": 0,
+      "custos_u": 515000,
+      "efeito_ativo_u": 1051500,
+      "efeito_cambio_u": 969000,
+      "resultado_liquido_u": 1505500,
+      "saldo_final_u": 57222000,
+      "exibicao_centavos": {
+        "saldoInicial": 500000,
+        "entradas": 57165,
+        "saidas": 0,
+        "efeitoAtivo": 10515,
+        "efeitoCambio": 9690,
+        "custos": 5150,
+        "saldoFinal": 572220,
+        "aportes": 52015,
+        "custosEntrada": 5150,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": 15055,
+        "ajuste": 0,
+        "variacaoSaldo": 72220
+      },
+      "sem_movimentos": false,
+      "frases": [
+        {
+          "texto": "No fim de janeiro de 2025 você tem R$ 5.722,20 (110 cotas).",
+          "linhas_fonte": [
+            "C-2025-01"
+          ]
+        },
+        {
+          "texto": "Você colocou R$ 571,65 do seu bolso (R$ 520,15 aplicados em cotas e R$ 51,50 de custos pagos à parte).",
+          "linhas_fonte": [
+            "M-002"
+          ]
+        },
+        {
+          "texto": "O efeito do ativo foi + R$ 105,15 e o do câmbio foi + R$ 96,90.",
+          "linhas_fonte": [
+            "M-001",
+            "C-2024-12",
+            "C-2025-01",
+            "M-002"
+          ]
+        },
+        {
+          "texto": "Os custos do mês somaram R$ 51,50.",
+          "linhas_fonte": [
+            "M-002"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi + R$ 150,55. O saldo variou + R$ 722,20, mas só + R$ 150,55 é resultado: o resto veio de aportes e resgates.",
+          "linhas_fonte": [
+            "M-001",
+            "C-2024-12",
+            "C-2025-01",
+            "M-002"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-02",
+      "cotas_inicio": 110,
+      "cotas_fim": 120,
+      "saldo_inicial_u": 57222000,
+      "entradas_u": 5843040,
+      "saidas_u": 0,
+      "custos_u": 518000,
+      "efeito_ativo_u": 877760,
+      "efeito_cambio_u": -703800,
+      "resultado_liquido_u": -344040,
+      "saldo_final_u": 62721000,
+      "exibicao_centavos": {
+        "saldoInicial": 572220,
+        "entradas": 58430,
+        "saidas": 0,
+        "efeitoAtivo": 8778,
+        "efeitoCambio": -7038,
+        "custos": 5180,
+        "saldoFinal": 627210,
+        "aportes": 53250,
+        "custosEntrada": 5180,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": -3440,
+        "ajuste": 0,
+        "variacaoSaldo": 54990
+      },
+      "sem_movimentos": false,
+      "frases": [
+        {
+          "texto": "No fim de fevereiro de 2025 você tem R$ 6.272,10 (120 cotas).",
+          "linhas_fonte": [
+            "C-2025-02"
+          ]
+        },
+        {
+          "texto": "Você colocou R$ 584,30 do seu bolso (R$ 532,50 aplicados em cotas e R$ 51,80 de custos pagos à parte).",
+          "linhas_fonte": [
+            "M-003"
+          ]
+        },
+        {
+          "texto": "O efeito do ativo foi + R$ 87,78 e o do câmbio foi − R$ 70,38.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "C-2025-01",
+            "C-2025-02",
+            "M-003"
+          ]
+        },
+        {
+          "texto": "Os custos do mês somaram R$ 51,80.",
+          "linhas_fonte": [
+            "M-003"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi − R$ 34,40. O saldo variou + R$ 549,90, mas só − R$ 34,40 é resultado: o resto veio de aportes e resgates.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "C-2025-01",
+            "C-2025-02",
+            "M-003"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-03",
+      "cotas_inicio": 120,
+      "cotas_fim": 200,
+      "saldo_inicial_u": 62721000,
+      "entradas_u": 43105920,
+      "saidas_u": 0,
+      "custos_u": 528000,
+      "efeito_ativo_u": -4515720,
+      "efeito_cambio_u": 3096800,
+      "resultado_liquido_u": -1946920,
+      "saldo_final_u": 103880000,
+      "exibicao_centavos": {
+        "saldoInicial": 627210,
+        "entradas": 431059,
+        "saidas": 0,
+        "efeitoAtivo": -45157,
+        "efeitoCambio": 30968,
+        "custos": 5280,
+        "saldoFinal": 1038800,
+        "aportes": 425779,
+        "custosEntrada": 5280,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": -19469,
+        "ajuste": 0,
+        "variacaoSaldo": 411590
+      },
+      "sem_movimentos": false,
+      "frases": [
+        {
+          "texto": "No fim de março de 2025 você tem R$ 10.388,00 (200 cotas).",
+          "linhas_fonte": [
+            "C-2025-03"
+          ]
+        },
+        {
+          "texto": "Você colocou R$ 4.310,59 do seu bolso (R$ 4.257,79 aplicados em cotas e R$ 52,80 de custos pagos à parte).",
+          "linhas_fonte": [
+            "M-004"
+          ]
+        },
+        {
+          "texto": "O efeito do ativo foi − R$ 451,57 e o do câmbio foi + R$ 309,68.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "C-2025-02",
+            "C-2025-03",
+            "M-004"
+          ]
+        },
+        {
+          "texto": "Os custos do mês somaram R$ 52,80.",
+          "linhas_fonte": [
+            "M-004"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi − R$ 194,69. O saldo variou + R$ 4.115,90, mas só − R$ 194,69 é resultado: o resto veio de aportes e resgates.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "C-2025-02",
+            "C-2025-03",
+            "M-004"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-04",
+      "cotas_inicio": 200,
+      "cotas_fim": 210,
+      "saldo_inicial_u": 103880000,
+      "entradas_u": 5735200,
+      "saidas_u": 0,
+      "custos_u": 536000,
+      "efeito_ativo_u": -2173600,
+      "efeito_cambio_u": -2073600,
+      "resultado_liquido_u": -4783200,
+      "saldo_final_u": 104832000,
+      "exibicao_centavos": {
+        "saldoInicial": 1038800,
+        "entradas": 57352,
+        "saidas": 0,
+        "efeitoAtivo": -21736,
+        "efeitoCambio": -20736,
+        "custos": 5360,
+        "saldoFinal": 1048320,
+        "aportes": 51992,
+        "custosEntrada": 5360,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": -47832,
+        "ajuste": 0,
+        "variacaoSaldo": 9520
+      },
+      "sem_movimentos": false,
+      "frases": [
+        {
+          "texto": "No fim de abril de 2025 você tem R$ 10.483,20 (210 cotas).",
+          "linhas_fonte": [
+            "C-2025-04"
+          ]
+        },
+        {
+          "texto": "Você colocou R$ 573,52 do seu bolso (R$ 519,92 aplicados em cotas e R$ 53,60 de custos pagos à parte).",
+          "linhas_fonte": [
+            "M-005"
+          ]
+        },
+        {
+          "texto": "O efeito do ativo foi − R$ 217,36 e o do câmbio foi − R$ 207,36.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "M-004",
+            "C-2025-03",
+            "C-2025-04",
+            "M-005"
+          ]
+        },
+        {
+          "texto": "Os custos do mês somaram R$ 53,60.",
+          "linhas_fonte": [
+            "M-005"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi − R$ 478,32. O saldo variou + R$ 95,20, mas só − R$ 478,32 é resultado: o resto veio de aportes e resgates.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "M-004",
+            "C-2025-03",
+            "C-2025-04",
+            "M-005"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-05",
+      "cotas_inicio": 210,
+      "cotas_fim": 220,
+      "saldo_inicial_u": 104832000,
+      "entradas_u": 5642000,
+      "saidas_u": 0,
+      "custos_u": 520000,
+      "efeito_ativo_u": 5590000,
+      "efeito_cambio_u": -4444000,
+      "resultado_liquido_u": 626000,
+      "saldo_final_u": 111100000,
+      "exibicao_centavos": {
+        "saldoInicial": 1048320,
+        "entradas": 56420,
+        "saidas": 0,
+        "efeitoAtivo": 55900,
+        "efeitoCambio": -44440,
+        "custos": 5200,
+        "saldoFinal": 1111000,
+        "aportes": 51220,
+        "custosEntrada": 5200,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": 6260,
+        "ajuste": 0,
+        "variacaoSaldo": 62680
+      },
+      "sem_movimentos": false,
+      "frases": [
+        {
+          "texto": "No fim de maio de 2025 você tem R$ 11.110,00 (220 cotas).",
+          "linhas_fonte": [
+            "C-2025-05"
+          ]
+        },
+        {
+          "texto": "Você colocou R$ 564,20 do seu bolso (R$ 512,20 aplicados em cotas e R$ 52,00 de custos pagos à parte).",
+          "linhas_fonte": [
+            "M-006"
+          ]
+        },
+        {
+          "texto": "O efeito do ativo foi + R$ 559,00 e o do câmbio foi − R$ 444,40.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "M-004",
+            "M-005",
+            "C-2025-04",
+            "C-2025-05",
+            "M-006"
+          ]
+        },
+        {
+          "texto": "Os custos do mês somaram R$ 52,00.",
+          "linhas_fonte": [
+            "M-006"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi + R$ 62,60. O saldo variou + R$ 626,80, mas só + R$ 62,60 é resultado: o resto veio de aportes e resgates.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "M-004",
+            "M-005",
+            "C-2025-04",
+            "C-2025-05",
+            "M-006"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-06",
+      "cotas_inicio": 220,
+      "cotas_fim": 230,
+      "saldo_inicial_u": 111100000,
+      "entradas_u": 5900000,
+      "saidas_u": 0,
+      "custos_u": 750000,
+      "efeito_ativo_u": 4500000,
+      "efeito_cambio_u": -4830000,
+      "resultado_liquido_u": -1080000,
+      "saldo_final_u": 115920000,
+      "exibicao_centavos": {
+        "saldoInicial": 1111000,
+        "entradas": 59000,
+        "saidas": 0,
+        "efeitoAtivo": 45000,
+        "efeitoCambio": -48300,
+        "custos": 7500,
+        "saldoFinal": 1159200,
+        "aportes": 51500,
+        "custosEntrada": 7500,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": -10800,
+        "ajuste": 0,
+        "variacaoSaldo": 48200
+      },
+      "sem_movimentos": false,
+      "frases": [
+        {
+          "texto": "No fim de junho de 2025 você tem R$ 11.592,00 (230 cotas).",
+          "linhas_fonte": [
+            "C-2025-06"
+          ]
+        },
+        {
+          "texto": "Você colocou R$ 590,00 do seu bolso (R$ 515,00 aplicados em cotas e R$ 75,00 de custos pagos à parte).",
+          "linhas_fonte": [
+            "M-007",
+            "M-008"
+          ]
+        },
+        {
+          "texto": "O efeito do ativo foi + R$ 450,00 e o do câmbio foi − R$ 483,00.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "M-004",
+            "M-005",
+            "M-006",
+            "C-2025-05",
+            "C-2025-06",
+            "M-007"
+          ]
+        },
+        {
+          "texto": "Os custos do mês somaram R$ 75,00.",
+          "linhas_fonte": [
+            "M-007",
+            "M-008"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi − R$ 108,00. O saldo variou + R$ 482,00, mas só − R$ 108,00 é resultado: o resto veio de aportes e resgates.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "M-004",
+            "M-005",
+            "M-006",
+            "C-2025-05",
+            "C-2025-06",
+            "M-007",
+            "M-008"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-07",
+      "cotas_inicio": 230,
+      "cotas_fim": 240,
+      "saldo_inicial_u": 115920000,
+      "entradas_u": 5635000,
+      "saidas_u": 0,
+      "custos_u": 490000,
+      "efeito_ativo_u": 0,
+      "efeito_cambio_u": -105000,
+      "resultado_liquido_u": -595000,
+      "saldo_final_u": 120960000,
+      "exibicao_centavos": {
+        "saldoInicial": 1159200,
+        "entradas": 56350,
+        "saidas": 0,
+        "efeitoAtivo": 0,
+        "efeitoCambio": -1050,
+        "custos": 4900,
+        "saldoFinal": 1209600,
+        "aportes": 51450,
+        "custosEntrada": 4900,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": -5950,
+        "ajuste": 0,
+        "variacaoSaldo": 50400
+      },
+      "sem_movimentos": false,
+      "frases": [
+        {
+          "texto": "No fim de julho de 2025 você tem R$ 12.096,00 (240 cotas).",
+          "linhas_fonte": [
+            "C-2025-07"
+          ]
+        },
+        {
+          "texto": "Você colocou R$ 563,50 do seu bolso (R$ 514,50 aplicados em cotas e R$ 49,00 de custos pagos à parte).",
+          "linhas_fonte": [
+            "M-009"
+          ]
+        },
+        {
+          "texto": "O efeito do ativo foi R$ 0,00 e o do câmbio foi − R$ 10,50.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "M-004",
+            "M-005",
+            "M-006",
+            "M-007",
+            "M-008",
+            "C-2025-06",
+            "C-2025-07",
+            "M-009"
+          ]
+        },
+        {
+          "texto": "Os custos do mês somaram R$ 49,00.",
+          "linhas_fonte": [
+            "M-009"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi − R$ 59,50. O saldo variou + R$ 504,00, mas só − R$ 59,50 é resultado: o resto veio de aportes e resgates.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "M-004",
+            "M-005",
+            "M-006",
+            "M-007",
+            "M-008",
+            "C-2025-06",
+            "C-2025-07",
+            "M-009"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-08",
+      "cotas_inicio": 240,
+      "cotas_fim": 250,
+      "saldo_inicial_u": 120960000,
+      "entradas_u": 5742000,
+      "saidas_u": 0,
+      "custos_u": 495000,
+      "efeito_ativo_u": 2353500,
+      "efeito_cambio_u": 2514500,
+      "resultado_liquido_u": 4373000,
+      "saldo_final_u": 131075000,
+      "exibicao_centavos": {
+        "saldoInicial": 1209600,
+        "entradas": 57420,
+        "saidas": 0,
+        "efeitoAtivo": 23535,
+        "efeitoCambio": 25145,
+        "custos": 4950,
+        "saldoFinal": 1310750,
+        "aportes": 52470,
+        "custosEntrada": 4950,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": 43730,
+        "ajuste": 0,
+        "variacaoSaldo": 101150
+      },
+      "sem_movimentos": false,
+      "frases": [
+        {
+          "texto": "No fim de agosto de 2025 você tem R$ 13.107,50 (250 cotas).",
+          "linhas_fonte": [
+            "C-2025-08"
+          ]
+        },
+        {
+          "texto": "Você colocou R$ 574,20 do seu bolso (R$ 524,70 aplicados em cotas e R$ 49,50 de custos pagos à parte).",
+          "linhas_fonte": [
+            "M-010"
+          ]
+        },
+        {
+          "texto": "O efeito do ativo foi + R$ 235,35 e o do câmbio foi + R$ 251,45.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "M-004",
+            "M-005",
+            "M-006",
+            "M-007",
+            "M-008",
+            "M-009",
+            "C-2025-07",
+            "C-2025-08",
+            "M-010"
+          ]
+        },
+        {
+          "texto": "Os custos do mês somaram R$ 49,50.",
+          "linhas_fonte": [
+            "M-010"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi + R$ 437,30. O saldo variou + R$ 1.011,50, mas só + R$ 437,30 é resultado: o resto veio de aportes e resgates.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "M-004",
+            "M-005",
+            "M-006",
+            "M-007",
+            "M-008",
+            "M-009",
+            "C-2025-07",
+            "C-2025-08",
+            "M-010"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-09",
+      "cotas_inicio": 250,
+      "cotas_fim": 260,
+      "saldo_inicial_u": 131075000,
+      "entradas_u": 5899500,
+      "saidas_u": 0,
+      "custos_u": 513000,
+      "efeito_ativo_u": -5002600,
+      "efeito_cambio_u": 6458100,
+      "resultado_liquido_u": 942500,
+      "saldo_final_u": 137917000,
+      "exibicao_centavos": {
+        "saldoInicial": 1310750,
+        "entradas": 58995,
+        "saidas": 0,
+        "efeitoAtivo": -50026,
+        "efeitoCambio": 64581,
+        "custos": 5130,
+        "saldoFinal": 1379170,
+        "aportes": 53865,
+        "custosEntrada": 5130,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": 9425,
+        "ajuste": 0,
+        "variacaoSaldo": 68420
+      },
+      "sem_movimentos": false,
+      "frases": [
+        {
+          "texto": "No fim de setembro de 2025 você tem R$ 13.791,70 (260 cotas).",
+          "linhas_fonte": [
+            "C-2025-09"
+          ]
+        },
+        {
+          "texto": "Você colocou R$ 589,95 do seu bolso (R$ 538,65 aplicados em cotas e R$ 51,30 de custos pagos à parte).",
+          "linhas_fonte": [
+            "M-011"
+          ]
+        },
+        {
+          "texto": "O efeito do ativo foi − R$ 500,26 e o do câmbio foi + R$ 645,81.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "M-004",
+            "M-005",
+            "M-006",
+            "M-007",
+            "M-008",
+            "M-009",
+            "M-010",
+            "C-2025-08",
+            "C-2025-09",
+            "M-011"
+          ]
+        },
+        {
+          "texto": "Os custos do mês somaram R$ 51,30.",
+          "linhas_fonte": [
+            "M-011"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi + R$ 94,25. O saldo variou + R$ 684,20, mas só + R$ 94,25 é resultado: o resto veio de aportes e resgates.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "M-004",
+            "M-005",
+            "M-006",
+            "M-007",
+            "M-008",
+            "M-009",
+            "M-010",
+            "C-2025-08",
+            "C-2025-09",
+            "M-011"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-10",
+      "cotas_inicio": 260,
+      "cotas_fim": 270,
+      "saldo_inicial_u": 137917000,
+      "entradas_u": 5946640,
+      "saidas_u": 0,
+      "custos_u": 518000,
+      "efeito_ativo_u": 4774560,
+      "efeito_cambio_u": -4345200,
+      "resultado_liquido_u": -88640,
+      "saldo_final_u": 143775000,
+      "exibicao_centavos": {
+        "saldoInicial": 1379170,
+        "entradas": 59466,
+        "saidas": 0,
+        "efeitoAtivo": 47746,
+        "efeitoCambio": -43452,
+        "custos": 5180,
+        "saldoFinal": 1437750,
+        "aportes": 54286,
+        "custosEntrada": 5180,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": -886,
+        "ajuste": 0,
+        "variacaoSaldo": 58580
+      },
+      "sem_movimentos": false,
+      "frases": [
+        {
+          "texto": "No fim de outubro de 2025 você tem R$ 14.377,50 (270 cotas).",
+          "linhas_fonte": [
+            "C-2025-10"
+          ]
+        },
+        {
+          "texto": "Você colocou R$ 594,66 do seu bolso (R$ 542,86 aplicados em cotas e R$ 51,80 de custos pagos à parte).",
+          "linhas_fonte": [
+            "M-012"
+          ]
+        },
+        {
+          "texto": "O efeito do ativo foi + R$ 477,46 e o do câmbio foi − R$ 434,52.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "M-004",
+            "M-005",
+            "M-006",
+            "M-007",
+            "M-008",
+            "M-009",
+            "M-010",
+            "M-011",
+            "C-2025-09",
+            "C-2025-10",
+            "M-012"
+          ]
+        },
+        {
+          "texto": "Os custos do mês somaram R$ 51,80.",
+          "linhas_fonte": [
+            "M-012"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi − R$ 8,86. O saldo variou + R$ 585,80, mas só − R$ 8,86 é resultado: o resto veio de aportes e resgates.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "M-004",
+            "M-005",
+            "M-006",
+            "M-007",
+            "M-008",
+            "M-009",
+            "M-010",
+            "M-011",
+            "C-2025-09",
+            "C-2025-10",
+            "M-012"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-11",
+      "cotas_inicio": 270,
+      "cotas_fim": 280,
+      "saldo_inicial_u": 143775000,
+      "entradas_u": 6009640,
+      "saidas_u": 0,
+      "custos_u": 508000,
+      "efeito_ativo_u": 4811360,
+      "efeito_cambio_u": -1628000,
+      "resultado_liquido_u": 2675360,
+      "saldo_final_u": 152460000,
+      "exibicao_centavos": {
+        "saldoInicial": 1437750,
+        "entradas": 60096,
+        "saidas": 0,
+        "efeitoAtivo": 48114,
+        "efeitoCambio": -16280,
+        "custos": 5080,
+        "saldoFinal": 1524600,
+        "aportes": 55016,
+        "custosEntrada": 5080,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": 26754,
+        "ajuste": 0,
+        "variacaoSaldo": 86850
+      },
+      "sem_movimentos": false,
+      "frases": [
+        {
+          "texto": "No fim de novembro de 2025 você tem R$ 15.246,00 (280 cotas).",
+          "linhas_fonte": [
+            "C-2025-11"
+          ]
+        },
+        {
+          "texto": "Você colocou R$ 600,96 do seu bolso (R$ 550,16 aplicados em cotas e R$ 50,80 de custos pagos à parte).",
+          "linhas_fonte": [
+            "M-013"
+          ]
+        },
+        {
+          "texto": "O efeito do ativo foi + R$ 481,14 e o do câmbio foi − R$ 162,80.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "M-004",
+            "M-005",
+            "M-006",
+            "M-007",
+            "M-008",
+            "M-009",
+            "M-010",
+            "M-011",
+            "M-012",
+            "C-2025-10",
+            "C-2025-11",
+            "M-013"
+          ]
+        },
+        {
+          "texto": "Os custos do mês somaram R$ 50,80.",
+          "linhas_fonte": [
+            "M-013"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi + R$ 267,54. O saldo variou + R$ 868,50, mas só + R$ 267,54 é resultado: o resto veio de aportes e resgates.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "M-004",
+            "M-005",
+            "M-006",
+            "M-007",
+            "M-008",
+            "M-009",
+            "M-010",
+            "M-011",
+            "M-012",
+            "C-2025-10",
+            "C-2025-11",
+            "M-013"
+          ]
+        }
+      ]
+    },
+    {
+      "mes": "2025-12",
+      "cotas_inicio": 280,
+      "cotas_fim": 290,
+      "saldo_inicial_u": 152460000,
+      "entradas_u": 6457300,
+      "saidas_u": 0,
+      "custos_u": 763000,
+      "efeito_ativo_u": 2823300,
+      "efeito_cambio_u": 4670400,
+      "resultado_liquido_u": 6730700,
+      "saldo_final_u": 165648000,
+      "exibicao_centavos": {
+        "saldoInicial": 1524600,
+        "entradas": 64573,
+        "saidas": 0,
+        "efeitoAtivo": 28233,
+        "efeitoCambio": 46704,
+        "custos": 7630,
+        "saldoFinal": 1656480,
+        "aportes": 56943,
+        "custosEntrada": 7630,
+        "resgatesBrutos": 0,
+        "custosSaida": 0,
+        "resultadoLiquido": 67307,
+        "ajuste": 0,
+        "variacaoSaldo": 131880
+      },
+      "sem_movimentos": false,
+      "frases": [
+        {
+          "texto": "No fim de dezembro de 2025 você tem R$ 16.564,80 (290 cotas).",
+          "linhas_fonte": [
+            "C-2025-12"
+          ]
+        },
+        {
+          "texto": "Você colocou R$ 645,73 do seu bolso (R$ 569,43 aplicados em cotas e R$ 76,30 de custos pagos à parte).",
+          "linhas_fonte": [
+            "M-014",
+            "M-015"
+          ]
+        },
+        {
+          "texto": "O efeito do ativo foi + R$ 282,33 e o do câmbio foi + R$ 467,04.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "M-004",
+            "M-005",
+            "M-006",
+            "M-007",
+            "M-008",
+            "M-009",
+            "M-010",
+            "M-011",
+            "M-012",
+            "M-013",
+            "C-2025-11",
+            "C-2025-12",
+            "M-014"
+          ]
+        },
+        {
+          "texto": "Os custos do mês somaram R$ 76,30.",
+          "linhas_fonte": [
+            "M-014",
+            "M-015"
+          ]
+        },
+        {
+          "texto": "O resultado líquido do mês foi + R$ 673,07. O saldo variou + R$ 1.318,80, mas só + R$ 673,07 é resultado: o resto veio de aportes e resgates.",
+          "linhas_fonte": [
+            "M-001",
+            "M-002",
+            "M-003",
+            "M-004",
+            "M-005",
+            "M-006",
+            "M-007",
+            "M-008",
+            "M-009",
+            "M-010",
+            "M-011",
+            "M-012",
+            "M-013",
+            "C-2025-11",
+            "C-2025-12",
+            "M-014",
+            "M-015"
+          ]
+        }
+      ]
+    }
+  ]
+}

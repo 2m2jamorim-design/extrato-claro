@@ -1,0 +1,92 @@
+{
+  "aviso": "Dados 100% fictícios (Hacklab Glina 2026). Valores monetários em unidades inteiras: 'u' = 1/10.000 de real; preço em centavos de dólar; câmbio em centésimos de real por dólar. Fonte da verdade: data/*.csv. Somente leitura.",
+  "versao_api": "1",
+  "versao": "1",
+  "termos": {
+    "saldo_inicial": {
+      "titulo": "Saldo inicial",
+      "curto": "Quanto você tinha no fim do mês anterior.",
+      "longo": "É o valor das suas cotas na última cotação do mês anterior, já em reais."
+    },
+    "saldo_final": {
+      "titulo": "Saldo final",
+      "curto": "Quanto você tem no fim deste mês.",
+      "longo": "Suas cotas multiplicadas pelo preço da cota e pelo câmbio da última cotação do mês."
+    },
+    "aporte": {
+      "titulo": "Aporte",
+      "curto": "Dinheiro que você colocou.",
+      "longo": "É o que saiu do seu bolso para comprar cotas, mais os custos pagos junto. Aporte não é ganho: aumenta o saldo, mas você já tinha esse dinheiro."
+    },
+    "resgate": {
+      "titulo": "Resgate",
+      "curto": "Dinheiro que você retirou.",
+      "longo": "É o valor das cotas vendidas, já descontada a tarifa. Diminui o saldo, mas não é perda."
+    },
+    "resultado_ativo": {
+      "titulo": "Resultado do ativo",
+      "curto": "O quanto a cota subiu ou caiu, em reais.",
+      "longo": "Variação do preço da cota em dólar, vezes a quantidade, convertida pelo câmbio de quando você comprou."
+    },
+    "efeito_cambio": {
+      "titulo": "Efeito do câmbio",
+      "curto": "O quanto o dólar subiu ou caiu, em reais.",
+      "longo": "Mesmo que a cota não mude, se o dólar cair o seu saldo em reais cai. Este efeito mostra só essa parte."
+    },
+    "resultado_liquido": {
+      "titulo": "Resultado líquido",
+      "curto": "O que o mês deu de verdade, depois dos custos.",
+      "longo": "Efeito do ativo mais efeito do câmbio, menos os custos. Não inclui aportes nem resgates."
+    },
+    "custos": {
+      "titulo": "Custos",
+      "curto": "Tudo que você pagou em taxas e tarifas.",
+      "longo": "Tarifas fixas dos aportes e resgates e taxas avulsas, como a custódia."
+    },
+    "cota": {
+      "titulo": "Cota",
+      "curto": "Uma fatia do fundo.",
+      "longo": "Você compra cotas inteiras. O preço de cada uma é dado em dólares."
+    },
+    "cambio_aplicado": {
+      "titulo": "Câmbio aplicado",
+      "curto": "Quantos reais valeu cada dólar na sua operação.",
+      "longo": "É o câmbio de referência com a margem da plataforma (+2% na compra, −2% na venda)."
+    },
+    "tarifa": {
+      "titulo": "Tarifa",
+      "curto": "Valor fixo por operação.",
+      "longo": "US$ 10,00 por aporte ou resgate, convertidos em reais pelo câmbio aplicado."
+    },
+    "carencia": {
+      "titulo": "Carência",
+      "curto": "Prazo mínimo para resgatar.",
+      "longo": "Cotas compradas precisam esperar 30 dias antes de poderem ser resgatadas."
+    },
+    "reconciliacao": {
+      "titulo": "Reconciliação",
+      "curto": "A conta fecha ao centavo.",
+      "longo": "Saldo inicial + entradas − saídas + resultado líquido tem de dar o saldo final. Se não der, o extrato não é mostrado."
+    },
+    "taxa_entrada": {
+      "titulo": "Taxa de entrada",
+      "curto": "1% sobre o valor enviado.",
+      "longo": "Descontada antes da conversão para dólar (regra TAX-1.1)."
+    },
+    "vet": {
+      "titulo": "Custo total (VET)",
+      "curto": "Quanto custou, no total, para entrar.",
+      "longo": "Diferença entre o valor enviado e o valor das cotas compradas, somando taxa, margem do câmbio, tarifa e sobra."
+    },
+    "kyc": {
+      "titulo": "KYC",
+      "curto": "Conferência de identidade.",
+      "longo": "Processo em que a instituição confirma quem você é. Neste projeto não há cadastro real."
+    },
+    "risco": {
+      "titulo": "Risco",
+      "curto": "As cotas podem valer menos amanhã.",
+      "longo": "O preço da cota e o câmbio variam. Este projeto é uma demonstração com dados fictícios."
+    }
+  }
+}

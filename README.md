@@ -1,0 +1,37 @@
+# Extrato Claro
+
+Demonstração do **Hacklab Glina 2026, Desafio 3 ("Extrato que qualquer um entende")**, com o simulador do Desafio 2 integrado. Todos os dados são **fictícios**.
+
+Um extrato de investimento internacional (cotas em dólar, aportes em reais) que responde, na primeira tela, a cinco perguntas: quanto eu tenho, quanto coloquei, quanto retirei, o que mudou e quanto custou. A conta sempre fecha ao centavo; se não fechar ou faltar dado, o site diz "não foi possível calcular".
+
+## Como rodar
+Sem instalação de dependências. Precisa de Node 20+ (testes) e de qualquer servidor de arquivos.
+
+```bash
+npm run serve          # abre em http://localhost:8000
+npm test               # testes do motor + confere se a API gerada está em dia
+npm run dados          # (opcional) regenera os CSVs fictícios e o gabarito (Python 3)
+npm run api            # regenera /api/v1 a partir de data/
+```
+
+## Como está organizado
+| Pasta | Conteúdo |
+|---|---|
+| `data/` | Fonte da verdade: `movimentos.csv`, `cotacoes.csv`, `gabarito_mensal.csv` (cálculo independente), regras, glossário, dicionário de colunas |
+| `src/engine.js` | Motor de cálculo (funções puras, números inteiros) |
+| `src/app.js` | Interface (sem `innerHTML`; texto sempre via `textContent`) |
+| `tests/` | Testes: gabarito, exemplo do desafio, cenários do simulador, rastreabilidade das frases, dados faltando/duplicados |
+| `api/` | API de leitura em JSON estático (gerada por `scripts/build-api.mjs`) |
+| `docs/CONVENCOES.md` | Como cada número é calculado |
+
+## Dados abertos e IAs
+Tudo está em `/api/index.json` (somente leitura, sem chave). Guia para assistentes de IA em `llms.txt`. Contribuições (de pessoas ou IAs) entram por issue ou pull request, com a ferramenta declarada, e são revisadas antes de qualquer mudança nos dados. Veja `CONTRIBUTING.md`.
+
+## Segurança e privacidade
+Site estático: sem login, sem banco, sem cookies, sem rastreadores, sem dados pessoais. Política de conteúdo (CSP) restritiva. Veja `SECURITY.md`. Nenhum sistema é "100% seguro": esta demonstração reduz o risco por não guardar dado de ninguém.
+
+## Uso de IA
+Construído com apoio de inteligência artificial. Veja `AI_USE.md`.
+
+## Licença
+A definir pelo autor antes da publicação (ver `LICENSE`).
