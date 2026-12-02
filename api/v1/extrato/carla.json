@@ -37,6 +37,7 @@
         {
           "texto": "No fim de janeiro de 2025 você tem R$ 15.606,00 (300 cotas).",
           "linhas_fonte": [
+            "M-019",
             "C-2025-01"
           ]
         },
@@ -95,6 +96,8 @@
         {
           "texto": "No fim de fevereiro de 2025 você tem R$ 18.293,63 (350 cotas).",
           "linhas_fonte": [
+            "M-019",
+            "M-020",
             "C-2025-02"
           ]
         },
@@ -163,6 +166,8 @@
         {
           "texto": "No fim de março de 2025 você tem R$ 18.179,00 (350 cotas).",
           "linhas_fonte": [
+            "M-019",
+            "M-020",
             "C-2025-03"
           ]
         },
@@ -223,6 +228,8 @@
         {
           "texto": "No fim de abril de 2025 você tem R$ 17.472,00 (350 cotas).",
           "linhas_fonte": [
+            "M-019",
+            "M-020",
             "C-2025-04"
           ]
         },
@@ -283,6 +290,8 @@
         {
           "texto": "No fim de maio de 2025 você tem R$ 17.675,00 (350 cotas).",
           "linhas_fonte": [
+            "M-019",
+            "M-020",
             "C-2025-05"
           ]
         },
@@ -343,6 +352,9 @@
         {
           "texto": "No fim de junho de 2025 você tem R$ 11.592,00 (230 cotas).",
           "linhas_fonte": [
+            "M-019",
+            "M-020",
+            "M-021",
             "C-2025-06"
           ]
         },
@@ -421,6 +433,9 @@
         {
           "texto": "No fim de julho de 2025 você tem R$ 11.592,00 (230 cotas).",
           "linhas_fonte": [
+            "M-019",
+            "M-020",
+            "M-021",
             "C-2025-07"
           ]
         },
@@ -485,6 +500,9 @@
         {
           "texto": "No fim de agosto de 2025 você tem R$ 12.058,90 (230 cotas).",
           "linhas_fonte": [
+            "M-019",
+            "M-020",
+            "M-021",
             "C-2025-08"
           ]
         },
@@ -549,6 +567,9 @@
         {
           "texto": "No fim de setembro de 2025 você tem R$ 12.200,35 (230 cotas).",
           "linhas_fonte": [
+            "M-019",
+            "M-020",
+            "M-021",
             "C-2025-09"
           ]
         },
@@ -613,6 +634,10 @@
         {
           "texto": "No fim de outubro de 2025 você tem R$ 10.117,50 (190 cotas).",
           "linhas_fonte": [
+            "M-019",
+            "M-020",
+            "M-021",
+            "M-023",
             "C-2025-10"
           ]
         },
@@ -687,6 +712,10 @@
         {
           "texto": "No fim de novembro de 2025 você tem R$ 10.345,50 (190 cotas).",
           "linhas_fonte": [
+            "M-019",
+            "M-020",
+            "M-021",
+            "M-023",
             "C-2025-11"
           ]
         },
@@ -753,6 +782,10 @@
         {
           "texto": "No fim de dezembro de 2025 você tem R$ 10.852,80 (190 cotas).",
           "linhas_fonte": [
+            "M-019",
+            "M-020",
+            "M-021",
+            "M-023",
             "C-2025-12"
           ]
         },

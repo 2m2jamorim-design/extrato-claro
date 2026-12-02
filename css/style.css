@@ -119,6 +119,12 @@ input[type="password"], input[type="text"] { width: 100%; max-width: 30rem; }
 .passo { background: var(--papel); border: 1px solid var(--linha); border-radius: var(--raio); padding: .4rem 1.1rem 1.1rem; margin: 1rem 0; }
 .passo h2 { margin-top: .8rem; }
 .destaque-passo { border: 2px solid var(--marca); }
+@media (min-width: 46rem) {
+  /* cinco respostas: três em cima, duas embaixo (sem um cartão sozinho na segunda linha) */
+  .cartoes.cinco { grid-template-columns: repeat(6, 1fr); }
+  .cartoes.cinco > .cartao { grid-column: span 2; }
+  .cartoes.cinco > .cartao:nth-child(n+4) { grid-column: span 3; }
+}
 .cartoes.duplo { grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); }
 .caixa-ok { border: 1px solid var(--positivo); background: var(--ok-fundo); border-radius: var(--raio); padding: .7rem 1rem; margin: .8rem 0; }
 .botao.perigo { background: var(--negativo); border-color: var(--negativo); color: #fff; }

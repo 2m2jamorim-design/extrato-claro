@@ -1,6 +1,6 @@
 # Segurança do cofre: modelo de ameaças e o que o comprador precisa saber
 
-Este documento é para quem avalia o sistema (um cliente, um auditor, uma IA revisora). Ele diz o que é protegido, contra quem, como, e **o que não é protegido**. Os testes que provam cada ponto estão em `tests/vault.test.mjs` (17 testes) e `tests/e2e_cofre.py` (dois aparelhos reais no navegador).
+Este documento é para quem avalia o sistema (um cliente, um auditor, uma IA revisora). Ele diz o que é protegido, contra quem, como, e **o que não é protegido**. Os testes que provam cada ponto estão em `tests/vault.test.mjs`, `tests/persistencia.test.mjs` (gravação, falha de armazenamento, corrida entre abas) e `tests/e2e_cofre.py` / `tests/e2e_auditoria.py` (dois contextos de navegador isolados, um com tamanho de celular; não substituem um teste em aparelhos reais).
 
 ## 1. Ideia central
 Os dados de cada pessoa são cifrados **no aparelho dela** e nunca saem dele. O site é só código e dados públicos (cotações, regras). Não existe servidor que receba movimentos, saldos, senhas ou chaves. Por isso:
@@ -21,7 +21,7 @@ Os dados de cada pessoa são cifrados **no aparelho dela** e nunca saem dele. O 
 - **Senha mestra → VK:** PBKDF2-HMAC-SHA256 com 600.000 voltas e sal de 16 bytes (mínimo recomendado pela OWASP para PBKDF2-SHA256). Política de senha segue a NIST SP 800-63B-4: comprimento (mínimo 15), lista de senhas comuns, sem regras de composição.
 - **Código de recuperação:** 20 símbolos de um alfabeto de 32 (100 bits), mostrado uma vez. Guarda a VK por outro envelope.
 - **Aparelho novo:** nasce sem nenhum segredo. Gera par ECDH P-256 (chave privada não extraível), mostra um *pedido* e um **código de conferência** (60 bits derivados do hash da chave pública). O master compara o código nos dois aparelhos, confirma com a senha mestra e devolve uma *autorização*: a VK cifrada só para a chave daquele aparelho (ECDH efêmero + HKDF + AES-GCM). Autorização feita para um aparelho não abre em outro (testado).
-- **Convite de uso único:** alternativa para preparar um aparelho antes. Código de 80 bits, validade dentro do envelope autenticado.
+- **Código de acesso temporário (convite):** alternativa para preparar um aparelho antes. Código de 80 bits, validade dentro do envelope autenticado. **Sem servidor, nada impede que o mesmo convite e o mesmo código sejam usados mais de uma vez enquanto o convite não for revogado**: por isso o nome não promete "uso único". Revogar gira a chave.
 - **No aparelho autorizado:** a VK fica guardada cifrada por duas coisas ao mesmo tempo: o código do aparelho (PBKDF2) e uma chave não extraível do navegador. Copiar o armazenamento para outro lugar não basta.
 - **Revogar:** gira a VK (nova chave, novo código de recuperação). O aparelho revogado não lê o que for gravado depois. Os demais precisam ser autorizados de novo.
 - **Auditoria:** histórico de ações de segurança, cifrado dentro do cofre.
@@ -29,6 +29,8 @@ Os dados de cada pessoa são cifrados **no aparelho dela** e nunca saem dele. O 
 - **Anti-clickjacking:** como a hospedagem não permite o cabeçalho `frame-ancestors`, o site se recusa a funcionar dentro de iframe de outra página (testado).
 - **Duas abas:** antes de gravar, a aba confere se outra aba já gravou uma revisão mais nova e incorpora os dados; se a chave foi trocada em outra aba, não sobrescreve.
 - **Sincronização:** remoções são registradas (para não voltarem de outro aparelho) e conflitos de um mesmo movimento são avisados no histórico.
+- **Backup completo (BK1):** o aparelho principal exporta um texto cifrado com os dados e os envelopes da senha e do código de recuperação. Num aparelho vazio, "Tenho um backup completo" o restaura; depois é preciso a senha ou o código de recuperação. O código de recuperação **sozinho não restaura nada**, porque não há servidor com cópia. Quem tiver o texto BK1 pode tentar adivinhar a senha **offline** (limitado pelos 600.000 passos do PBKDF2 e pela força da senha); por isso a senha deve ser longa, e o backup refeito depois de trocar a senha ou revogar aparelhos. O arquivo de sincronização (SN1) leva só dados e não serve como backup.
+- **Armazenamento que falha:** se o navegador não guarda (aba privada, cota cheia, bloqueio), o app mostra um aviso fixo e a tela de backup continua disponível; nunca diz "salvo" sem ter conferido a gravação. A leitura e a gravação do cofre acontecem dentro de um bloqueio (Web Locks) para que duas abas não se sobrescrevam.
 - **Zero rede:** a CSP (`connect-src 'self'`) impede conexões a outros endereços; o código do cofre não usa fetch. O teste e2e registra todas as requisições e exige que sejam só GET para o próprio site e que o armazenamento local não contenha nada legível.
 
 ## 4. Contra o que protege

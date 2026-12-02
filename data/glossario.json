@@ -66,6 +66,11 @@
       "curto": "A conta fecha ao centavo.",
       "longo": "Saldo inicial + entradas − saídas + resultado líquido tem de dar o saldo final. Se não der, o extrato não é mostrado."
     },
+    "sobra": {
+      "titulo": "Sobra",
+      "curto": "O troco que não completa uma cota.",
+      "longo": "Só se compram cotas inteiras. O que sobra depois de comprar as cotas não vira cota e não é custo: aparece separado, como dinheiro que ficou de fora das cotas."
+    },
     "taxa_entrada": {
       "titulo": "Taxa de entrada",
       "curto": "1% sobre o valor enviado.",
@@ -74,7 +79,7 @@
     "vet": {
       "titulo": "Custo total (VET)",
       "curto": "Quanto custou, no total, para entrar.",
-      "longo": "Diferença entre o valor enviado e o valor das cotas compradas, somando taxa, margem do câmbio, tarifa e sobra."
+      "longo": "Soma do que a operação cobra: taxa de entrada, tarifa e a margem do câmbio (que já vem embutida no câmbio aplicado). A sobra que não completa uma cota não é custo: é dinheiro seu que fica fora das cotas."
     },
     "kyc": {
       "titulo": "KYC",

@@ -23,10 +23,18 @@ export function decimalParaInteiro(texto, casas) {
   return neg ? -v : v;
 }
 
+/** Separador do CSV: vírgula (padrão do projeto) ou ponto e vírgula (o que o Excel em português costuma gravar). */
+function detectarSeparador(t) {
+  const primeira = t.split(/\r?\n/, 1)[0] || "";
+  const sem = primeira.replace(/"[^"]*"/g, "");
+  return (sem.match(/;/g) || []).length > (sem.match(/,/g) || []).length ? ";" : ",";
+}
+
 export function lerCSV(texto) {
   const linhas = [];
   let campo = "", linha = [], aspas = false;
   const t = texto.replace(/^﻿/, "");
+  const sep = detectarSeparador(t);
   for (let i = 0; i < t.length; i++) {
     const c = t[i];
     if (aspas) {
@@ -34,7 +42,7 @@ export function lerCSV(texto) {
       else if (c === '"') aspas = false;
       else campo += c;
     } else if (c === '"') aspas = true;
-    else if (c === ",") { linha.push(campo); campo = ""; }
+    else if (c === sep) { linha.push(campo); campo = ""; }
     else if (c === "\n" || c === "\r") {
       if (c === "\r" && t[i + 1] === "\n") i++;
       linha.push(campo); campo = "";
@@ -46,6 +54,26 @@ export function lerCSV(texto) {
   if (!linhas.length) return [];
   const cab = linhas[0].map((x) => x.trim());
   return linhas.slice(1).map((l) => Object.fromEntries(cab.map((k, i) => [k, (l[i] ?? "").trim()])));
+}
+
+/** Número digitado ou colado (10,08 · 1.234,56 · 1 234,56 · 10.08) -> texto com ponto decimal, como o resto do projeto lê. */
+export function normalizarNumero(t) {
+  const x = String(t ?? "").trim().replace(/\s/g, "");
+  return x.includes(",") ? x.replace(/\./g, "").replace(",", ".") : x;
+}
+/** Data digitada ou colada (15/06/2025 · 15-06-2025 · 2025-06-15) -> AAAA-MM-DD, ou o texto original se não entender (a validação explica). */
+export function normalizarDataTexto(t) {
+  const x = String(t ?? "").trim();
+  const m = /^(\d{1,2})[\/.-](\d{1,2})[\/.-](\d{4})$/.exec(x);
+  return m ? `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}` : x;
+}
+/** Linha de um CSV de usuário -> campos do projeto, tolerando maiúsculas, espaços, vírgula decimal e datas dd/mm/aaaa. */
+export function normalizarMovimentoImportado(r) {
+  const v = (c) => String(r[c] ?? "").trim();
+  return {
+    id: v("id"), perfil: "meu", data: normalizarDataTexto(v("data")), tipo: v("tipo").toLowerCase(), quantidade: normalizarNumero(v("quantidade")),
+    preco_unitario: normalizarNumero(v("preco_unitario")), moeda: v("moeda").toUpperCase(), cambio_aplicado: normalizarNumero(v("cambio_aplicado")), tarifa: normalizarNumero(v("tarifa")) || "0",
+  };
 }
 
 export function lerCotacoes(texto) {
@@ -66,12 +94,37 @@ export function lerMovimentos(texto) {
 }
 
 // ---------- validação do livro-razão ----------
-export function validarLivro(linhas, cotacoes = []) {
+/** Cotações precisam ter id e mês únicos, valores válidos e meses seguidos (sem lacuna). Devolve a lista de erros. */
+export function validarCotacoes(cotacoes = []) {
   const erros = [];
+  const ids = new Set(), meses = new Set();
+  for (const c of cotacoes) {
+    const ref = c.id || c.mes || "(sem id)";
+    if (!c.id) erros.push(`Cotação do mês ${c.mes || "?"} sem id.`);
+    else if (ids.has(c.id)) erros.push(`Id de cotação repetido: ${c.id}.`);
+    ids.add(c.id);
+    if (!/^\d{4}-(0[1-9]|1[0-2])$/.test(c.mes || "")) { erros.push(`${ref}: mês de cotação inválido "${c.mes ?? ""}" (use AAAA-MM).`); continue; }
+    if (meses.has(c.mes)) erros.push(`Mês de cotação repetido: ${c.mes} (cada mês deve ter uma única cotação).`);
+    meses.add(c.mes);
+    if (!Number.isFinite(c.preco) || c.preco <= 0) erros.push(`${ref}: preço da cota inválido (precisa ser maior que zero).`);
+    else if (c.preco > LIMITES.precoCentavos) erros.push(`${ref}: preço da cota acima do limite de US$ ${(LIMITES.precoCentavos / 100).toLocaleString("pt-BR")}.`);
+    if (!Number.isFinite(c.cambio) || c.cambio <= 0) erros.push(`${ref}: câmbio inválido (precisa ser maior que zero).`);
+    else if (c.cambio > LIMITES.cambioCentesimos) erros.push(`${ref}: câmbio acima do limite de ${(LIMITES.cambioCentesimos / 100).toLocaleString("pt-BR")}.`);
+  }
+  const lista = [...meses].sort();
+  for (let i = 1; i < lista.length; i++) {
+    if (mesAnterior(lista[i]) !== lista[i - 1]) erros.push(`Falta a cotação de ${mesAnterior(lista[i])} (os meses precisam ser seguidos).`);
+  }
+  return erros;
+}
+
+export function validarLivro(linhas, cotacoes = []) {
+  const erros = validarCotacoes(cotacoes);
   const vistos = new Map();
   for (const l of linhas) {
     const ref = l.id || "(sem id)";
     if (!l.id) erros.push("Linha sem id.");
+    else if (!/^[A-Za-z0-9][A-Za-z0-9._\-\/]{0,39}$/.test(l.id)) erros.push(`Id "${String(l.id).slice(0, 30)}" não é aceito: use letras, números, ponto, hífen ou barra (até 40 caracteres, começando por letra ou número).`);
     if (vistos.has(l.id)) erros.push(`Id duplicado: ${l.id}.`);
     vistos.set(l.id, true);
     if (!/^\d{4}-\d{2}-\d{2}$/.test(l.data || "")) erros.push(`${ref}: data inválida "${l.data ?? ""}" (use AAAA-MM-DD, por exemplo 2025-06-15).`);
@@ -184,6 +237,8 @@ function diasEntre(d1, d2) {
  * (nunca inventa valor). Convenções em docs/CONVENCOES.md (CONV-1 a CONV-5).
  */
 export function calcularExtrato(linhasPerfil, cotacoes, { carenciaDias = 30 } = {}) {
+  const errosCot = validarCotacoes(cotacoes);
+  if (errosCot.length) return { ok: false, erro: `Não foi possível calcular: as cotações têm problema. ${errosCot[0]}` };
   const porMes = new Map(cotacoes.map((c) => [c.mes, c]));
   const meses = cotacoes.map((c) => c.mes).sort().slice(1);
   const aberturas = linhasPerfil.filter((l) => l.tipo === "abertura");
@@ -191,6 +246,9 @@ export function calcularExtrato(linhasPerfil, cotacoes, { carenciaDias = 30 } = 
   let qtd = aberturas.length ? aberturas[0].quantidade : 0;
   const idAbertura = aberturas.length ? aberturas[0].id : null;
   const resultado = [];
+  // Lotes que ficam de um mês para o outro, com a data da compra original (a carência REG-7.2 vale entre meses).
+  // A posição de abertura não tem data de compra: não está sujeita à carência.
+  let ativos = qtd ? [{ qtd, data: null, id: "abertura/" + (idAbertura || "mes-anterior") }] : [];
 
   for (const mes of meses) {
     const ant = porMes.get(mesAnterior(mes));
@@ -202,7 +260,9 @@ export function calcularExtrato(linhasPerfil, cotacoes, { carenciaDias = 30 } = 
       .filter((l) => l.tipo !== "abertura" && l.data.slice(0, 7) === mes)
       .sort((a, b) => (a.data < b.data ? -1 : a.data > b.data ? 1 : a.id < b.id ? -1 : 1));
 
-    const lotes = [{ qtd, preco: ant.preco, cambio: ant.cambio, data: null, id: "abertura/" + (idAbertura || "mes-anterior") }];
+    // Para medir o mês, todo lote que já existia é reancorado no fechamento do mês anterior (preço e câmbio), mas
+    // mantém a data e o id da compra original. Se não há posição, a lista fica vazia.
+    const lotes = ativos.map((l) => ({ qtd: l.qtd, preco: ant.preco, cambio: ant.cambio, data: l.data, id: l.id, herdado: true }));
     let aportes = 0, resgatesBrutos = 0, custosEntrada = 0, custosSaida = 0, efAtivo = 0, efCambio = 0;
     const ids = { aportes: [], resgates: [], custos: [], taxas: [] };
     const passos = { aportes: [], resgates: [], custos: [], ativo: [], cambio: [] };
@@ -226,7 +286,7 @@ export function calcularExtrato(linhasPerfil, cotacoes, { carenciaDias = 30 } = 
           const usa = Math.min(falta, lote.qtd);
           if (!usa) continue;
           if (lote.data && carenciaDias && diasEntre(lote.data, l.data) < carenciaDias) {
-            return { ok: false, erro: `O resgate ${l.id} usa cotas compradas há menos de ${carenciaDias} dias (carência, regra REG-7.2 v2).` };
+            return { ok: false, erro: `O resgate ${l.id} usa cotas compradas há menos de ${carenciaDias} dias (compra ${lote.id}, em ${lote.data}; carência, regra REG-7.2 v2).` };
           }
           const dA = usa * (l.preco - lote.preco) * lote.cambio;
           const dC = usa * l.preco * (l.cambio - lote.cambio);
@@ -242,14 +302,21 @@ export function calcularExtrato(linhasPerfil, cotacoes, { carenciaDias = 30 } = 
         passos.custos.push({ id: l.id, texto: `taxa avulsa ${l.quantidade} × ${l.moeda === "BRL" ? fmtCentavosBRL(l.preco) : fmtUSD(l.preco)}`, valor: v });
       }
     }
+    // Lotes herdados do mês anterior (todos reancorados no mesmo preço e câmbio) entram numa linha só na explicação;
+    // as compras do mês aparecem uma a uma. Os totais são os mesmos de lote a lote.
+    let hQtd = 0, hA = 0, hC = 0, hId = null, hLotes = 0;
     for (const lote of lotes) {
       if (!lote.qtd) continue;
       const dA = lote.qtd * (atu.preco - lote.preco) * lote.cambio;
       const dC = lote.qtd * atu.preco * (atu.cambio - lote.cambio);
       efAtivo += dA; efCambio += dC;
-      const origem = lote.data ? `compra ${lote.id}` : "posição do início do mês";
-      passos.ativo.push({ id: lote.id, texto: `${lote.qtd} cotas (${origem}): (${fmtUSD(atu.preco)} − ${fmtUSD(lote.preco)}) × câmbio base ${fmtCambio(lote.cambio)}`, valor: dA });
-      passos.cambio.push({ id: lote.id, texto: `${lote.qtd} cotas (${origem}): ${fmtUSD(atu.preco)} × (${fmtCambio(atu.cambio)} − ${fmtCambio(lote.cambio)})`, valor: dC });
+      if (lote.herdado) { hQtd += lote.qtd; hA += dA; hC += dC; hId = hId || lote.id; hLotes++; continue; }
+      passos.ativo.push({ id: lote.id, texto: `${lote.qtd} cotas (compra ${lote.id}): (${fmtUSD(atu.preco)} − ${fmtUSD(lote.preco)}) × câmbio base ${fmtCambio(lote.cambio)}`, valor: dA });
+      passos.cambio.push({ id: lote.id, texto: `${lote.qtd} cotas (compra ${lote.id}): ${fmtUSD(atu.preco)} × (${fmtCambio(atu.cambio)} − ${fmtCambio(lote.cambio)})`, valor: dC });
+    }
+    if (hQtd) {
+      passos.ativo.unshift({ id: hId, texto: `${hQtd} cotas (posição do início do mês): (${fmtUSD(atu.preco)} − ${fmtUSD(ant.preco)}) × câmbio base ${fmtCambio(ant.cambio)}`, valor: hA });
+      passos.cambio.unshift({ id: hId, texto: `${hQtd} cotas (posição do início do mês): ${fmtUSD(atu.preco)} × (${fmtCambio(atu.cambio)} − ${fmtCambio(ant.cambio)})`, valor: hC });
     }
     const qtdFinal = lotes.reduce((s, l) => s + l.qtd, 0);
     const saldoInicial = qtd * ant.preco * ant.cambio;
@@ -268,10 +335,12 @@ export function calcularExtrato(linhasPerfil, cotacoes, { carenciaDias = 30 } = 
       semMovimentos: mov.length === 0, ids, passos, idsCotacao: [ant.id, atu.id], idAbertura,
       linhasDoMes: mov.map((l) => l.id),
       idsAnteriores: linhasPerfil.filter((l) => l.tipo !== "abertura" && l.data.slice(0, 7) < mes).map((l) => l.id),
+      idsAnterioresQtd: linhasPerfil.filter((l) => (l.tipo === "aporte" || l.tipo === "resgate") && l.data.slice(0, 7) < mes).map((l) => l.id),
     };
     m.exibicao = montarExibicao(m);
     resultado.push(m);
     qtd = qtdFinal;
+    ativos = lotes.filter((l) => l.qtd > 0).map((l) => ({ qtd: l.qtd, data: l.data, id: l.id }));
   }
   return { ok: true, meses: resultado };
 }
@@ -295,7 +364,7 @@ export function gerarFrases(m) {
   const e = m.exibicao;
   const f = [];
   const idsPosicao = [...(m.idAbertura ? [m.idAbertura] : []), ...m.idsAnteriores, ...m.idsCotacao];
-  f.push({ id: "saldo", texto: `No fim de ${nomeMes(m.mes)} você tem ${fmtCentavosBRL(e.saldoFinal)} (${m.qtdFinal} cotas).`, fontes: [m.idsCotacao[1]] });
+  f.push({ id: "saldo", texto: `No fim de ${nomeMes(m.mes)} você tem ${fmtCentavosBRL(e.saldoFinal)} (${m.qtdFinal} cotas).`, fontes: [...new Set([...(m.idAbertura ? [m.idAbertura] : []), ...m.idsAnterioresQtd, ...m.ids.aportes, ...m.ids.resgates, m.idsCotacao[1]])] });
   if (m.semMovimentos) {
     f.push({ id: "entrada", texto: "Neste mês você não aportou nem resgatou: nenhuma linha em movimentos.csv.", fontes: [] , semLinhas: true });
   }
@@ -392,6 +461,20 @@ export function simular({ valorBRL, cambioRef, descontoBp = 100, margemBp = 200,
   if (usdInvestivel < precoCota) return { ok: false, erro: "O valor não cobre a tarifa e pelo menos uma cota." };
   const cotas = Math.floor(usdInvestivel / precoCota);
   const sobraUsd = usdInvestivel - cotas * precoCota;
+  // Partição exata do valor enviado, em u (1/10.000 de real): taxa + tarifa + cotas + sobra = valor enviado.
+  // A sobra inclui o resto sub-centavo da conversão (CAM-2 arredonda para baixo), então a soma sempre fecha.
+  const valorU = valorBRL * 100;
+  const taxaU = taxaEntrada * 100;
+  const tarifaU = tarifaUsd * cambioAplicado;
+  const cotasU = cotas * precoCota * cambioAplicado;
+  const sobraU = valorU - taxaU - tarifaU - cotasU;
+  // Em centavos para mostrar: tarifa e cotas arredondam para baixo; a diferença vai para a sobra (nunca negativa).
+  const tarifaBRL = Math.floor(tarifaU / 100);
+  const valorCotasBRL = Math.floor(cotasU / 100);
+  const sobraBRL = valorBRL - taxaEntrada - tarifaBRL - valorCotasBRL;
+  const custoEfetivoBRL = taxaEntrada + tarifaBRL;
+  // Quanto da conversão ficou com a margem do câmbio (já está dentro dos valores acima; é só uma explicação).
+  const margemBRL = Math.floor((usd * (cambioAplicado - cambioRef)) / 100);
   const passos = [
     { n: 1, titulo: "Valor enviado", conta: fmtCentavosBRL(valorBRL), resultado: fmtCentavosBRL(valorBRL), regra: "SIM-1" },
     { n: 2, titulo: "Taxa de entrada", conta: `${fmtCentavosBRL(valorBRL)} × ${(descontoBp / 100).toString().replace(".", ",")}%`, resultado: fmtCentavosBRL(taxaEntrada), regra: "TAX-1.1" },
@@ -400,9 +483,11 @@ export function simular({ valorBRL, cambioRef, descontoBp = 100, margemBp = 200,
     { n: 5, titulo: "Conversão para dólar", conta: `${fmtCentavosBRL(liquido)} ÷ ${fmtCambio(cambioAplicado)}`, resultado: fmtUSD(usd), regra: "CAM-2" },
     { n: 6, titulo: "Tarifa fixa", conta: `${fmtUSD(usd)} − ${fmtUSD(tarifaUsd)}`, resultado: fmtUSD(usdInvestivel), regra: "TAX-2.1" },
     { n: 7, titulo: "Cotas compradas", conta: `${fmtUSD(usdInvestivel)} ÷ ${fmtUSD(precoCota)} (só cotas inteiras)`, resultado: `${cotas} cotas`, regra: "SIM-2" },
+    { n: 8, titulo: "Sobra (não vira cota, não é custo)", conta: `${fmtUSD(usdInvestivel)} − ${cotas} × ${fmtUSD(precoCota)}`, resultado: `${fmtUSD(sobraUsd)} (${fmtCentavosBRL(sobraBRL)})`, regra: "SIM-2" },
   ];
   return { ok: true, entrada: { valorBRL, cambioRef, descontoBp, margemBp, tarifaUsd, precoCota }, taxaEntrada, liquido, cambioAplicado, usd, usdInvestivel, cotas, sobraUsd, passos,
-    custoTotalBRL: valorBRL - Math.floor((cotas * precoCota * cambioAplicado) / 100) };
+    tarifaBRL, valorCotasBRL, sobraBRL, margemBRL, custoEfetivoBRL, custoTotalBRL: custoEfetivoBRL,
+    particaoU: { valor: valorU, taxa: taxaU, tarifa: tarifaU, cotas: cotasU, sobra: sobraU } };
 }
 
 /** Linhas de livro-razão equivalentes a um recibo do simulador (para ver no extrato do visitante). */
@@ -415,6 +500,16 @@ export function reciboParaLinhas(sim, { data = "2025-01-02", idBase = "S-001" } 
     linhas.push({ id: idBase + "-t", perfil: "voce", data, tipo: "taxa", quantidade: 1, preco: sim.taxaEntrada, moeda: "BRL", cambio: 100, tarifa: 0, _bruto: {} });
   }
   return linhas;
+}
+
+/**
+ * Ponte entre o recibo e o extrato: o extrato mostra só o que virou cota (mais custos). A sobra não vira cota e não é
+ * custo, então fica de fora do extrato; esta função mostra onde cada centavo enviado foi parar, para nada "sumir".
+ * enviado = no extrato (cotas + tarifa + taxa) + sobra.
+ */
+export function reciboReconciliacao(sim) {
+  const noExtrato = sim.valorCotasBRL + sim.custoEfetivoBRL;
+  return { enviado: sim.entrada.valorBRL, cotas: sim.valorCotasBRL, custos: sim.custoEfetivoBRL, sobra: sim.sobraBRL, noExtrato, fecha: noExtrato + sim.sobraBRL === sim.entrada.valorBRL };
 }
 
 export function exportarCSV(colunas, linhas) {

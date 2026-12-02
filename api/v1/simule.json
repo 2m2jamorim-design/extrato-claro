@@ -18,6 +18,14 @@
       "taxa_entrada_centavos": 10200,
       "cambio_aplicado_centesimos": 510,
       "usd_centavos": 198000,
+      "para_onde_foi_o_valor_enviado_centavos": {
+        "cotas": 1004700,
+        "taxa_entrada": 10200,
+        "tarifa": 5100,
+        "sobra_nao_vira_cota": 0,
+        "total_enviado": 1020000
+      },
+      "sobra_usd_centavos": 0,
       "passos": [
         {
           "n": 1,
@@ -67,6 +75,13 @@
           "conta": "US$ 1.970,00 ÷ US$ 10,00 (só cotas inteiras)",
           "resultado": "197 cotas",
           "regra": "SIM-2"
+        },
+        {
+          "n": 8,
+          "titulo": "Sobra (não vira cota, não é custo)",
+          "conta": "US$ 1.970,00 − 197 × US$ 10,00",
+          "resultado": "US$ 0,00 (R$ 0,00)",
+          "regra": "SIM-2"
         }
       ]
     },
@@ -80,6 +95,14 @@
       "taxa_entrada_centavos": 10200,
       "cambio_aplicado_centesimos": 561,
       "usd_centavos": 180000,
+      "para_onde_foi_o_valor_enviado_centavos": {
+        "cotas": 1004190,
+        "taxa_entrada": 10200,
+        "tarifa": 5610,
+        "sobra_nao_vira_cota": 0,
+        "total_enviado": 1020000
+      },
+      "sobra_usd_centavos": 0,
       "passos": [
         {
           "n": 1,
@@ -128,6 +151,13 @@
           "titulo": "Cotas compradas",
           "conta": "US$ 1.790,00 ÷ US$ 10,00 (só cotas inteiras)",
           "resultado": "179 cotas",
+          "regra": "SIM-2"
+        },
+        {
+          "n": 8,
+          "titulo": "Sobra (não vira cota, não é custo)",
+          "conta": "US$ 1.790,00 − 179 × US$ 10,00",
+          "resultado": "US$ 0,00 (R$ 0,00)",
           "regra": "SIM-2"
         }
       ]

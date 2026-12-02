@@ -2,7 +2,7 @@
 // Nada é escrito com innerHTML: todo texto entra por textContent (regra do estudo de segurança).
 import {
   lerCotacoes, lerMovimentos, validarLivro, calcularExtrato, gerarFrases, verificarRastro, idsConhecidosDe,
-  simular, reciboParaLinhas, composicaoSaldo, frasesComposicao, PARAMETROS_PADRAO, decimalParaInteiro,
+  simular, reciboParaLinhas, reciboReconciliacao, composicaoSaldo, frasesComposicao, PARAMETROS_PADRAO, decimalParaInteiro,
   fmtCentavosBRL, fmtUSD, fmtCambio, nomeMes, exportarCSV, COLUNAS_MOVIMENTOS,
 } from "./engine.js";
 
@@ -161,8 +161,8 @@ function blocoCinco(m) {
   const e = m.exibicao;
   return h("section", { "aria-labelledby": "h-cinco" },
     h("h2", { id: "h-cinco" }, `${nomeMes(m.mes)[0].toUpperCase() + nomeMes(m.mes).slice(1)} em cinco respostas`),
-    h("div", { class: "cartoes" },
-      cartao("Quanto eu tenho?", "saldo_final", brl(e.saldoFinal), `${m.qtdFinal} cotas no fim do mês`),
+    h("div", { class: "cartoes cinco" },
+      cartao("Quanto eu tenho?", "saldo_final", brl(e.saldoFinal), `${m.qtdFinal} cotas × ${fmtUSD(m.precoFim)} = ${fmtUSD(m.qtdFinal * m.precoFim)}, a R$ ${fmtCambio(m.cambioFim)} por dólar (cotação do fim do mês)`),
       cartao("Quanto eu coloquei?", "aporte", brl(e.entradas), m.ids.aportes.length || e.custosEntrada ? `${brl(e.aportes)} em cotas + ${brl(e.custosEntrada)} de custos` : "Nenhum aporte neste mês"),
       cartao("Quanto eu retirei?", "resgate", brl(e.saidas), m.ids.resgates.length ? `${brl(e.resgatesBrutos)} em cotas − ${brl(e.custosSaida)} de tarifa` : "Nenhum resgate neste mês"),
       cartao("O que mudou?", "resultado_liquido", brl(e.resultadoLiquido, { sinal: true }), `Ativo ${brl(e.efeitoAtivo, { sinal: true })} · câmbio ${brl(e.efeitoCambio, { sinal: true })} · custos − ${brl(e.custos)}`, sinalClasse(e.resultadoLiquido)),
@@ -408,10 +408,22 @@ function paginaSimule() {
 }
 
 function resultadoSimulacao(r) {
-  const custo = r.custoTotalBRL;
+  const brl_ = (c) => brl(c);
+  const linhaP = (rot, v, classe = "") => h("tr", { class: classe }, h("th", { scope: "row" }, rot), h("td", {}, v));
   const partes = [
     h("p", { class: "resultado-grande", role: "status" }, `Você leva ${r.cotas} cotas.`),
-    h("p", {}, `De ${brl(r.entrada.valorBRL)} enviados, ${brl(custo)} ficam em custos (taxa, margem do câmbio, tarifa e sobra). O resto, ${brl(r.entrada.valorBRL - custo)}, vira cotas.`),
+    h("p", {}, r.sobraBRL > 0
+      ? `De ${brl_(r.entrada.valorBRL)} enviados, ${brl_(r.valorCotasBRL)} viram cotas, ${brl_(r.custoEfetivoBRL)} são custos (taxa de entrada e tarifa) e ${brl_(r.sobraBRL)} ficam de sobra: não viram cota, mas também não são custo.`
+      : `De ${brl_(r.entrada.valorBRL)} enviados, ${brl_(r.valorCotasBRL)} viram cotas e ${brl_(r.custoEfetivoBRL)} são custos (taxa de entrada e tarifa). Não sobra nada.`),
+    h("div", { class: "rolagem" }, h("table", { class: "passos" },
+      h("caption", {}, "Para onde foi cada real enviado"),
+      h("tbody", {},
+        linhaP(`${r.cotas} cotas`, brl_(r.valorCotasBRL)),
+        linhaP("Taxa de entrada", brl_(r.taxaEntrada)),
+        linhaP(`Tarifa fixa (${fmtUSD(r.entrada.tarifaUsd)} no câmbio aplicado)`, brl_(r.tarifaBRL)),
+        h("tr", {}, h("th", { scope: "row" }, termoComAjuda("Sobra", "sobra"), ` (${fmtUSD(r.sobraUsd)}): não vira cota`), h("td", {}, brl_(r.sobraBRL))),
+        linhaP("Total enviado", brl_(r.entrada.valorBRL), "total")))),
+    h("p", { class: "pequeno suave" }, `A margem do câmbio já está dentro dos valores acima: o câmbio aplicado foi R$ ${fmtCambio(r.cambioAplicado)} e não R$ ${fmtCambio(r.entrada.cambioRef)}, o que custou cerca de ${brl_(r.margemBRL)} na conversão.`),
   ];
   if (estado.nivel !== "facil") {
     partes.push(h("div", { class: "rolagem" }, h("table", { class: "passos" },
@@ -426,6 +438,16 @@ function resultadoSimulacao(r) {
   return h("div", {}, partes);
 }
 
+/** Mostra onde foi cada centavo do valor enviado: o extrato tem cotas e custos; a sobra fica fora e não some. */
+function blocoPonteRecibo(r) {
+  const b = reciboReconciliacao(r);
+  return h("section", { "aria-labelledby": "h-ponte" },
+    h("h2", { id: "h-ponte" }, "E o valor que você enviou?"),
+    h("p", {}, `Você enviou ${brl(b.enviado)}. No extrato aparecem ${brl(b.noExtrato)} (${brl(b.cotas)} em cotas e ${brl(b.custos)} de custos).`,
+      b.sobra > 0 ? ` Os outros ${brl(b.sobra)} são a sobra de ${fmtUSD(r.sobraUsd)}: não viram cota, não são custo e por isso não entram no extrato de cotas. Ficam como saldo em reais, fora das cotas.` : " Não houve sobra."),
+    h("p", { class: b.fecha ? "selo-ok" : "caixa-erro", role: "status" }, b.fecha ? `✓ ${brl(b.noExtrato)} no extrato + ${brl(b.sobra)} de sobra = ${brl(b.enviado)} enviados` : "Não foi possível conferir a soma do recibo."));
+}
+
 function verNoExtrato(r) {
   const area = h("div", {});
   const botao = h("button", { type: "button", class: "botao" }, "Ver como isso aparece no meu extrato");
@@ -438,7 +460,7 @@ function verNoExtrato(r) {
     area.replaceChildren(
       h("h2", {}, "No extrato de janeiro de 2025"),
       h("p", { class: "suave" }, "Se você tivesse enviado esse valor no início de janeiro, o extrato do mês ficaria assim:"),
-      blocoCinco(m), blocoReconciliacao(m));
+      blocoCinco(m), blocoReconciliacao(m), blocoPonteRecibo(r));
     area.querySelector("h2").setAttribute("tabindex", "-1");
     area.querySelector("h2").focus();
   });
@@ -475,9 +497,9 @@ function paginaConfianca() {
     h("ul", {},
       h("li", {}, D.valid.ok ? "✓ O livro de movimentos passou na validação (sem id repetido, sem tipo ou moeda desconhecidos, sem custo contado duas vezes)." : "✗ O livro de movimentos tem problemas e nenhum extrato é mostrado."),
       h("li", {}, `${fechamentos < total ? "✗" : "✓"} A conta fecha em ${fechamentos} de ${total} meses (3 perfis × 12 meses).`),
-      h("li", {}, `${frasesOk < frasesTotal ? "✗" : "✓"} ${frasesOk} de ${frasesTotal} frases automáticas apontam para linhas que existem nos dados.`)),
+      h("li", {}, `${frasesOk < frasesTotal ? "✗" : "✓"} ${frasesOk} de ${frasesTotal} frases automáticas apontam para linhas que existem nos dados (confere que a linha existe, não que ela baste para justificar a frase).`)),
     h("h2", {}, "Impressão digital dos dados"),
-    h("p", { class: "pequeno suave" }, "Código SHA-256 dos arquivos de dados. Se alguém mudar uma vírgula, o código muda. Você pode calcular o mesmo código no seu computador e comparar."),
+    h("p", { class: "pequeno suave" }, "Código SHA-256 dos arquivos de dados. Se alguém mudar uma vírgula, o código muda. Ele só prova que o arquivo não mudou em relação a um código que você já tenha obtido por outro caminho confiável (por exemplo, o repositório oficial): quem controlasse o site poderia trocar o arquivo e o código juntos."),
     hashes,
     h("h2", {}, "Regras desta demonstração (versão " + D.regras.versao + ")"),
     h("ul", {}, D.regras.regras.map((r) => h("li", {}, h("code", {}, r.id), " ", h("strong", {}, r.titulo), ": ", r.texto))),
@@ -489,7 +511,7 @@ function paginaConfianca() {
       h("li", {}, "Usa só dados inventados. Não é um produto financeiro, não recomenda investimento e não promete retorno."),
       h("li", {}, "Os dados, as regras e as contas estão abertos em /api para qualquer pessoa conferir."),
       h("li", {}, "Foi construído com apoio de inteligência artificial, e os testes automáticos conferem o cálculo contra uma planilha independente.")),
-    h("p", { class: "aviso" }, "Nenhum sistema é \"100% seguro\". Esta demonstração reduz o risco ao não guardar dados de ninguém. Um produto real exigiria login, controle de acesso no servidor, auditoria e revisão jurídica, o que está fora desta demonstração."));
+    h("p", { class: "aviso" }, "Nenhum sistema é \"100% seguro\". Esta demonstração reduz o risco ao não guardar dados de ninguém em servidor: o que você põe no cofre fica só no seu aparelho, cifrado. Um produto real exigiria login, controle de acesso no servidor, auditoria e revisão jurídica, o que está fora desta demonstração."));
   return h("div", {}, filhos);
 }
 
@@ -537,9 +559,9 @@ function paginaPrivacidade() {
     h("h2", {}, "Como isso é garantido"),
     h("ul", {},
       h("li", {}, h("strong", {}, "Sem servidor de dados. "), "O site é um conjunto de arquivos. Não há banco de dados, cadastro, login central nem telemetria."),
-      h("li", {}, h("strong", {}, "A política de segurança do navegador (CSP) só permite falar com o próprio endereço do site. "), "Mesmo que algum código tentasse enviar dados para fora, o navegador bloquearia. Os testes automáticos conferem que nenhum envio acontece ao usar o cofre."),
+      h("li", {}, h("strong", {}, "A política de segurança do navegador (CSP) só permite falar com o próprio endereço do site. "), "O navegador é instruído a bloquear o envio de dados para outros endereços, o que reduz o risco, mas não é garantia absoluta (por exemplo, ele não impede que um código malicioso abra um link). Os testes automáticos conferem que, ao usar o cofre, só há pedidos de leitura ao próprio site."),
       h("li", {}, h("strong", {}, "Cifra no aparelho. "), "AES-256-GCM, com a chave protegida pela sua senha mestra (PBKDF2-SHA256, 600.000 voltas) e pelo código de recuperação."),
-      h("li", {}, h("strong", {}, "Aparelho novo precisa de autorização do master. "), "Pedido com código de conferência, confirmação por senha mestra e a chave do cofre cifrada só para aquele aparelho."),
+      h("li", {}, h("strong", {}, "Aparelho novo precisa de autorização do aparelho principal. "), "Pedido com código de conferência, confirmação por senha mestra e a chave do cofre cifrada só para aquele aparelho."),
       h("li", {}, h("strong", {}, "Sem chave mestra do fornecedor. "), "Por isso, se você perder a senha e o código de recuperação, ninguém recupera os dados.")),
     h("h2", {}, "Limites, ditos com clareza"),
     h("ul", {},

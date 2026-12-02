@@ -22,6 +22,9 @@ if (!v.ok) { console.error("Livro inválido:\n" + v.erros.join("\n")); process.e
 
 const AVISO = "Dados 100% fictícios (Hacklab Glina 2026). Valores monetários em unidades inteiras: 'u' = 1/10.000 de real; preço em centavos de dólar; câmbio em centésimos de real por dólar. Fonte da verdade: data/*.csv. Somente leitura.";
 const base = "api/v1/";
+// Endereço público do site. Todos os links da API são completos (com o prefixo /saldo-explicado/ do GitHub Pages), para
+// funcionarem para qualquer leitor, inclusive IAs, sem depender de onde o índice foi aberto. Para outro endereço: SITE_URL=... node scripts/build-api.mjs
+const SITE = (process.env.SITE_URL || "https://2m2jamorim-design.github.io/saldo-explicado").replace(/\/+$/, "");
 const meta = { aviso: AVISO, versao_api: "1" };
 
 emitir(base + "regras.json", { ...meta, ...regras });
@@ -53,19 +56,20 @@ for (const p of perfis) {
 const exemplos = [
   { nome: "cenario_a", valorBRL: 1020000, cambioRef: 500 },
   { nome: "cenario_b", valorBRL: 1020000, cambioRef: 550 },
-].map((e) => { const s = simular({ ...PARAMETROS_PADRAO, valorBRL: e.valorBRL, cambioRef: e.cambioRef }); return { nome: e.nome, entrada: { valor_centavos_brl: e.valorBRL, cambio_referencia_centesimos: e.cambioRef }, cotas: s.cotas, taxa_entrada_centavos: s.taxaEntrada, cambio_aplicado_centesimos: s.cambioAplicado, usd_centavos: s.usd, passos: s.passos }; });
+].map((e) => { const s = simular({ ...PARAMETROS_PADRAO, valorBRL: e.valorBRL, cambioRef: e.cambioRef }); return { nome: e.nome, entrada: { valor_centavos_brl: e.valorBRL, cambio_referencia_centesimos: e.cambioRef }, cotas: s.cotas, taxa_entrada_centavos: s.taxaEntrada, cambio_aplicado_centesimos: s.cambioAplicado, usd_centavos: s.usd,
+  para_onde_foi_o_valor_enviado_centavos: { cotas: s.valorCotasBRL, taxa_entrada: s.taxaEntrada, tarifa: s.tarifaBRL, sobra_nao_vira_cota: s.sobraBRL, total_enviado: e.valorBRL }, sobra_usd_centavos: s.sobraUsd, passos: s.passos }; });
 emitir(base + "simule.json", { ...meta, parametros: PARAMETROS_PADRAO, cenarios: exemplos });
 
 const recursos = ["regras", "perfis", "glossario", "dicionario", "cotacoes", "movimentos", "gabarito", "simule", ...perfis.map((p) => `extrato/${p.id}`)];
 emitir("api/index.json", {
-  ...meta, nome: "Saldo Explicado — API de leitura", openapi: "/api/v1/openapi.json", guia_para_ias: "/llms.txt",
-  recursos: [...recursos.map((r) => `/api/v1/${r}.json`), "/api/v1/movimentos.csv"],
+  ...meta, nome: "Saldo Explicado — API de leitura", site: SITE, openapi: `${SITE}/api/v1/openapi.json`, guia_para_ias: `${SITE}/llms.txt`,
+  recursos: [...recursos.map((r) => `${SITE}/api/v1/${r}.json`), `${SITE}/api/v1/movimentos.csv`],
   como_contribuir: "Esta API é somente leitura. Sugestões (de pessoas ou de IAs) entram por issue ou pull request no repositório, com a ferramenta usada declarada; o mantenedor revisa antes de qualquer mudança nos dados. Veja CONTRIBUTING.md.",
 });
 
 const caminho = (r) => ({ get: { summary: `Lê ${r}`, responses: { 200: { description: "JSON estático, somente leitura", content: { "application/json": {} } } } } });
 const paths = Object.fromEntries([...recursos.map((r) => [`/${r}.json`, caminho(r)]), ["/movimentos.csv", { get: { summary: "Livro-razão em CSV", responses: { 200: { description: "CSV" } } } }]]);
-emitir(base + "openapi.json", { openapi: "3.0.3", info: { title: "Saldo Explicado — API de leitura", version: "1.0.0", description: AVISO }, servers: [{ url: "/api/v1" }], paths });
+emitir(base + "openapi.json", { openapi: "3.0.3", info: { title: "Saldo Explicado — API de leitura", version: "1.0.0", description: AVISO }, servers: [{ url: `${SITE}/api/v1` }], paths });
 
 let divergentes = 0;
 for (const [p, c] of saidas) {

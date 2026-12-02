@@ -4,7 +4,8 @@
 import { h } from "./dom.js";
 import * as V from "./vault.js";
 import * as St from "./storage.js";
-import { lerCSV, lerMovimentos, validarLivro, calcularExtrato, exportarCSV, COLUNAS_MOVIMENTOS, decimalParaInteiro } from "./engine.js";
+import { persistir as persistirCore, gravarEstado } from "./persistencia.js";
+import { lerCSV, lerMovimentos, validarLivro, calcularExtrato, exportarCSV, COLUNAS_MOVIMENTOS, decimalParaInteiro, normalizarMovimentoImportado, normalizarNumero } from "./engine.js";
 
 const S = {
   carregado: false, estado: null, sessao: null, chaveAparelho: null, pendente: null,
@@ -20,6 +21,7 @@ export async function iniciarCofre(c) {
   S.estado = (await St.ler("estado")) || null;
   S.chaveAparelho = (await St.ler("chaveAparelho")) || null;
   S.pendente = (await St.ler("pendente")) || null;
+  S.semArmazenamento = !(await St.persistente());
   S.carregado = true;
 }
 
@@ -81,7 +83,7 @@ function acao(rotulo, fn, { classe = "botao", ocupadoTexto = "Aguarde…" } = {}
     S.ocupado = true; b.disabled = true; b.textContent = ocupadoTexto;
     try { await fn(); }
     catch (e) {
-      if (e instanceof V.ErroCofre) { if (e.estado) { S.estado = e.estado; await St.gravar("estado", S.estado); } dizer("erro", e.message); }
+      if (e instanceof V.ErroCofre) { if (e.estado) { S.estado = e.estado; await gravarEstado(S); } dizer("erro", e.message); }
       else { dizer("erro", "Algo deu errado: " + (e?.message || e)); }
     } finally {
       S.ocupado = false;
@@ -93,10 +95,7 @@ function acao(rotulo, fn, { classe = "botao", ocupadoTexto = "Aguarde…" } = {}
   });
   return b;
 }
-const persistir = async () => {
-  S.estado = await V.reconciliar(S.estado, S.sessao, await St.ler("estado"));
-  S.estado = await V.salvar(S.estado, S.sessao); await St.gravar("estado", S.estado);
-};
+const persistir = async () => { await persistirCore(S); };
 const aposAbrir = () => {
   S.ultimaAtividade = Date.now();
   carregarPrivado();
@@ -125,7 +124,6 @@ function normalizarData(t) {
   if (m) return `${m[3]}-${m[2].padStart(2, "0")}-${m[1].padStart(2, "0")}`;
   return /^\d{4}-\d{2}-\d{2}$/.test(x) ? x : null;
 }
-function normalizarNumero(t) { return String(t ?? "").trim().replace(/\s/g, "").replace(",", "."); }
 
 // ---------- auto-bloqueio ----------
 function armarAutoBloqueio() {
@@ -155,23 +153,32 @@ export function paginaCofre() {
   const topo = [h("h1", {}, "Meu cofre"), h("p", { class: "suave" }, "Seus movimentos ficam cifrados neste aparelho. Quem mantém este site não recebe nada, não tem chave e não consegue abrir. Veja a prova em ", h("a", { href: "#/privacidade" }, "Privacidade"), ".")];
   if (!S.carregado) return h("div", {}, topo, h("p", {}, "Carregando…"));
   if (!window.crypto?.subtle) return h("div", {}, topo, h("div", { class: "caixa-erro", role: "alert" }, "Este navegador não oferece criptografia segura (é preciso abrir por https). Por segurança, o cofre não funciona assim."));
-  if (S.sessao) return h("div", {}, topo, caixaMsg(), S.recuperacaoNova ? telaRecuperacao() : telaAberta());
-  if (S.estado) return h("div", {}, topo, caixaMsg(), telaBloqueada());
-  if (S.pendente) return h("div", {}, topo, caixaMsg(), telaAguardandoAutorizacao());
-  return h("div", {}, topo, caixaMsg(), telaInicial());
+  if (S.sessao) return h("div", {}, topo, avisoArmazenamento(), caixaMsg(), S.recuperacaoNova ? telaRecuperacao() : telaAberta());
+  if (S.estado) return h("div", {}, topo, avisoArmazenamento(), caixaMsg(), telaBloqueada());
+  if (S.pendente) return h("div", {}, topo, avisoArmazenamento(), caixaMsg(), telaAguardandoAutorizacao());
+  return h("div", {}, topo, avisoArmazenamento(), caixaMsg(), telaInicial());
+}
+
+function avisoArmazenamento() {
+  if (!(S.somenteMemoria || S.semArmazenamento)) return null;
+  return h("div", { class: "caixa-erro", role: "alert", id: "aviso-memoria" },
+    h("strong", {}, "Atenção: este navegador não está guardando o cofre. "),
+    "O armazenamento está bloqueado (modo privado ou sem espaço), então os dados ficam só na memória desta aba e somem ao fechá-la. Antes de fechar, copie o backup completo (cofre aberto → Segurança → Backup completo) ou saia do modo privado.");
 }
 
 // ----- sem cofre neste aparelho -----
 function telaInicial() {
   const modo = S.modo;
   const escolha = h("div", { class: "cartoes duplo" },
-    h("article", { class: "cartao" }, h("h3", {}, "Sou o usuário master"), h("p", { class: "suave" }, "Primeiro aparelho: crio o cofre, defino a senha mestra e recebo o código de recuperação."), h("button", { type: "button", class: "botao", onclick: () => { S.modo = "criar"; dizer(null); ctx.renderizar(); } }, "Criar meu cofre")),
-    h("article", { class: "cartao" }, h("h3", {}, "Este aparelho é novo"), h("p", { class: "suave" }, "O cofre já existe em outro aparelho. Este aparelho só entra quando o usuário master autorizar."), h("button", { type: "button", class: "botao claro", onclick: () => { S.modo = "novo"; dizer(null); ctx.renderizar(); } }, "Pedir autorização")),
-    h("article", { class: "cartao" }, h("h3", {}, "Tenho um convite"), h("p", { class: "suave" }, "O master me deu um texto de convite e um código de uso único."), h("button", { type: "button", class: "botao claro", onclick: () => { S.modo = "convite"; dizer(null); ctx.renderizar(); } }, "Usar convite")));
+    h("article", { class: "cartao" }, h("h3", {}, "Sou o usuário principal"), h("p", { class: "suave" }, "Primeiro aparelho: crio o cofre, defino a senha mestra e recebo o código de recuperação."), h("button", { type: "button", class: "botao", onclick: () => { S.modo = "criar"; dizer(null); ctx.renderizar(); } }, "Criar meu cofre")),
+    h("article", { class: "cartao" }, h("h3", {}, "Este aparelho é novo"), h("p", { class: "suave" }, "O cofre já existe em outro aparelho. Este aparelho só entra quando o usuário principal autorizar."), h("button", { type: "button", class: "botao claro", onclick: () => { S.modo = "novo"; dizer(null); ctx.renderizar(); } }, "Pedir autorização")),
+    h("article", { class: "cartao" }, h("h3", {}, "Tenho um convite"), h("p", { class: "suave" }, "O usuário principal me deu um texto de convite e um código de acesso."), h("button", { type: "button", class: "botao claro", onclick: () => { S.modo = "convite"; dizer(null); ctx.renderizar(); } }, "Usar convite")),
+    h("article", { class: "cartao" }, h("h3", {}, "Tenho um backup completo"), h("p", { class: "suave" }, "Apaguei este aparelho ou troquei de computador e guardei o backup completo do cofre."), h("button", { type: "button", class: "botao claro", onclick: () => { S.modo = "restaurar"; dizer(null); ctx.renderizar(); } }, "Restaurar backup")));
   const voltar = h("button", { type: "button", class: "botao claro", onclick: () => { S.modo = null; dizer(null); ctx.renderizar(); } }, "Voltar");
   if (modo === "criar") return h("div", {}, passoCriar(), voltar);
   if (modo === "novo") return h("div", {}, passoPedir(), voltar);
   if (modo === "convite") return h("div", {}, passoConvite(), voltar);
+  if (modo === "restaurar") return h("div", {}, passoRestaurar(), voltar);
   return escolha;
 }
 
@@ -187,15 +194,29 @@ function passoCriar() {
       if (senha !== val("c-senha2")) return dizer("erro", "As duas senhas não são iguais.");
       const r = await V.criarCofre({ senha, nomeAparelho: val("c-nome").trim() || "Este aparelho" });
       S.estado = r.estado; S.sessao = r.sessao; S.recuperacaoNova = r.codigoRecuperacao; S.visao = "resumo";
-      await St.gravar("estado", S.estado);
+      await gravarEstado(S);
       dizer(null); aposAbrir();
     }, { ocupadoTexto: "Criando (leva uns segundos)…" }));
+}
+
+function passoRestaurar() {
+  return h("section", { class: "passo" },
+    h("h2", {}, "Restaurar um backup completo"),
+    h("p", {}, "Cole o texto do backup completo (começa com BK1.). Ele continua cifrado: depois de restaurar, você abre o cofre com a senha mestra ou, se não lembrar dela, com o código de recuperação (opção “Esqueci a senha”)."),
+    areaTexto("bk-in", "Backup completo", { linhas: 4 }),
+    h("p", { class: "pequeno suave" }, "Atenção: o backup traz a chave do cofre do dia em que foi feito. Se depois dele você revogou um aparelho ou trocou a senha, use o backup mais recente."),
+    acao("Restaurar neste aparelho", async () => {
+      const novo = V.lerBackupCompleto(val("bk-in"));
+      S.estado = novo; S.modo = null;
+      await gravarEstado(S);
+      dizer("ok", "Backup restaurado. Abra o cofre com a senha mestra ou use “Esqueci a senha” com o código de recuperação.");
+    }, { ocupadoTexto: "Restaurando…" }));
 }
 
 function passoPedir() {
   return h("section", { class: "passo" },
     h("h2", {}, "Pedir autorização"),
-    h("ol", { class: "etapas" }, h("li", {}, "Aqui: dê um nome a este aparelho e gere o pedido."), h("li", {}, "No aparelho master: cole o pedido, confira o código e autorize."), h("li", {}, "Aqui: cole a autorização e crie o código deste aparelho.")),
+    h("ol", { class: "etapas" }, h("li", {}, "Aqui: dê um nome a este aparelho e gere o pedido."), h("li", {}, "No aparelho principal: cole o pedido, confira o código e autorize."), h("li", {}, "Aqui: cole a autorização e crie o código deste aparelho.")),
     campoTexto("p-nome", "Nome deste aparelho", { valor: "Meu celular" }),
     acao("Gerar pedido", async () => {
       const r = await V.criarPedido({ nomeAparelho: val("p-nome").trim() || "Aparelho novo" });
@@ -208,19 +229,19 @@ function passoPedir() {
 function telaAguardandoAutorizacao() {
   const p = S.pendente;
   return h("section", { class: "passo" },
-    h("h2", {}, "Aguardando o usuário master"),
-    h("p", {}, "Leve este pedido ao aparelho master (por mensagem, e-mail ou QR que você mesmo gerar). O pedido não é segredo: sozinho ele não abre nada."),
-    areaTexto("ped-texto", "Pedido (copie e leve ao master)", { somenteLeitura: true, valor: p.pedido, linhas: 4 }),
+    h("h2", {}, "Aguardando o usuário principal"),
+    h("p", {}, "Leve este pedido ao aparelho principal (por mensagem, e-mail ou QR que você mesmo gerar). O pedido não é segredo: sozinho ele não abre nada."),
+    areaTexto("ped-texto", "Pedido (copie e leve ao aparelho principal)", { somenteLeitura: true, valor: p.pedido, linhas: 4 }),
     h("div", { class: "acoes" }, botaoCopiar("ped-texto"), botaoBaixar(p.pedido, "pedido-aparelho.txt")),
-    h("div", { class: "conferencia" }, h("p", { class: "pequeno suave" }, "Código de conferência (o master deve ver o MESMO código):"), h("p", { class: "codigo-grande", "aria-label": "Código de conferência " + p.conferencia.split("").join(" ") }, p.conferencia)),
-    h("h3", {}, "Quando o master devolver a autorização"),
+    h("div", { class: "conferencia" }, h("p", { class: "pequeno suave" }, "Código de conferência (o aparelho principal deve mostrar o MESMO código):"), h("p", { class: "codigo-grande", "aria-label": "Código de conferência " + p.conferencia.split("").join(" ") }, p.conferencia)),
+    h("h3", {}, "Quando o aparelho principal devolver a autorização"),
     areaTexto("aut-texto", "Cole aqui a autorização", { linhas: 4 }),
     campoTexto("aut-cod", "Crie o código deste aparelho", { tipo: "password", autocomplete: "new-password", minimo: 8, dica: "Mínimo de 8 caracteres. Você vai digitar este código toda vez que abrir o cofre aqui." }),
     h("div", { class: "acoes" },
       acao("Ativar este aparelho", async () => {
         const r = await V.aceitarAutorizacao(S.pendente, val("aut-texto"), val("aut-cod"));
         S.estado = r.estado; S.sessao = r.sessao; S.chaveAparelho = r.chaveAparelho; S.pendente = null; S.visao = "resumo";
-        await St.gravar("estado", S.estado); await St.gravar("chaveAparelho", S.chaveAparelho); await St.apagar("pendente");
+        await gravarEstado(S); await St.gravar("chaveAparelho", S.chaveAparelho); await St.apagar("pendente");
         dizer("ok", "Aparelho ativado."); aposAbrir();
       }),
       h("button", { type: "button", class: "botao claro", onclick: async () => { await St.apagar("pendente"); S.pendente = null; dizer(null); ctx.renderizar(); } }, "Cancelar pedido")));
@@ -230,12 +251,12 @@ function passoConvite() {
   return h("section", { class: "passo" },
     h("h2", {}, "Usar um convite"),
     areaTexto("cv-texto", "Texto do convite", { linhas: 4 }),
-    campoTexto("cv-cod", "Código de uso único do convite", { dica: "O master mostra este código separado do texto. Não envie os dois pelo mesmo caminho." }),
+    campoTexto("cv-cod", "Código de acesso do convite", { dica: "O aparelho principal mostra este código separado do texto. Não envie os dois pelo mesmo caminho." }),
     campoTexto("cv-apar", "Crie o código deste aparelho", { tipo: "password", autocomplete: "new-password", minimo: 8, dica: "Mínimo de 8 caracteres." }),
     acao("Entrar com o convite", async () => {
       const r = await V.aceitarConvite(val("cv-texto"), val("cv-cod"), val("cv-apar"));
       S.estado = r.estado; S.sessao = r.sessao; S.chaveAparelho = r.chaveAparelho; S.visao = "resumo"; S.modo = null;
-      await St.gravar("estado", S.estado); await St.gravar("chaveAparelho", S.chaveAparelho);
+      await gravarEstado(S); await St.gravar("chaveAparelho", S.chaveAparelho);
       dizer("ok", "Aparelho ativado."); aposAbrir();
     }, { ocupadoTexto: "Abrindo (leva uns segundos)…" }));
 }
@@ -253,7 +274,7 @@ function telaBloqueada() {
         acao("Redefinir", async () => {
           const r = await V.redefinirComRecuperacao(e, val("r-cod"), val("r-nova"));
           S.estado = r.estado; S.sessao = r.sessao; S.recuperacaoNova = r.codigoRecuperacao; S.modo = null;
-          await St.gravar("estado", S.estado); dizer(null); aposAbrir();
+          await gravarEstado(S); dizer(null); aposAbrir();
         }, { ocupadoTexto: "Redefinindo…" }),
         h("button", { type: "button", class: "botao claro", onclick: () => { S.modo = null; dizer(null); ctx.renderizar(); } }, "Voltar")));
   }
@@ -265,11 +286,11 @@ function telaBloqueada() {
     h("div", { class: "acoes" },
       acao("Abrir cofre", async () => {
         const r = await V.desbloquear(S.estado, val("u-seg"), { tipo: ehMaster ? "master" : "aparelho", chaveAparelho: S.chaveAparelho });
-        S.estado = r.estado; S.sessao = r.sessao; await St.gravar("estado", S.estado); dizer(null); aposAbrir();
+        S.estado = r.estado; S.sessao = r.sessao; await gravarEstado(S); dizer(null); aposAbrir();
       }, { ocupadoTexto: "Abrindo…" }),
       ehMaster ? h("button", { type: "button", class: "botao claro", onclick: () => { S.modo = "recuperar"; dizer(null); ctx.renderizar(); } }, "Esqueci a senha") : null),
     h("details", {}, h("summary", {}, "Apagar este aparelho"),
-      h("p", {}, "Remove o cofre cifrado e as chaves deste aparelho. Se for o único aparelho e você não tiver o código de recuperação, os dados se perdem."),
+      h("p", {}, "Remove o cofre cifrado e as chaves deste aparelho. Se for o único aparelho, só dá para recuperar com o backup completo e a senha mestra (ou o código de recuperação). O código de recuperação sozinho, sem o backup, não restaura nada."),
       acao("Apagar tudo deste aparelho", async () => { await St.apagarTudo(); S.estado = null; S.chaveAparelho = null; S.pendente = null; S.modo = null; dizer("ok", "Este aparelho foi apagado."); }, { classe: "botao perigo" })));
 }
 
@@ -279,6 +300,7 @@ function telaRecuperacao() {
     h("p", {}, "Este código aparece só agora. Ele abre o cofre se você esquecer a senha. Anote no papel e guarde longe do computador. Não tire foto, não mande por mensagem."),
     h("p", { class: "codigo-grande", id: "cod-rec" }, S.recuperacaoNova),
     h("p", { class: "pequeno suave" }, "Se você perder a senha E este código, ninguém recupera seus dados: o fornecedor do sistema não tem chave nenhuma."),
+    h("p", { class: "aviso" }, h("strong", {}, "O código sozinho não basta. "), "Se este aparelho for apagado, o código precisa de uma cópia do cofre para abrir. Em seguida, vá em Segurança → Backup completo e guarde o backup em outro lugar (outro aparelho, nuvem pessoal ou pen drive). Refaça o backup depois de trocar senha ou revogar um aparelho."),
     h("label", { class: "confirma" }, h("input", { type: "checkbox", id: "anotei" }), " Anotei o código em lugar seguro"),
     h("button", { type: "button", class: "botao", onclick: () => { if (!document.getElementById("anotei").checked) return dizer("erro", "Marque a caixa depois de anotar o código."), ctx.renderizar(); S.recuperacaoNova = null; dizer(null); ctx.renderizar(); } }, "Continuar"));
 }
@@ -291,7 +313,7 @@ function telaAberta() {
   const nav = h("nav", { class: "abas", "aria-label": "Seções do cofre" }, lista.map(([k, nome]) =>
     h("button", { type: "button", "aria-current": S.visao === k ? "true" : null, class: "aba", onclick: () => { S.visao = k; dizer(null); ctx.renderizar(); } }, nome)));
   const vistas = { resumo: vResumo, movimentos: vMovimentos, aparelhos: vAparelhos, sincronizar: vSincronizar, seguranca: vSeguranca, historico: vHistorico };
-  return h("div", {}, h("div", { class: "faixa-cofre" }, h("span", {}, `Cofre aberto neste aparelho como ${ehMaster ? "master" : "aparelho autorizado"}.`),
+  return h("div", {}, h("div", { class: "faixa-cofre" }, h("span", {}, `Cofre aberto neste aparelho como ${ehMaster ? "aparelho principal" : "aparelho autorizado"}.`),
     h("button", { type: "button", class: "botao claro", onclick: () => bloquearAgora() }, "Bloquear agora")), nav, (vistas[S.visao] || vResumo)());
 }
 
@@ -313,7 +335,7 @@ function vMovimentos() {
   const d = S.sessao.dados;
   const importar = h("section", { class: "passo" },
     h("h2", {}, "Importar movimentos (CSV)"),
-    h("p", { class: "suave" }, "Cole o conteúdo do arquivo ou escolha o arquivo. Ele é lido aqui e cifrado; não é enviado a lugar nenhum. As colunas são as mesmas do exemplo abaixo (a coluna perfil pode ter qualquer valor)."),
+    h("p", { class: "suave" }, "Cole o conteúdo do arquivo ou escolha o arquivo (vírgula ou ponto e vírgula, como o Excel grava; datas como 15/06/2025 e números como 10,08 também servem). Ele é lido aqui e cifrado; não é enviado a lugar nenhum. As colunas são as mesmas do exemplo abaixo (a coluna perfil pode ter qualquer valor)."),
     areaTexto("imp-csv", "Conteúdo do CSV", { linhas: 6 }),
     h("div", { class: "campo" }, h("label", { for: "imp-arq" }, "…ou escolha o arquivo"), h("input", { id: "imp-arq", type: "file", accept: ".csv,text/csv,text/plain", onchange: async (ev) => { const f = ev.target.files[0]; if (f && f.size < 500000) document.getElementById("imp-csv").value = await f.text(); } })),
     h("details", {}, h("summary", {}, "Ver um exemplo de formato"), h("pre", { class: "codigo" }, MODELO_CSV)),
@@ -321,7 +343,7 @@ function vMovimentos() {
       const rows = lerCSV(val("imp-csv"));
       if (!rows.length) return dizer("erro", "Não encontrei linhas. Confira se a primeira linha tem os nomes das colunas.");
       if (COLUNAS_MOVIMENTOS.some((c) => !(c in rows[0]))) return dizer("erro", "Faltam colunas. Esperado: " + COLUNAS_MOVIMENTOS.join(", ") + ".");
-      const novos = rows.map((r) => Object.fromEntries(COLUNAS_MOVIMENTOS.map((c) => [c, String(r[c] ?? "").trim()]))).map((r) => ({ ...r, perfil: "meu" }));
+      const novos = rows.map(normalizarMovimentoImportado);
       const existentes = new Set(d.ledger.map((x) => x.id));
       const aAdicionar = novos.filter((r) => !existentes.has(r.id));
       const tudo = [...d.ledger, ...aAdicionar];
@@ -369,14 +391,14 @@ function V_registrar(evento, detalhe) { V.registrar(S.sessao, evento, detalhe); 
 function vAparelhos() {
   const d = S.sessao.dados;
   const itens = h("ul", { class: "aparelhos" }, d.aparelhos.map((a) => h("li", { class: "aparelho " + a.status },
-    h("div", {}, h("strong", {}, a.nome), " ", h("span", { class: "etiqueta" }, a.papel === "master" ? "master" : nomeStatus[a.status]), h("div", { class: "pequeno suave" }, `desde ${quando(a.criadoEm)}${a.expiraEm ? ` · convite vale até ${quando(a.expiraEm)}` : ""}${a.id === S.sessao.aparelhoId ? " · este aparelho" : ""}`)),
+    h("div", {}, h("strong", {}, a.nome), " ", h("span", { class: "etiqueta" }, a.papel === "master" ? "principal" : nomeStatus[a.status]), h("div", { class: "pequeno suave" }, `desde ${quando(a.criadoEm)}${a.expiraEm ? ` · convite vale até ${quando(a.expiraEm)}` : ""}${a.id === S.sessao.aparelhoId ? " · este aparelho" : ""}`)),
     a.papel !== "master" && a.status !== "revogado" ? h("details", {}, h("summary", {}, "Revogar"),
       h("p", { class: "pequeno" }, "Revogar troca a chave do cofre: este aparelho perde o acesso ao que for gravado daqui para frente. Ele continua com a cópia que já tinha. Os outros aparelhos precisarão ser autorizados de novo, e você receberá um novo código de recuperação."),
       campoTexto("rv-" + a.id, "Senha mestra", { tipo: "password", autocomplete: "current-password" }),
       acao("Revogar este aparelho", async () => {
         if (!(await V.reautenticar(S.estado, val("rv-" + a.id)))) return dizer("erro", "Senha mestra incorreta.");
         const r = await V.revogarAparelho(S.estado, S.sessao, a.id);
-        S.estado = r.estado; S.recuperacaoNova = r.codigoRecuperacao; await St.gravar("estado", S.estado); dizer("ok", "Aparelho revogado e chave do cofre trocada.");
+        S.estado = r.estado; S.recuperacaoNova = r.codigoRecuperacao; await gravarEstado(S); dizer("ok", "Aparelho revogado e chave do cofre trocada.");
       }, { classe: "botao perigo", ocupadoTexto: "Revogando…" })) : null)));
   const autorizar = h("section", { class: "passo" }, h("h2", {}, "Autorizar um aparelho novo"),
     h("ol", { class: "etapas" }, h("li", {}, "No aparelho novo, escolha “Pedir autorização” e copie o pedido."), h("li", {}, "Cole o pedido aqui e confira se o código de conferência é igual nos dois aparelhos."), h("li", {}, "Digite a senha mestra e autorize; copie a autorização para o aparelho novo.")),
@@ -387,20 +409,20 @@ function vAparelhos() {
       acao("Os códigos são iguais: autorizar", async () => {
         if (!(await V.reautenticar(S.estado, val("ap-senha")))) return dizer("erro", "Senha mestra incorreta.");
         const r = await V.aprovarPedido(S.estado, S.sessao, S.leitura.texto);
-        S.estado = r.estado; await St.gravar("estado", S.estado); S.ultimaAutorizacao = r.autorizacao; S.leitura = null; dizer("ok", `Aparelho “${r.aparelho.nome}” autorizado. Copie a autorização abaixo para ele.`);
+        S.estado = r.estado; await gravarEstado(S); S.ultimaAutorizacao = r.autorizacao; S.leitura = null; dizer("ok", `Aparelho “${r.aparelho.nome}” autorizado. Copie a autorização abaixo para ele.`);
       }, { ocupadoTexto: "Autorizando…" })) : null,
     S.ultimaAutorizacao ? h("div", {}, areaTexto("ap-aut", "Autorização (leve ao aparelho novo)", { somenteLeitura: true, valor: S.ultimaAutorizacao, linhas: 4 }), h("div", { class: "acoes" }, botaoCopiar("ap-aut"), botaoBaixar(S.ultimaAutorizacao, "autorizacao.txt"))) : null);
-  const convite = h("section", { class: "passo" }, h("h2", {}, "Ou criar um convite com código de uso único"),
-    h("p", { class: "suave" }, "Para preparar um aparelho com antecedência. Envie o texto do convite e o código por caminhos diferentes. Atenção: sem servidor, a validade só é conferida pelo próprio aparelho do convidado."),
+  const convite = h("section", { class: "passo" }, h("h2", {}, "Ou criar um convite com código de acesso temporário"),
+    h("p", { class: "suave" }, "Para preparar um aparelho com antecedência. Envie o texto do convite e o código por caminhos diferentes. Atenção: sem servidor, nada impede que o mesmo convite e código sejam usados em mais de um aparelho enquanto estiverem válidos, e a validade só é conferida pelo aparelho de quem usa. Entregue só a quem você confia e revogue qualquer aparelho que não reconhecer."),
     campoTexto("cv-nome", "Nome do aparelho convidado", { valor: "Tablet" }),
     h("div", { class: "campo" }, h("label", { for: "cv-min" }, "Validade"), h("select", { id: "cv-min" }, [[10, "10 minutos"], [60, "1 hora"], [1440, "1 dia"]].map(([v, t]) => h("option", { value: v }, t)))),
     campoTexto("cv-senha", "Senha mestra (confirmação)", { tipo: "password", autocomplete: "current-password" }),
     acao("Criar convite", async () => {
       if (!(await V.reautenticar(S.estado, val("cv-senha")))) return dizer("erro", "Senha mestra incorreta.");
       const r = await V.criarConvite(S.estado, S.sessao, { nomeAparelho: val("cv-nome").trim() || "Aparelho convidado", validadeMin: Number(val("cv-min")) });
-      S.estado = r.estado; await St.gravar("estado", S.estado); S.ultimoConvite = { texto: r.convite, codigo: r.codigo }; dizer("ok", "Convite criado.");
+      S.estado = r.estado; await gravarEstado(S); S.ultimoConvite = { texto: r.convite, codigo: r.codigo }; dizer("ok", "Convite criado.");
     }, { ocupadoTexto: "Criando…" }),
-    S.ultimoConvite ? h("div", {}, areaTexto("cv-out", "Texto do convite", { somenteLeitura: true, valor: S.ultimoConvite.texto, linhas: 4 }), h("div", { class: "acoes" }, botaoCopiar("cv-out")), h("p", { class: "pequeno suave" }, "Código de uso único (envie por outro caminho):"), h("p", { class: "codigo-grande" }, S.ultimoConvite.codigo)) : null);
+    S.ultimoConvite ? h("div", {}, areaTexto("cv-out", "Texto do convite", { somenteLeitura: true, valor: S.ultimoConvite.texto, linhas: 4 }), h("div", { class: "acoes" }, botaoCopiar("cv-out")), h("p", { class: "pequeno suave" }, "Código de acesso (envie por outro caminho):"), h("p", { class: "codigo-grande" }, S.ultimoConvite.codigo)) : null);
   return h("div", {}, h("section", { class: "passo" }, h("h2", {}, "Aparelhos deste cofre"), itens), autorizar, convite);
 }
 
@@ -412,7 +434,19 @@ function vSincronizar() {
     h("div", { class: "acoes" }, botaoCopiar("sn-out"), botaoBaixar(txt, "cofre-cifrado.txt"))),
     h("section", { class: "passo" }, h("h2", {}, "Trazer dados de outro aparelho"),
       areaTexto("sn-in", "Cole o arquivo cifrado do outro aparelho", { linhas: 4 }),
-      acao("Mesclar com este aparelho", async () => { await V.importarSnapshot(S.estado, S.sessao, val("sn-in")).then(async (novo) => { S.estado = novo; await St.gravar("estado", S.estado); }); carregarPrivado(); dizer("ok", "Dados mesclados. Movimentos iguais não são duplicados."); })));
+      acao("Mesclar com este aparelho", async () => { await V.importarSnapshot(S.estado, S.sessao, val("sn-in")).then(async (novo) => { S.estado = novo; await gravarEstado(S); }); carregarPrivado(); dizer("ok", "Dados mesclados. Movimentos iguais não são duplicados."); })));
+}
+
+function secaoBackup() {
+  const txt = V.exportarBackupCompleto(S.estado);
+  return h("section", { class: "passo" }, h("h2", {}, "Backup completo"),
+    h("p", { class: "suave" }, "É a cópia que permite restaurar o cofre se este aparelho for apagado ou perdido. Sem ela, o código de recuperação sozinho não restaura nada. Guarde o texto em outro lugar (outro aparelho, nuvem pessoal ou pen drive)."),
+    areaTexto("bk-out", "Backup completo (cifrado)", { somenteLeitura: true, valor: txt, linhas: 4 }),
+    h("div", { class: "acoes" }, botaoCopiar("bk-out"), botaoBaixar(txt, "cofre-backup-completo.txt")),
+    h("ul", { class: "pequeno suave" },
+      h("li", {}, "Ele continua cifrado, mas quem o tiver pode tentar adivinhar a senha mestra no computador dele. Por isso a senha precisa ser longa e só sua."),
+      h("li", {}, "Refaça o backup depois de trocar a senha, revogar um aparelho ou adicionar muitos movimentos. Um backup antigo traz a chave e os dados daquele dia."),
+      h("li", {}, "Para restaurar: aparelho limpo → Meu cofre → “Tenho um backup completo”.")));
 }
 
 function vSeguranca() {
@@ -426,10 +460,12 @@ function vSeguranca() {
       campoTexto("tp-nova", "Senha mestra nova", { tipo: "password", autocomplete: "new-password", minimo: 15 }),
       acao("Trocar senha", async () => {
         if (!(await V.reautenticar(S.estado, val("tp-atual")))) return dizer("erro", "Senha atual incorreta.");
-        S.estado = await V.trocarSenha(S.estado, S.sessao, val("tp-nova")); await St.gravar("estado", S.estado); dizer("ok", "Senha trocada.");
+        S.estado = await V.trocarSenha(S.estado, S.sessao, val("tp-nova")); await gravarEstado(S); dizer("ok", "Senha trocada.");
       }, { ocupadoTexto: "Trocando…" })) : null,
+    ehMaster ? secaoBackup() : h("section", { class: "passo" }, h("h2", {}, "Backup completo"),
+      h("p", { class: "suave" }, "Este aparelho é autorizado, então não gera backup completo. Se ele for apagado, peça uma nova autorização ao usuário principal. Os seus movimentos continuam guardados no aparelho principal.")),
     h("section", { class: "passo" }, h("h2", {}, "Apagar este aparelho"),
-      h("p", { class: "suave" }, "Remove o cofre cifrado e as chaves daqui. Outros aparelhos não são afetados."),
+      h("p", { class: "suave" }, "Remove o cofre cifrado e as chaves daqui. Outros aparelhos não são afetados. Sem backup completo ou outro aparelho autorizado, não dá para recuperar."),
       acao("Apagar tudo deste aparelho", async () => { bloquearAgora(); await St.apagarTudo(); S.estado = null; S.chaveAparelho = null; S.pendente = null; S.modo = null; dizer("ok", "Este aparelho foi apagado."); }, { classe: "botao perigo" })));
 }
 

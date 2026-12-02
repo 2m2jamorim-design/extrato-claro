@@ -1,7 +1,7 @@
 {
   "aviso": "Todos os dados e regras deste projeto são fictícios, criados para o Hacklab Glina 2026. Nada aqui é recomendação de investimento.",
   "versao_api": "1",
-  "versao": "2",
+  "versao": "3",
   "regras": [
     {
       "id": "TAX-1.1",
@@ -40,7 +40,7 @@
     {
       "id": "REG-7.2",
       "titulo": "Carência",
-      "texto": "Cotas só podem ser resgatadas 30 dias depois da compra.",
+      "texto": "Cotas só podem ser resgatadas 30 dias depois da compra. A contagem usa a data da compra de cada lote e vale também quando o resgate acontece em outro mês. A posição de abertura não tem carência.",
       "parametro": {
         "carenciaDias": 30
       }
@@ -58,7 +58,7 @@
     {
       "id": "SIM-2",
       "titulo": "Cotas inteiras",
-      "texto": "Só se compram cotas inteiras."
+      "texto": "Só se compram cotas inteiras. A sobra (o que não completa uma cota) não vira cota e não é custo: ela aparece separada, como dinheiro que ficou de fora das cotas."
     }
   ]
 }

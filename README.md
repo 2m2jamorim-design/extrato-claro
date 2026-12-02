@@ -30,9 +30,13 @@ npm run api            # regenera /api/v1 a partir de data/
 Tudo está em `/api/index.json` (somente leitura, sem chave). Guia para assistentes de IA em `llms.txt`. Contribuições (de pessoas ou IAs) entram por issue ou pull request, com a ferramenta declarada, e são revisadas antes de qualquer mudança nos dados. Veja `CONTRIBUTING.md`.
 
 ## Segurança e privacidade
-**Meu cofre:** movimentos privados cifrados no aparelho; aparelho novo só entra com autorização do usuário master (código de conferência + senha mestra) ou convite de uso único; o proprietário do sistema não vê nada privado. Veja [docs/SEGURANCA.md](docs/SEGURANCA.md) e a página `#/privacidade`. Teste de dois aparelhos: `python3 tests/e2e_cofre.py` (com `npm run serve` ligado).
+**Meu cofre:** movimentos privados cifrados no aparelho; aparelho novo só entra com autorização do aparelho principal (código de conferência + senha mestra) ou com um código de acesso temporário (sem servidor, não dá para garantir uso único nem validade rígida); o proprietário do sistema não vê nada privado. Veja [docs/SEGURANCA.md](docs/SEGURANCA.md) e a página `#/privacidade`. Testes no navegador (com `npm run serve` ligado): `python3 tests/e2e_cofre.py` (dois contextos de navegador isolados, um deles com tamanho de celular — não substitui um teste em celular de verdade), `tests/e2e_leigo.py`, `tests/ui_check.py` e `tests/e2e_auditoria.py`. **Backup completo:** em Segurança, o aparelho principal gera um texto `BK1.` que, junto com a senha ou o código de recuperação, restaura o cofre num aparelho vazio; o código de recuperação sozinho não basta.
 
 Site estático: sem login, sem banco, sem cookies, sem rastreadores, sem dados pessoais. Política de conteúdo (CSP) restritiva. Veja `SECURITY.md`. Nenhum sistema é "100% seguro": esta demonstração reduz o risco por não guardar dado de ninguém.
+
+## Roteiro (ideias futuras, fora do que foi entregue)
+- **Comunidade segura / "Entender este termo":** glossário contextual e um canal de dúvidas moderado. Ficou de fora da entrega de propósito: aumentaria a superfície de ataque e exigiria moderação, e o desafio pede um extrato claro, não uma comunidade.
+- Argon2id no lugar de PBKDF2, passkeys, backup automático para a nuvem do próprio usuário (cifrado).
 
 ## Uso de IA
 Construído com apoio de inteligência artificial. Veja `AI_USE.md`.

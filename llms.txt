@@ -3,13 +3,13 @@
 > Demonstração (Hacklab Glina 2026, Desafio 3) de um extrato de investimento internacional que qualquer pessoa entende. Todos os dados são FICTÍCIOS. Nada aqui é recomendação de investimento.
 
 ## Como ler os dados (somente leitura, sem chave)
-- Índice: /api/index.json
-- Especificação: /api/v1/openapi.json
-- Regras: /api/v1/regras.json · Glossário: /api/v1/glossario.json · Dicionário de colunas: /api/v1/dicionario.json
-- Cotações: /api/v1/cotacoes.json · Movimentos: /api/v1/movimentos.json (ou .csv)
-- Extratos prontos por perfil: /api/v1/extrato/ana.json, bruno.json, carla.json
-- Simulador (cenários A e B): /api/v1/simule.json
-- Gabarito independente usado nos testes: /api/v1/gabarito.json
+- Índice: https://2m2jamorim-design.github.io/saldo-explicado/api/index.json
+- Especificação: https://2m2jamorim-design.github.io/saldo-explicado/api/v1/openapi.json
+- Regras: https://2m2jamorim-design.github.io/saldo-explicado/api/v1/regras.json · Glossário: https://2m2jamorim-design.github.io/saldo-explicado/api/v1/glossario.json · Dicionário de colunas: https://2m2jamorim-design.github.io/saldo-explicado/api/v1/dicionario.json
+- Cotações: https://2m2jamorim-design.github.io/saldo-explicado/api/v1/cotacoes.json · Movimentos: https://2m2jamorim-design.github.io/saldo-explicado/api/v1/movimentos.json (ou .csv)
+- Extratos prontos por perfil: https://2m2jamorim-design.github.io/saldo-explicado/api/v1/extrato/ana.json, bruno.json, carla.json
+- Simulador (cenários A e B): https://2m2jamorim-design.github.io/saldo-explicado/api/v1/simule.json
+- Gabarito independente usado nos testes: https://2m2jamorim-design.github.io/saldo-explicado/api/v1/gabarito.json
 
 ## Unidades (importante)
 - "u" = 1/10.000 de real (R$ 1,00 = 10000 u). Preço da cota em centavos de dólar. Câmbio em centésimos de real por dólar.

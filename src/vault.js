@@ -11,9 +11,9 @@
 //   pinEnv    = em aparelhos autorizados: VK cifrada pelo código do aparelho + por uma chave do próprio navegador.
 // Autorização de aparelho novo (sem servidor):
 //   1) o aparelho novo gera um par ECDH P-256 e mostra um "pedido" + código de conferência (60 bits);
-//   2) o aparelho master confere o código com a pessoa, pede a senha mestra de novo e devolve uma "autorização"
+//   2) o aparelho principal confere o código com a pessoa, pede a senha mestra de novo e devolve uma "autorização"
 //      com a VK cifrada para a chave pública daquele aparelho (ECDH efêmero + HKDF + AES-GCM);
-//   3) alternativa: "convite" com código de uso único (80 bits) para o master preparar com antecedência.
+//   3) alternativa: "convite" com código de acesso temporário (80 bits) para o aparelho principal preparar com antecedência.
 // Limites ditos com clareza: sem servidor não dá para impor validade nem uso único; revogar = girar a chave.
 // Mais em docs/SEGURANCA.md.
 
@@ -100,7 +100,7 @@ async function decifrar(chave, env, aad, codigoErro = "falha_decifrar") {
   try {
     return new Uint8Array(await S.decrypt({ name: "AES-GCM", iv: deB64(env.iv), additionalData: te.encode(aad) }, chave, deB64(env.ct)));
   } catch {
-    if (codigoErro === "dados_ilegiveis") throw new ErroCofre(codigoErro, "Não consegui ler estes dados com a chave deste aparelho. Provavelmente foram gravados depois de uma revogação (a chave do cofre foi trocada) ou pertencem a outro cofre. Neste aparelho, use Segurança → Apagar este aparelho e peça uma nova autorização ao usuário master.");
+    if (codigoErro === "dados_ilegiveis") throw new ErroCofre(codigoErro, "Não consegui ler estes dados com a chave deste aparelho. Provavelmente foram gravados depois de uma revogação (a chave do cofre foi trocada) ou pertencem a outro cofre. Neste aparelho, use Segurança → Apagar este aparelho e peça uma nova autorização ao usuário principal.");
     throw new ErroCofre(codigoErro, "Senha ou código incorreto, ou os dados foram alterados.");
   }
 }
@@ -186,11 +186,11 @@ export async function desbloquear(estado, segredo, { tipo = "master", chaveApare
       const interno = JSON.parse(td.decode(await decifrar(kp, estado.pinEnv, `v1:${estado.vaultId}:vk:aparelho`)));
       vkRaw = await decifrar(chaveAparelho, interno, `v1:${estado.vaultId}:vk:navegador`);
     } else if (tipo === "recuperacao") {
-      if (!estado.recEnv) throw new ErroCofre("tipo", "Só o aparelho master tem código de recuperação.");
+      if (!estado.recEnv) throw new ErroCofre("tipo", "Só o aparelho principal tem código de recuperação.");
       kek = await derivarKek(normalizarCodigo(segredo), deB64(estado.recEnv.salt), estado.recEnv.iter);
       vkRaw = await decifrar(kek, estado.recEnv, `v1:${estado.vaultId}:vk:rec`);
     } else {
-      if (!estado.masterEnv) throw new ErroCofre("tipo", "Este aparelho não é master.");
+      if (!estado.masterEnv) throw new ErroCofre("tipo", "Este aparelho não é o principal.");
       kek = await derivarKek(segredo, deB64(estado.masterEnv.salt), estado.masterEnv.iter);
       vkRaw = await decifrar(kek, estado.masterEnv, `v1:${estado.vaultId}:vk:master`);
     }
@@ -201,7 +201,7 @@ export async function desbloquear(estado, segredo, { tipo = "master", chaveApare
   const vk = await importarVK(vkRaw, estado.papel === "master");
   let dados;
   try { dados = await abrirDados(vk, estado.vaultId, estado.dados); }
-  catch { throw new ErroCofre("acesso_encerrado", "O acesso deste aparelho foi encerrado ou os dados foram alterados. Peça uma nova autorização ao usuário master.", { estado: semFalhas(estado) }); }
+  catch { throw new ErroCofre("acesso_encerrado", "O acesso deste aparelho foi encerrado ou os dados foram alterados. Peça uma nova autorização ao usuário principal.", { estado: semFalhas(estado) }); }
   const sessao = { vk, vaultId: estado.vaultId, aparelhoId: estado.aparelhoId, papel: estado.papel, dados, rev: estado.dados.rev, kek: estado.papel === "master" && tipo === "master" ? kek : undefined };
   return { sessao, estado: semFalhas(estado) };
 }
@@ -213,7 +213,7 @@ export async function reautenticar(estado, senha) {
   catch { return false; }
 }
 
-// ---------- pareamento por pedido e aprovação do master ----------
+// ---------- pareamento por pedido e aprovação do aparelho principal ----------
 /** Código de conferência: 60 bits do hash da chave pública + nonce, em 12 caracteres. Compare nos dois aparelhos. */
 export async function codigoConferencia(pubRaw, nonce) {
   const h = new Uint8Array(await S.digest("SHA-256", concat(te.encode("saldo-explicado/conf/v1"), pubRaw, nonce)));
@@ -234,10 +234,12 @@ export async function criarPedido({ nomeAparelho = "Aparelho novo" }) {
 /** No aparelho MASTER: lê o pedido e mostra nome + código de conferência, sem autorizar ainda. */
 export async function lerPedido(pedidoTexto) {
   const r = decodificar("EC1", pedidoTexto);
-  if (r.v !== 1 || !r.id || !r.pub || !r.nonce) throw new ErroCofre("formato", "Pedido inválido.");
-  const pub = deB64(r.pub), nonce = deB64(r.nonce);
+  if (!r || r.v !== 1 || typeof r.id !== "string" || !/^[0-9a-f]{12}$/.test(r.id) || typeof r.pub !== "string" || typeof r.nonce !== "string") throw new ErroCofre("formato", "Pedido inválido.");
+  let pub, nonce;
+  try { pub = deB64(r.pub); nonce = deB64(r.nonce); } catch { throw new ErroCofre("formato", "Pedido inválido."); }
   if (pub.length !== 65 || nonce.length !== 16) throw new ErroCofre("formato", "Pedido inválido.");
-  return { id: String(r.id), nome: String(r.nome ?? "Aparelho").slice(0, 40), conferencia: await codigoConferencia(pub, nonce), pub, nonce };
+  const nome = String(r.nome ?? "").replace(/[\u0000-\u001f\u007f<>]/g, "").trim().slice(0, 40) || "Aparelho";
+  return { id: r.id, nome, conferencia: await codigoConferencia(pub, nonce), pub, nonce };
 }
 
 async function chaveDeAutorizacao(privada, publicaRaw, nonce, vaultId, idPedido) {
@@ -249,7 +251,7 @@ async function chaveDeAutorizacao(privada, publicaRaw, nonce, vaultId, idPedido)
 
 /** No aparelho MASTER, depois de a pessoa conferir o código e digitar a senha de novo. */
 export async function aprovarPedido(estado, sessao, pedidoTexto, { agora = new Date().toISOString() } = {}) {
-  if (sessao.papel !== "master") throw new ErroCofre("permissao", "Só o aparelho master autoriza novos aparelhos.");
+  if (sessao.papel !== "master") throw new ErroCofre("permissao", "Só o aparelho principal autoriza novos aparelhos.");
   const r = await lerPedido(pedidoTexto);
   if (sessao.dados.aparelhos.some((a) => a.id === r.id)) throw new ErroCofre("repetido", "Este pedido já foi usado.");
   sessao.dados.aparelhos.push({ id: r.id, nome: r.nome, papel: "aparelho", status: "ativo", criadoEm: agora });
@@ -280,7 +282,7 @@ async function criarEstadoDeAparelho({ vkRaw, vaultId, aparelhoId, dadosEnv, cod
   return { estado, sessao, chaveAparelho: chave };
 }
 
-/** No aparelho NOVO: usa a autorização recebida do master e define o código deste aparelho. */
+/** No aparelho NOVO: usa a autorização recebida do aparelho principal e define o código deste aparelho. */
 export async function aceitarAutorizacao(pendente, autorizacaoTexto, codigoAparelho, { chaveAparelho, iter = KDF_ITER, agora = new Date().toISOString() } = {}) {
   const a = decodificar("AU1", autorizacaoTexto);
   if (a.v !== 1 || a.id !== pendente.id) throw new ErroCofre("outro_pedido", "Esta autorização é de outro pedido. Gere um pedido novo neste aparelho e peça de novo.");
@@ -300,9 +302,9 @@ export async function aceitarAutorizacao(pendente, autorizacaoTexto, codigoApare
   return criarEstadoDeAparelho({ vkRaw: deB64(carga.vk), vaultId: carga.vaultId, aparelhoId: pendente.id, dadosEnv: carga.dados, codigoAparelho, chaveAparelho, iter, agora });
 }
 
-// ---------- convite com código de uso único (preparado antes pelo master) ----------
+// ---------- convite com código de acesso temporário (preparado antes pelo aparelho principal) ----------
 export async function criarConvite(estado, sessao, { nomeAparelho = "Aparelho convidado", validadeMin = 15, iter = KDF_ITER, agoraMs = Date.now() } = {}) {
-  if (sessao.papel !== "master") throw new ErroCofre("permissao", "Só o aparelho master cria convites.");
+  if (sessao.papel !== "master") throw new ErroCofre("permissao", "Só o aparelho principal cria convites.");
   iter = limitarIter(iter);
   const id = hex(rand(6)), exp = agoraMs + Math.max(1, validadeMin) * 60000, nome = String(nomeAparelho).slice(0, 40);
   const agora = new Date(agoraMs).toISOString();
@@ -321,7 +323,7 @@ export async function criarConvite(estado, sessao, { nomeAparelho = "Aparelho co
 export async function aceitarConvite(conviteTexto, codigo, codigoAparelho, { chaveAparelho, iter = KDF_ITER, agoraMs = Date.now() } = {}) {
   const c = decodificar("CV1", conviteTexto);
   if (c.v !== 1 || !c.id || !c.salt) throw new ErroCofre("formato", "Convite inválido.");
-  if (agoraMs > Number(c.exp)) throw new ErroCofre("convite_expirado", "Este convite expirou. Peça um novo ao usuário master.");
+  if (agoraMs > Number(c.exp)) throw new ErroCofre("convite_expirado", "Este convite expirou. Peça um novo ao usuário principal.");
   let carga;
   try {
     const kek = await derivarKek(normalizarCodigo(codigo), deB64(c.salt), limitarIter(c.iter));
@@ -332,7 +334,7 @@ export async function aceitarConvite(conviteTexto, codigo, codigoAparelho, { cha
 
 // ---------- senha, recuperação e revogação ----------
 export async function trocarSenha(estado, sessao, senhaNova, { iter = KDF_ITER } = {}) {
-  if (sessao.papel !== "master") throw new ErroCofre("permissao", "Só o aparelho master troca a senha.");
+  if (sessao.papel !== "master") throw new ErroCofre("permissao", "Só o aparelho principal troca a senha.");
   const v = validarSenha(senhaNova);
   if (!v.ok) throw new ErroCofre("senha_fraca", v.motivos.join(" "));
   iter = limitarIter(iter);
@@ -372,9 +374,9 @@ export async function redefinirComRecuperacao(estado, codigoRecuperacao, senhaNo
  * tinha continua com ele: não há como apagar à distância). Os demais aparelhos precisam ser autorizados de novo.
  */
 export async function revogarAparelho(estado, sessao, aparelhoId, { iter = KDF_ITER } = {}) {
-  if (sessao.papel !== "master") throw new ErroCofre("permissao", "Só o aparelho master revoga aparelhos.");
+  if (sessao.papel !== "master") throw new ErroCofre("permissao", "Só o aparelho principal revoga aparelhos.");
   if (!sessao.kek) throw new ErroCofre("reautenticar", "Entre com a senha mestra para revogar aparelhos.");
-  if (aparelhoId === sessao.aparelhoId) throw new ErroCofre("proprio", "O aparelho master não pode revogar a si mesmo.");
+  if (aparelhoId === sessao.aparelhoId) throw new ErroCofre("proprio", "O aparelho principal não pode revogar a si mesmo.");
   const alvo = sessao.dados.aparelhos.find((a) => a.id === aparelhoId);
   if (!alvo) throw new ErroCofre("inexistente", "Aparelho não encontrado.");
   iter = limitarIter(iter);
@@ -417,6 +419,32 @@ export function removerMovimentos(sessao, ids) {
   sessao.dados.ledger = sessao.dados.ledger.filter((x) => !set.has(x.id));
   sessao.dados.removidos = [...new Set([...(sessao.dados.removidos || []), ...set])];
 }
+// ---------- backup completo (para restaurar o cofre se o aparelho for apagado) ----------
+// O arquivo de sincronização (SN1) leva só os dados. O backup completo (BK1) leva também os envelopes que a senha mestra e
+// o código de recuperação abrem, e por isso permite restaurar o cofre em um aparelho limpo. Tudo continua cifrado:
+// quem tiver o BK1 ainda precisa da senha mestra ou do código de recuperação (e pode tentar adivinhar a senha offline).
+const b64Ok = (x) => { try { return typeof x === "string" && x.length > 0 && x.length < 4_000_000 && deB64(x).length > 0; } catch { return false; } };
+const envValido = (e) => !!e && typeof e === "object" && ["salt", "iv", "ct"].every((k) => b64Ok(e[k])) && Number.isInteger(e.iter);
+export function exportarBackupCompleto(estado) {
+  if (estado?.papel !== "master" || !envValido(estado.masterEnv) || !envValido(estado.recEnv)) {
+    throw new ErroCofre("backup_indisponivel", "Só o aparelho principal tem o necessário para um backup completo. Em um aparelho autorizado, se ele for apagado, peça uma nova autorização.");
+  }
+  const { vaultId, aparelhoId, masterEnv, recEnv, dados, criadoEm } = estado;
+  return codificar("BK1", { v: VERSAO, vaultId, aparelhoId, papel: "master", masterEnv, recEnv, dados, criadoEm });
+}
+/** Lê um BK1 e devolve o estado do aparelho (sem contador de tentativas). Não abre nada: quem abre é a senha ou o código. */
+export function lerBackupCompleto(texto) {
+  const b = decodificar("BK1", texto);
+  const falha = () => new ErroCofre("backup_invalido", "Este backup está incompleto, foi alterado ou é de outra versão.");
+  if (!b || b.v !== VERSAO || b.papel !== "master" || typeof b.vaultId !== "string" || typeof b.aparelhoId !== "string" || b.vaultId.length > 64 || b.aparelhoId.length > 64) throw falha();
+  if (!envValido(b.masterEnv) || !envValido(b.recEnv) || !b.dados || !b64Ok(b.dados.iv) || !b64Ok(b.dados.ct) || !Number.isInteger(b.dados.rev)) throw falha();
+  const env = (e) => ({ salt: e.salt, iter: e.iter, iv: e.iv, ct: e.ct });
+  return {
+    v: VERSAO, vaultId: b.vaultId, aparelhoId: b.aparelhoId, papel: "master", masterEnv: env(b.masterEnv), recEnv: env(b.recEnv), pinEnv: null,
+    dados: { iv: b.dados.iv, ct: b.dados.ct, rev: b.dados.rev }, seguranca: { falhas: 0, bloqueadoAte: 0 }, criadoEm: typeof b.criadoEm === "string" ? b.criadoEm : new Date().toISOString(),
+  };
+}
+
 export function exportarSnapshot(estado) { return codificar("SN1", { v: 1, vaultId: estado.vaultId, dados: estado.dados }); }
 export async function importarSnapshot(estado, sessao, texto) {
   const s = decodificar("SN1", texto);
