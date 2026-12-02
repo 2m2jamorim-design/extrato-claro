@@ -513,6 +513,13 @@ export function reciboReconciliacao(sim) {
 }
 
 export function exportarCSV(colunas, linhas) {
-  const esc = (v) => { const s = String(v ?? ""); return /[",\n]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s; };
+  // Defesa contra "injeção de fórmula": planilhas executam texto que começa com = + - @ tab ou CR. Texto assim ganha um
+  // apóstrofo na frente. Números (inclusive negativos) não são texto e ficam como estão.
+  const NUMERO = /^-?\d+([.,]\d+)?$/;
+  const esc = (v) => {
+    let s = String(v ?? "");
+    if (/^[=+\-@\t\r]/.test(s) && !NUMERO.test(s)) s = "'" + s;
+    return /[",\n\r]/.test(s) ? '"' + s.replace(/"/g, '""') + '"' : s;
+  };
   return [colunas.join(","), ...linhas.map((l) => colunas.map((c) => esc(l[c])).join(","))].join("\n") + "\n";
 }

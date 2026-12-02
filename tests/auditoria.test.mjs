@@ -261,3 +261,12 @@ test("ids estranhos (HTML, fórmula de planilha, comprimento absurdo) são recus
   }
   for (const id of ["M-001", "P-ABCD12", "1", "2025/01/a.b_c-d"]) assert.equal(validarLivro([L(id, "2025-01-10", "aporte", 1)], cotacoes).ok, true, id);
 });
+
+// ---------- 7. exportar CSV não vira "injeção de fórmula" (achado da bateria de 50 testes) ----------
+import { exportarCSV as exportarCSVSeguro } from "../src/engine.js";
+test("exportar CSV: texto que começa com = + - @ tab é neutralizado; números negativos ficam como estão", () => {
+  const out = exportarCSVSeguro(["id", "valor", "nota"], [{ id: "a", valor: "-12.50", nota: "=HYPERLINK(\"http://x\")" }, { id: "b", valor: "-5", nota: "+cmd" }, { id: "c", valor: "3", nota: "@SUM(A1)" }, { id: "d", valor: "3", nota: "-2+3" }, { id: "e", valor: "3", nota: "\t=1" }]);
+  const cel = lerCSV(out).flatMap((r) => [r.valor, r.nota]);
+  assert.ok(cel.every((c) => !/^[=+\-@\t\r]/.test(c) || /^-?\d+([.,]\d+)?$/.test(c)), JSON.stringify(cel));
+  assert.equal(lerCSV(out)[0].valor, "-12.50");
+});
