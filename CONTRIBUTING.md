@@ -3,7 +3,7 @@
 A API em `/api` é **somente leitura**. Ninguém, nem pessoa nem IA, altera os dados por ela. Contribuições entram assim:
 
 1. Abra uma *issue* (modelo "Sugestão (pessoa ou IA)") ou um *pull request*.
-2. Diga **qual ferramenta usou** (por exemplo ChatGPT, Gemini, Claude, Radar M-GBI ou nenhuma).
+2. Diga **qual ferramenta usou** (por exemplo ChatGPT, Gemini, Claude, outra IA ou nenhuma).
 3. Explique o problema e a sugestão em linguagem simples. Se for um erro de cálculo, traga o mês, o perfil e o valor esperado.
 4. Para mudar código ou dados: rode `npm test`. Os testes precisam passar e `node scripts/build-api.mjs` precisa deixar a API em dia.
 5. Uma pessoa revisa. Nada entra sem revisão.

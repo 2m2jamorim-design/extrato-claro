@@ -6,7 +6,7 @@ body:
     id: ferramenta
     attributes:
       label: Ferramenta usada
-      description: Ex.: ChatGPT, Gemini, Claude, Radar M-GBI, nenhuma
+      description: Ex.: ChatGPT, Gemini, Claude, outra IA, nenhuma
     validations:
       required: true
   - type: textarea

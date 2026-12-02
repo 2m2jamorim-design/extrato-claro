@@ -34,4 +34,4 @@ Site estático: sem login, sem banco, sem cookies, sem rastreadores, sem dados p
 Construído com apoio de inteligência artificial. Veja `AI_USE.md`.
 
 ## Licença
-A definir pelo autor antes da publicação (ver `LICENSE`).
+MIT (veja `LICENSE`). Vale para o código e para os dados fictícios.
