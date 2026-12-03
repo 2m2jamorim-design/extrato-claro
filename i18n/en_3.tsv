@@ -1,0 +1,205 @@
+420	What you took out each month.
+421	What you took out per year
+422	What you took out per year. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+423	What you took out per day
+424	What you took out per day. Choose the day in the list right above the chart. The exact values are in the panel right below.
+425	What you took out per month
+426	What you took out per month. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+427	What you took out per half-month
+428	What you took out per half-month. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+429	What you took out per week
+430	What you took out per week. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+431	What is a Deposit? Tap the buddy to hear the explanation.
+432	What is a Share? Tap the buddy to hear the explanation.
+433	What is Total cost? Tap the buddy to hear the explanation.
+434	What are Costs? Tap the buddy to hear the explanation.
+435	What is the Reference exchange rate? Tap the buddy to hear the explanation.
+436	What is KYC? Tap the buddy to hear the explanation.
+437	What is the Cost limit? Tap the buddy to hear the explanation.
+438	What is the Exchange-rate margin (spread)? Tap the buddy to hear the explanation.
+439	What is the Share price? Tap the buddy to hear the explanation.
+440	What is How much you send? Tap the buddy to hear the explanation.
+441	What is a Withdrawal? Tap the buddy to hear the explanation.
+442	What is the Net result? Tap the buddy to hear the explanation.
+443	What is the Closing balance? Tap the buddy to hear the explanation.
+444	What is the Opening balance? Tap the buddy to hear the explanation.
+445	What is the Leftover? Tap the buddy to hear the explanation.
+446	What is the Flat fee? Tap the buddy to hear the explanation.
+447	What is the Entry fee? Tap the buddy to hear the explanation.
+448	What is a share?
+449	The month's net result was {0}.
+450	The month's net result was {0}. The balance changed by {1}, but only {2} is result: the rest came from deposits and withdrawals.
+451	The simulator shows each step of the math with the rule used.
+452	The site does not make money grow and does not promise gains. It explains what happened to the money, month by month.
+453	The year's total is the sum of the months for result, put in, taken out and costs. The year's “share × dollar” split, however, is not the sum of each month's split, because each period is measured from its own start.
+454	The total in reais that leaves your account. It is the only number you need to type. The entry fee and the flat fee come out of this total; the rest becomes dollars and then whole shares. If some change is left that does not complete a share, it shows up as leftover.
+455	The change that does not complete a share. Only whole shares are bought. What is left after buying the shares does not become a share and is not a cost: it shows up separately, as money that stayed outside the shares.
+456	The value of the shares ({0}) does not cover the flat fee of {1}.
+457	The amount does not cover the flat fee and at least one share. With these numbers, the minimum to get {0} share is about R$ ∞.
+458	The amount does not cover the flat fee and at least one share. With these numbers, the minimum to get {0} share is about {1}.
+459	Hi! Do you need help?
+460	Look at the “Net result” line. A positive “A − B” column means A did better.
+461	Look at the bars: the biggest ones, up or down, are the days when the most things moved.
+462	The month's costs added up to {0}.
+463	The example data is kept in simple files and the program was written to be read by anyone who wants to check the math. For evaluators or developers, the way in is in the project's README.
+464	Both periods gave the same net result: {0}.
+465	The automated tests compare the site's result with a spreadsheet made separately. Both must give the same number.
+466	The three investors are fictional. Nobody here sells a product, recommends an investment or promises a return.
+467	The {0} documents were received. This does not change any number in the simulation above.
+468	The {0} months
+469	Where each real sent went
+470	For those who want to check in detail (technical)
+471	To find out WHERE it went better, choose two in the comparison panel, or press “Compare the best with the worst”.
+472	To find out which was better, compare two weeks in the panel further down.
+473	To see the share or the dollar in every month, choose “Share” or “Dollar” in “What to show”, on the chart above.
+474	Parameters (numbers made up for the demonstration)
+475	Hover over or tap a buddy to hear what it says.
+476	Step
+477	Step by step:
+478	A missing document is not a discount and is not identity approval: it is a list separate from the money math.
+479	Questions people ask the most
+480	Custom
+481	Period A
+482	Period B
+483	Why are some months negative?
+484	Why trust the platform
+485	Why trust the numbers
+486	Why trust it?
+487	Why does my balance change if I did nothing?
+488	Because the balance is calculated every month with that day's share price and dollar. If the share goes up, the balance goes up. If the dollar goes down, the balance in reais goes down, even with the share standing still.
+489	Português (Brasil)
+490	Can I invest through this site?
+491	Precision
+492	Fill in the "How much you send" field.
+493	Share price
+494	Share price (US$)
+495	Share price at the end of each month
+496	Share price at the end of each month, from {0} to {1}. Each column is a button: activate it to see that month. The exact values are in the table right below.
+497	Share price at the end of each month.
+498	Share price:
+499	First month of the statement: there is no previous month to compare.
+500	First month: the start of the month is the opening position.
+501	Main
+502	Look for the tallest bars: they were the best half-months.
+503	Next half-month →
+504	Next week →
+505	Next day →
+506	Next month →
+507	When can I withdraw?
+508	How many shares to withdraw
+509	Quantity above this demonstration's limit ({0} shares).
+510	How much does a share cost?
+511	How much {0} share costs, in dollars. Only whole shares are bought. The available dollars are divided by this price and the fractional part is ignored. If the share price changes, the number of shares and the leftover change.
+512	How much it cost, in total, to get in. Sum of the entry fee (like the IOF tax), the flat fee and the exchange-rate margin, also called the spread (built into the more expensive dollar). At brokerages it appears as the total effective cost. The leftover that does not complete a share is not a cost: it is your money that stays outside the shares.
+513	How much did I put in?
+514	How much did I take out?
+515	How much do I have?
+516	How much did it cost?
+517	How much you send (R$)
+518	How much you send:
+519	How much you have at the end of this month. Your shares multiplied by the share price and by the exchange rate of the month's last price.
+520	How much you had at the end of the previous month. It is the value of your shares at the previous month's last price, already in reais.
+521	How many months to add up in the blocks below
+522	How many reais {0} dollar is worth on the day, without the brokerage's margin. It is the dollar's posted rate. The rate you actually pay is a little higher, because the brokerage adds the margin (the spread). If the dollar goes up, the same money buys fewer shares.
+523	Who updates my statement?
+524	Want to know whether you can trust these numbers?
+525	Half-month
+526	A half-month is half a month: from day {0} to day {1} and from day {2} to the last day. The chart shows the half-months of the last {3} months, up to the chosen month (fewer, if the statement does not yet have {4} months).
+527	REG-RET{0}
+528	REG{0}
+529	Reais (R$) per dollar, on the last day of the month.
+530	Rule
+531	Rules
+532	Rules used in the math (version {0})
+533	Withdrawal:
+534	Result
+535	Result for the period
+536	Net result
+537	Net result each month
+538	Net result each month, from {0} to {1}. Each column is a button: activate it to see that month. The exact values are in the table right below.
+539	Net result each month.
+540	Net result per year
+541	Net result per year. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+542	Net result per day
+543	Net result per day.
+544	Net result per day. Choose the day in the list right above the chart. The exact values are in the panel right below.
+545	Net result per month
+546	Net result per month. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+547	Net result per half-month
+548	Net result per half-month.
+549	Net result per half-month. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+550	Net result per week
+551	Net result per week. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+552	Net result:
+553	Result, put in, taken out and costs add up from one period to the next. The “share / dollar” split applies only to this period, because each one is measured from its own start.
+554	Taking money out lowers the balance, but it is not a loss: the money left the shares and went to you.
+555	Took out
+556	Rua Inventada, {0}, Cidade Exemplo · FICTIONAL
+557	SIM{0}
+558	Learn what a share is
+559	Find out whether my simulation is good
+560	Saldo Explicado
+561	Closing balance
+562	Closing balance:
+563	Closing balance: {0}
+564	Opening balance
+565	Opening balance:
+566	Balance at the end
+567	Balance at the end of each month
+568	Balance at the end of each month, from {0} to {1}. Each column is a button: activate it to see that month. The exact values are in the table right below.
+569	Balance at the end of each month.
+570	Balance at the end of the period
+571	Balance at the end of the period per year
+572	Balance at the end of the period per year. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+573	Balance at the end of the period per day
+574	Balance at the end of the period per day. Choose the day in the list right above the chart. The exact values are in the panel right below.
+575	Balance at the end of the period per month
+576	Balance at the end of the period per month. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+577	Balance at the end of the period per half-month
+578	Balance at the end of the period per half-month. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+579	Balance at the end of the period per week
+580	Balance at the end of the period per week. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+581	Balance at the start
+582	Balance at the start of the month
+583	If something doesn't add up, the site does not show it.
+584	If you put money in or took money out in a month, the balance changes, but that is not a result. That is why we compare the net result, not the balance.
+585	If you had sent this amount at the start of {0}, that month's statement would look like this:
+586	No deposits in the period
+587	No hidden rounding.
+588	No costs this month
+589	No source lines: there were no transactions.
+590	No return percentage
+591	No promise of gains.
+592	Week
+593	Week {0} of {1} (days {2} to {3})
+594	Week {0} of {1} (days {2} to {3}): {4}
+595	Week {0} of {1} (days {2} to {3}): {4}. See the math for this period
+596	Separate two things: how much was money that YOU put in or took out, and how much was result.
+597	Your balance of {0} in {1} has five sources: {2} you already had, {3} you put in, {4} taken out, {5} from the share and dollar effect and {6} in costs.
+598	Yes, I do
+599	Simulator
+600	Simulate a deposit →
+601	Simulation with the demonstration's fictional rules (see the list in Trust). It is not an offer or a recommendation.
+602	Simulate
+603	Simulate before you send
+604	Simulate — Saldo Explicado
+605	Leftover
+606	Leftover (does not become a share)
+607	Leftover (does not become a share, is not a cost)
+608	Leftover (does not become a share, is not a cost): {0} {1} × {2} = {3} ({4})
+609	Leftover:
+610	Leftover: {0} ({1})
+611	Adding up the parts, the math closes to the cent.
+612	Adding up the months with withdrawals
+613	Adding up the {0} months
+614	Adding up the {0} months ({1} to {2}), from the balance you had at the start to the balance at the end.
+615	Adding up the {0} months in the period marked on the chart (until {1}), it comes to {2}.
+616	Adding up everything the chart shows (from {0} to {1}): {2}.
+617	Adding up several months
+618	Adding up {0} months: {1} to {2}
+619	S{0}
+620	You can only buy whole shares. The money that does not complete a share is left over: it does not become a share and is not a cost.
+621	This month only
+622	Only whole shares are bought. The leftover (what does not complete a share) does not become a share and is not a cost: it shows up separately, as money that stayed outside the shares.
+623	TAX{0}
+624	Parameter table for this simulation

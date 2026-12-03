@@ -130,7 +130,7 @@ with sync_playwright() as p:
 
     # 9
     def t9(pg):
-        ir(pg, "#/simule"); pg.click("text=Modo noite"); pg.wait_for_timeout(150); nivel(pg, "dificil")
+        ir(pg, "#/simule"); pg.click("#btn-tema"); pg.wait_for_timeout(150); nivel(pg, "dificil")
         abrir_ajuda(pg, "Tarifa fixa")
         cr = pg.evaluate("""(()=>{const lum=c=>{const a=c.match(/\\d+(\\.\\d+)?/g).slice(0,3).map(Number).map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]};
           const fundo=e=>{while(e){const b=getComputedStyle(e).backgroundColor;if(b&&!/rgba\\(.*,\\s*0\\)|transparent/.test(b))return b;e=e.parentElement}return 'rgb(0,0,0)'};

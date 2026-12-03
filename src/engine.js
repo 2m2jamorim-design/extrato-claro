@@ -529,6 +529,7 @@ export function simular({ valorBRL, cambioRef, descontoBp = 100, margemBp = 200,
   const usd = Math.floor((liquido * 100) / cambioAplicado);                       // centavos de dólar, para baixo
   const usdInvestivel = usd - tarifaUsd;
   if (usdInvestivel < precoCota) {
+    if (descontoBp >= 10000) return { ok: false, erro: "Com taxa de entrada de 100% ou mais, nada sobra para virar dólar. Use uma taxa menor." };
     // quanto seria o mínimo com estes números (busca a partir de uma estimativa, em centavos de real)
     let minimo = Math.ceil(((tarifaUsd + precoCota) * cambioAplicado * 10000) / (100 * (10000 - descontoBp))) - 3;
     for (let k = 0; k < 12; k++, minimo++) {

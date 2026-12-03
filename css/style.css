@@ -508,3 +508,29 @@ body.com-ajudante main { padding-bottom: 7rem; }
   .boneco, .boneco svg, .caminho-barra .seg, .caminho-legenda .seg { forced-color-adjust: none; }
   :focus-visible { outline: 3px solid Highlight; }
 }
+
+/* Pílulas do topo, no formato do site oficial: idioma (BR | US) e dia/noite (sol | lua) */
+.pilula { display: inline-flex; align-items: center; gap: 2px; padding: 4px; min-height: 44px; border-radius: 999px; border: 1px solid #d9c8b0; background: #eadfce; color: #6b5a45; font: inherit; }
+.pilula-tema { cursor: pointer; }
+.pilula .pilula-op { display: inline-flex; align-items: center; justify-content: center; min-width: 36px; height: 36px; padding: 0 .55rem; border-radius: 999px; border: 0; background: transparent; color: inherit; font: inherit; font-weight: 700; font-size: .9rem; letter-spacing: .03em; }
+.pilula-idioma .pilula-op { cursor: pointer; }
+.pilula .pilula-op[aria-pressed="true"], .pilula .pilula-op.ativo { background: #fffdf9; color: #2a2116; box-shadow: 0 1px 3px rgba(60, 40, 20, .25); }
+.pilula .pilula-op:hover:not([aria-pressed="true"]):not(.ativo) { background: rgba(255, 255, 255, .45); }
+.pilula .ico { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+.pilula .op-sol .ico circle { fill: #f4b740; stroke: #c98a12; }
+.pilula .op-sol .ico line { stroke: #c98a12; }
+.pilula .op-lua .ico path { fill: #c7a98a; stroke: #a5835f; }
+.pilula .op-lua.ativo .ico path { fill: #f2d48a; stroke: #b88a2c; }
+:root[data-tema="escuro"] .pilula { background: #2c3338; border-color: #46515a; color: #d6dde2; }
+:root[data-tema="escuro"] .pilula .pilula-op[aria-pressed="true"], :root[data-tema="escuro"] .pilula .pilula-op.ativo { background: #0f1519; color: #f5f7f8; box-shadow: 0 0 0 1px #5b6872; }
+.pilula:focus-visible, .pilula .pilula-op:focus-visible { outline: 3px solid var(--marca); outline-offset: 2px; }
+@media print { .pilula { display: none; } }
+@media (forced-colors: active) { .pilula, .pilula .pilula-op { border: 1px solid ButtonText !important; } .pilula .pilula-op[aria-pressed="true"], .pilula .pilula-op.ativo { outline: 2px solid Highlight; } }
+/* Celular: idioma, dia/noite e letra numa linha só (o saldo continua na primeira tela) */
+@media (max-width: 30rem) {
+  .ajustes { flex-wrap: wrap; gap: .3rem; row-gap: .35rem; }
+  .ajustes .nivel-letra { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+  .pilula { padding: 3px; min-height: 40px; }
+  .pilula .pilula-op { min-width: 32px; height: 32px; padding: 0 .4rem; font-size: .82rem; }
+  .grupo-letra .ajuste { min-width: 44px; padding: 0 .3rem; }
+}

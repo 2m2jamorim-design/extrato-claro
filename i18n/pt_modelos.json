@@ -1,0 +1,7882 @@
+[
+ {
+  "modelo": "(com {0} de ajuste de arredondamento, mostrado acima)",
+  "exemplo": "(com R$ 0,01 de ajuste de arredondamento, mostrado acima)",
+  "onde": "texto",
+  "telas": [
+   "analise sel",
+   "extrato bruno 2025-02",
+   "extrato carla 2025-02"
+  ]
+ },
+ {
+  "modelo": "({0}): não vira cota",
+  "exemplo": "(US$ 0,00): não vira cota",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "). Aqui é só um exemplo com documentos inventados: nada é enviado e ninguém é aprovado.",
+  "exemplo": "). Aqui é só um exemplo com documentos inventados: nada é enviado e ninguém é aprovado.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "+ O que você colocou",
+  "exemplo": "+ O que você colocou",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": ". Nada aqui é recomendação de investimento.",
+  "exemplo": ". Nada aqui é recomendação de investimento.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": ": resultado {0}, porque a cota caiu ({1}), houve custos de {2}.",
+  "exemplo": ": resultado − R$ 194,69, porque a cota caiu (− R$ 451,57), houve custos de R$ 52,80.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": ": resultado {0}, porque a cota caiu ({1}), o dólar caiu ({2}), houve custos de {3}.",
+  "exemplo": ": resultado − R$ 478,32, porque a cota caiu (− R$ 217,36), o dólar caiu (− R$ 207,36), houve custos de R$ 53,60.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": ": resultado {0}, porque a cota caiu ({1}), o dólar caiu ({2}).",
+  "exemplo": ": resultado − R$ 505,00, porque a cota caiu (− R$ 265,00), o dólar caiu (− R$ 240,00).",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": ": resultado {0}, porque a cota caiu ({1}).",
+  "exemplo": ": resultado − R$ 81,88, porque a cota caiu (− R$ 694,38).",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": ": resultado {0}, porque o dólar caiu ({1}), houve custos de {2}.",
+  "exemplo": ": resultado − R$ 34,40, porque o dólar caiu (− R$ 70,38), houve custos de R$ 51,80.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "= Saldo no fim",
+  "exemplo": "= Saldo no fim",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "= Saldo no fim do mês",
+  "exemplo": "= Saldo no fim do mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "= taxa de entrada {0} + tarifa {1} + margem do câmbio {2}.",
+  "exemplo": "= taxa de entrada R$ 102,00 + tarifa R$ 51,00 + margem do câmbio R$ 197,00.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "A",
+  "exemplo": "A",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "A (dólar a {0})",
+  "exemplo": "A (dólar a R$ 5,00)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "A conta de Semana {0} de {1} (dias {2} a {3}) (em reais)",
+  "exemplo": "A conta de Semana 5 de junho (dias 29 a 30) (em reais)",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "A conta de Semana {0} de {1} (dias {2} a {3}) de {4}",
+  "exemplo": "A conta de Semana 5 de junho (dias 29 a 30) de 2025",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "A conta de {0}",
+  "exemplo": "A conta de junho de 2025",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "A conta de {0} (em reais)",
+  "exemplo": "A conta de dezembro de 2025 (em reais)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "A conta de {0} de {1}",
+  "exemplo": "A conta de 30 de junho de 2025",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "A conta de {0} de {1} (em reais)",
+  "exemplo": "A conta de 30 de junho (em reais)",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "A conta de {0}, do início ao fim",
+  "exemplo": "A conta de 2025, do início ao fim",
+  "onde": "texto",
+  "telas": [
+   "ajudante",
+   "ajudante opcoes",
+   "analise"
+  ]
+ },
+ {
+  "modelo": "A conta de {0}, do início ao fim (em reais)",
+  "exemplo": "A conta de 2025, do início ao fim (em reais)",
+  "onde": "texto",
+  "telas": [
+   "ajudante",
+   "ajudante opcoes",
+   "analise"
+  ]
+ },
+ {
+  "modelo": "A conta de {0}ª quinzena de {1} (dias {2} a {3}) (em reais)",
+  "exemplo": "A conta de 2ª quinzena de dezembro (dias 16 a 31) (em reais)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "A conta de {0}ª quinzena de {1} (dias {2} a {3}) de {4}",
+  "exemplo": "A conta de 2ª quinzena de dezembro (dias 16 a 31) de 2025",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "A conta fecha?",
+  "exemplo": "A conta fecha?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "A conta sempre fecha.",
+  "exemplo": "A conta sempre fecha.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "A conta, passo a passo",
+  "exemplo": "A conta, passo a passo",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "A cota mexeu",
+  "exemplo": "A cota mexeu",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "A cota mexeu: {0}",
+  "exemplo": "A cota mexeu: + R$ 1.509,01",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "A foi melhor: deu {0}, e B deu {1}. A diferença é de {2}.",
+  "exemplo": "A foi melhor: deu + R$ 348,23, e B deu + R$ 324,84. A diferença é de R$ 23,39.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "A linha mostra o preço de uma cota, em dólar, no fim de cada mês. Quando a linha sobe, as suas cotas valem mais.",
+  "exemplo": "A linha mostra o preço de uma cota, em dólar, no fim de cada mês. Quando a linha sobe, as suas cotas valem mais.",
+  "onde": "texto",
+  "telas": [
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "A linha mostra quantos reais valia um dólar no fim de cada mês. Quando o dólar sobe, o seu saldo em reais sobe, mesmo que a cota fique parada.",
+  "exemplo": "A linha mostra quantos reais valia um dólar no fim de cada mês. Quando o dólar sobe, o seu saldo em reais sobe, mesmo que a cota fique parada.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "A margem do câmbio (o spread) não aparece como cobrança separada: ela vem dentro do dólar mais caro ({0} em vez de {1}). Por isso a cota custou {2}; no dólar de referência ela valeria {3}. A diferença, {4}, é a margem do câmbio.",
+  "exemplo": "A margem do câmbio (o spread) não aparece como cobrança separada: ela vem dentro do dólar mais caro (R$ 5,10 em vez de R$ 5,00). Por isso a cota custou R$ 51,00; no dólar de referência ela valeria R$ 50,00. A diferença, R$ 1,00, é a margem do câmbio.",
+  "onde": "texto",
+  "telas": [
+   "simule valor"
+  ]
+ },
+ {
+  "modelo": "A margem do câmbio (o spread) não aparece como cobrança separada: ela vem dentro do dólar mais caro ({0} em vez de {1}). Por isso as {2} cotas custaram {3}; no dólar de referência elas valeriam {4}. A diferença, {5}, é a margem do câmbio.",
+  "exemplo": "A margem do câmbio (o spread) não aparece como cobrança separada: ela vem dentro do dólar mais caro (R$ 5,10 em vez de R$ 5,00). Por isso as 197 cotas custaram R$ 10.047,00; no dólar de referência elas valeriam R$ 9.850,00. A diferença, R$ 197,00, é a margem do câmbio.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "A tem {0} dias e B tem {1}: um período mais longo tem mais tempo para o mercado mexer.",
+  "exemplo": "A tem 16 dias e B tem 15: um período mais longo tem mais tempo para o mercado mexer.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "A {0}ª quinzena tem sempre {1} dias; a {2}ª tem de {3} a {4} Quando isso pesa, o aviso da comparação conta.",
+  "exemplo": "A 1ª quinzena tem sempre 15 dias; a 2ª tem de 13 a 16. Quando isso pesa, o aviso da comparação conta.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "A − B",
+  "exemplo": "A − B",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "A+",
+  "exemplo": "A+",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "API de leitura",
+  "exemplo": "API de leitura",
+  "onde": "title",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Agora não",
+  "exemplo": "Agora não",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "analise"
+  ]
+ },
+ {
+  "modelo": "Ajuda",
+  "exemplo": "Ajuda",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Ajuda: toque para ver como o ajudante pode ajudar",
+  "exemplo": "Ajuda: toque para ver como o ajudante pode ajudar",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Ajudante",
+  "exemplo": "Ajudante",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Ajuste de arredondamento",
+  "exemplo": "Ajuste de arredondamento",
+  "onde": "texto",
+  "telas": [
+   "extrato bruno 2025-09",
+   "extrato carla 2025-09"
+  ]
+ },
+ {
+  "modelo": "Ajuste de arredondamento: {0}",
+  "exemplo": "Ajuste de arredondamento: − R$ 0,01",
+  "onde": "texto",
+  "telas": [
+   "extrato bruno 2025-09",
+   "extrato carla 2025-09"
+  ]
+ },
+ {
+  "modelo": "Além do preço da cota, a compra paga a taxa de entrada e a tarifa fixa. E só se compram cotas inteiras.",
+  "exemplo": "Além do preço da cota, a compra paga a taxa de entrada e a tarifa fixa. E só se compram cotas inteiras.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Ana",
+  "exemplo": "Ana",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Ana (pessoa fictícia): Aporta todo mês ({0} cotas; em {1}, {2} de uma vez).",
+  "exemplo": "Ana (pessoa fictícia): Aporta todo mês (10 cotas; em março, 80 de uma vez).",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Ano",
+  "exemplo": "Ano",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Antes de concluir:",
+  "exemplo": "Antes de concluir:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Antes de enviar dinheiro, a corretora confere quem você é (o",
+  "exemplo": "Antes de enviar dinheiro, a corretora confere quem você é (o",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Antes de qualquer gráfico, conferimos que o saldo inicial, o que entrou, o que saiu e o resultado levam exatamente ao saldo final.",
+  "exemplo": "Antes de qualquer gráfico, conferimos que o saldo inicial, o que entrou, o que saiu e o resultado levam exatamente ao saldo final.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Análise por período",
+  "exemplo": "Análise por período",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Aparência",
+  "exemplo": "Aparência",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Aporte:",
+  "exemplo": "Aporte:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Aprender a analisar por dia, semana, quinzena, mês ou ano",
+  "exemplo": "Aprender a analisar por dia, semana, quinzena, mês ou ano",
+  "onde": "texto",
+  "telas": [
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Aprender a comparar dois períodos",
+  "exemplo": "Aprender a comparar dois períodos",
+  "onde": "texto",
+  "telas": [
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Aqui os dados são fictícios e fixos: ninguém atualiza, e nada seu é enviado.",
+  "exemplo": "Aqui os dados são fictícios e fixos: ninguém atualiza, e nada seu é enviado.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Aqui, uma semana é um bloco de {0} dias do mês: dias {1} a {2}, {3} a {4}, {5} a {6}, {7} a {8} e, quando o mês tem mais dias, {9} até o fim.",
+  "exemplo": "Aqui, uma semana é um bloco de 7 dias do mês: dias 1 a 7, 8 a 14, 15 a 21, 22 a 28 e, quando o mês tem mais dias, 29 até o fim.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Arredondamento",
+  "exemplo": "Arredondamento",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Arredondamentos",
+  "exemplo": "Arredondamentos",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "As contas acontecem no seu navegador. Nenhum dado seu é enviado a lugar nenhum.",
+  "exemplo": "As contas acontecem no seu navegador. Nenhum dado seu é enviado a lugar nenhum.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "As contas são feitas em números inteiros, em centavos, e cada regra de arredondamento está escrita. Não aparecem diferenças pequenas que ninguém sabe explicar.",
+  "exemplo": "As contas são feitas em números inteiros, em centavos, e cada regra de arredondamento está escrita. Não aparecem diferenças pequenas que ninguém sabe explicar.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "As cotas que você já tinha no começo do extrato não têm essa espera.",
+  "exemplo": "As cotas que você já tinha no começo do extrato não têm essa espera.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "As frases do extrato apontam para a linha de dados de onde saíram. Conferido agora: ✓ {0} de {1} frases têm origem nos dados. Isso mostra que a origem existe; não substitui o seu olhar.",
+  "exemplo": "As frases do extrato apontam para a linha de dados de onde saíram. Conferido agora: ✓ 163 de 163 frases têm origem nos dados. Isso mostra que a origem existe; não substitui o seu olhar.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Atenção: o extrato marca o saldo pela cotação do fim de {0} da demonstração (cota a {1} e dólar a {2}). Você simulou com cota a {3} e câmbio aplicado de {4}. A diferença entre as duas coisas aparece como “resultado” do mês, mas não é ganho nem perda de verdade: é só efeito de usar números diferentes dos da demonstração.",
+  "exemplo": "Atenção: o extrato marca o saldo pela cotação do fim de janeiro da demonstração (cota a US$ 10,20 e dólar a R$ 5,10). Você simulou com cota a US$ 10,00 e câmbio aplicado de R$ 5,10. A diferença entre as duas coisas aparece como “resultado” do mês, mas não é ganho nem perda de verdade: é só efeito de usar números diferentes dos da demonstração.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ponte"
+  ]
+ },
+ {
+  "modelo": "Aumentar a letra",
+  "exemplo": "Aumentar a letra",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Avise se o custo total passar de (%)",
+  "exemplo": "Avise se o custo total passar de (%)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "A−",
+  "exemplo": "A−",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "B",
+  "exemplo": "B",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "B (dólar a {0})",
+  "exemplo": "B (dólar a R$ 5,50)",
+  "onde": "texto",
+  "telas": [
+   "simule dificil"
+  ]
+ },
+ {
+  "modelo": "B foi melhor: deu {0}, e A deu {1}. A diferença é de {2}.",
+  "exemplo": "B foi melhor: deu − R$ 13,28, e A deu − R$ 68,60. A diferença é de R$ 55,32.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "BR",
+  "exemplo": "BR",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Baixar este extrato em CSV",
+  "exemplo": "Baixar este extrato em CSV",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Boneco da dúvida",
+  "exemplo": "Boneco da dúvida",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Boneco da dúvida.",
+  "exemplo": "Boneco da dúvida.",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "Boneco da dúvida:",
+  "exemplo": "Boneco da dúvida:",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "Boneco da dúvida: Eu tiro as suas dúvidas: explico cada palavra e ensino a analisar o extrato por dia, semana, quinzena, mês e ano.",
+  "exemplo": "Boneco da dúvida: Eu tiro as suas dúvidas: explico cada palavra e ensino a analisar o extrato por dia, semana, quinzena, mês e ano.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Boneco da dúvida: toque para aprender a analisar por ano",
+  "exemplo": "Boneco da dúvida: toque para aprender a analisar por ano",
+  "onde": "aria-label",
+  "telas": [
+   "ajudante",
+   "ajudante opcoes",
+   "analise"
+  ]
+ },
+ {
+  "modelo": "Boneco da dúvida: toque para aprender a analisar por dia",
+  "exemplo": "Boneco da dúvida: toque para aprender a analisar por dia",
+  "onde": "aria-label",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Boneco da dúvida: toque para aprender a analisar por mês",
+  "exemplo": "Boneco da dúvida: toque para aprender a analisar por mês",
+  "onde": "aria-label",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Boneco da dúvida: toque para aprender a analisar por quinzena",
+  "exemplo": "Boneco da dúvida: toque para aprender a analisar por quinzena",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Boneco da dúvida: toque para aprender a analisar por semana",
+  "exemplo": "Boneco da dúvida: toque para aprender a analisar por semana",
+  "onde": "aria-label",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Boneco da dúvida: toque para aprender a comparar dois períodos",
+  "exemplo": "Boneco da dúvida: toque para aprender a comparar dois períodos",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Boneco do dinheiro",
+  "exemplo": "Boneco do dinheiro",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Boneco do dinheiro.",
+  "exemplo": "Boneco do dinheiro.",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "Boneco do dinheiro:",
+  "exemplo": "Boneco do dinheiro:",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "Boneco do dinheiro: Eu digo se a sua simulação está boa ou não e explico por quê: quanto vai para custos e quanto sobra.",
+  "exemplo": "Boneco do dinheiro: Eu digo se a sua simulação está boa ou não e explico por quê: quanto vai para custos e quanto sobra.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Boneco do dinheiro: toque para saber se esta simulação está boa",
+  "exemplo": "Boneco do dinheiro: toque para saber se esta simulação está boa",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Boneco do gráfico",
+  "exemplo": "Boneco do gráfico",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Boneco do gráfico.",
+  "exemplo": "Boneco do gráfico.",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "Boneco do gráfico:",
+  "exemplo": "Boneco do gráfico:",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "Boneco do gráfico: Eu explico os números do gráfico: o maior, o menor, quanto deu no total e o que cada barra quer dizer.",
+  "exemplo": "Boneco do gráfico: Eu explico os números do gráfico: o maior, o menor, quanto deu no total e o que cada barra quer dizer.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Boneco do gráfico: toque para ouvir a explicação dos números do gráfico",
+  "exemplo": "Boneco do gráfico: toque para ouvir a explicação dos números do gráfico",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Boneco do gráfico: toque para ouvir a explicação dos números do gráfico de períodos",
+  "exemplo": "Boneco do gráfico: toque para ouvir a explicação dos números do gráfico de períodos",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Bruno",
+  "exemplo": "Bruno",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Bruno (pessoa fictícia): Só mantém; paga apenas a taxa semestral de guarda das cotas.",
+  "exemplo": "Bruno (pessoa fictícia): Só mantém; paga apenas a taxa semestral de guarda das cotas.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "extrato bruno 2024-12",
+   "extrato bruno 2025-01"
+  ]
+ },
+ {
+  "modelo": "CAM{0}",
+  "exemplo": "CAM-1",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Cada aporte e cada resgate paga tarifa fixa de {0}.",
+  "exemplo": "Cada aporte e cada resgate paga tarifa fixa de US$ 10,00.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca",
+   "inicio"
+  ]
+ },
+ {
+  "modelo": "Cada barra é o dinheiro que saiu do seu bolso naquele mês para comprar cotas, com os custos pagos junto. Mês sem barra: você não colocou nada.",
+  "exemplo": "Cada barra é o dinheiro que saiu do seu bolso naquele mês para comprar cotas, com os custos pagos junto. Mês sem barra: você não colocou nada.",
+  "onde": "texto",
+  "telas": [
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Cada barra é o que aquele período deu depois dos custos. Barra para cima: ganho. Barra para baixo: perda. O dinheiro que você colocou ou retirou não entra aqui.",
+  "exemplo": "Cada barra é o que aquele período deu depois dos custos. Barra para cima: ganho. Barra para baixo: perda. O dinheiro que você colocou ou retirou não entra aqui.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Cada barra é o que o mês deu depois dos custos. Barra para cima: ganho. Barra para baixo: perda. O dinheiro que você colocou ou retirou não entra aqui.",
+  "exemplo": "Cada barra é o que o mês deu depois dos custos. Barra para cima: ganho. Barra para baixo: perda. O dinheiro que você colocou ou retirou não entra aqui.",
+  "onde": "texto",
+  "telas": [
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Cada barra é o que você pagou em taxas e tarifas naquele mês. Mês sem barra: nenhum custo.",
+  "exemplo": "Cada barra é o que você pagou em taxas e tarifas naquele mês. Mês sem barra: nenhum custo.",
+  "onde": "texto",
+  "telas": [
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Cada barra é o que você pagou em taxas e tarifas naquele período. Sem barra: nenhum custo.",
+  "exemplo": "Cada barra é o que você pagou em taxas e tarifas naquele período. Sem barra: nenhum custo.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Cada barra é o que você retirou naquele mês, já sem a tarifa de saída. Mês sem barra: nenhuma retirada.",
+  "exemplo": "Cada barra é o que você retirou naquele mês, já sem a tarifa de saída. Mês sem barra: nenhuma retirada.",
+  "onde": "texto",
+  "telas": [
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Cada barra é quanto você tinha no último dia do mês. Ela sobe quando você coloca dinheiro ou quando a cota e o dólar sobem, e cai quando você retira ou quando eles caem.",
+  "exemplo": "Cada barra é quanto você tinha no último dia do mês. Ela sobe quando você coloca dinheiro ou quando a cota e o dólar sobem, e cai quando você retira ou quando eles caem.",
+  "onde": "texto",
+  "telas": [
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Cada cota comprada precisa esperar {0} dias antes de poder ser retirada. A contagem vale para cada compra e continua valendo se a retirada cair em outro mês.",
+  "exemplo": "Cada cota comprada precisa esperar 30 dias antes de poder ser retirada. A contagem vale para cada compra e continua valendo se a retirada cair em outro mês.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Cada linha mostra a multiplicação feita. Os centavos de cada parcela são arredondados só na hora de mostrar.",
+  "exemplo": "Cada linha mostra a multiplicação feita. Os centavos de cada parcela são arredondados só na hora de mostrar.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Cada número tem origem.",
+  "exemplo": "Cada número tem origem.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Cada percentual tem uma base diferente (cotação, valor em reais, dólares). Por isso eles não se somam: o custo total é somado em reais.",
+  "exemplo": "Cada percentual tem uma base diferente (cotação, valor em reais, dólares). Por isso eles não se somam: o custo total é somado em reais.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Calcula tudo no seu aparelho.",
+  "exemplo": "Calcula tudo no seu aparelho.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Carla",
+  "exemplo": "Carla",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Carla (pessoa fictícia): Aporta uma vez e faz dois resgates parciais.",
+  "exemplo": "Carla (pessoa fictícia): Aporta uma vez e faz dois resgates parciais.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Carência",
+  "exemplo": "Carência",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Cenário",
+  "exemplo": "Cenário",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Cenário A: dólar a {0}",
+  "exemplo": "Cenário A: dólar a R$ 5,00",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Cenário B: dólar a {0}",
+  "exemplo": "Cenário B: dólar a R$ 5,50",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Cerca de {0} para cada {1} colocados",
+  "exemplo": "Cerca de R$ 6,18 para cada R$ 100,00 colocados",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Cobranças à parte (taxa de entrada e tarifa)",
+  "exemplo": "Cobranças à parte (taxa de entrada e tarifa)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Colocar dinheiro aumenta o saldo, mas não é ganho: você já tinha esse dinheiro.",
+  "exemplo": "Colocar dinheiro aumenta o saldo, mas não é ganho: você já tinha esse dinheiro.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Colocou",
+  "exemplo": "Colocou",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Com margem de {0} ou mais não sobra nada no resgate.",
+  "exemplo": "Com margem de 100% ou mais não sobra nada no resgate.",
+  "onde": "texto",
+  "telas": [
+   "simule dificil"
+  ]
+ },
+ {
+  "modelo": "Com o câmbio a {0} não dá para comparar: O valor não cobre a tarifa fixa e pelo menos uma cota. Com estes números, o mínimo para levar {1} cota é cerca de {2}.",
+  "exemplo": "Com o câmbio a R$ 5,50 não dá para comparar: O valor não cobre a tarifa fixa e pelo menos uma cota. Com estes números, o mínimo para levar 1 cota é cerca de R$ 113,33.",
+  "onde": "texto",
+  "telas": [
+   "simule valor"
+  ]
+ },
+ {
+  "modelo": "Com o dólar a {0} em vez de {1}, você leva {2} cotas a mais: o dólar mais barato compra menos cotas com o mesmo dinheiro.",
+  "exemplo": "Com o dólar a R$ 5,00 em vez de R$ 5,50, você leva 18 cotas a mais: o dólar mais barato compra menos cotas com o mesmo dinheiro.",
+  "onde": "texto",
+  "telas": [
+   "simule dificil"
+  ]
+ },
+ {
+  "modelo": "Com o dólar a {0} em vez de {1}, você leva {2} cotas a menos: o dólar mais caro compra menos cotas com o mesmo dinheiro.",
+  "exemplo": "Com o dólar a R$ 5,50 em vez de R$ 5,00, você leva 18 cotas a menos: o dólar mais caro compra menos cotas com o mesmo dinheiro.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Com o que eu posso ajudar?",
+  "exemplo": "Com o que eu posso ajudar?",
+  "onde": "texto",
+  "telas": [
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Como analisar por ano.",
+  "exemplo": "Como analisar por ano.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Como analisar por dia.",
+  "exemplo": "Como analisar por dia.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Como analisar por mês.",
+  "exemplo": "Como analisar por mês.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Como analisar por quinzena.",
+  "exemplo": "Como analisar por quinzena.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Como analisar por semana.",
+  "exemplo": "Como analisar por semana.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Como comparar dois períodos.",
+  "exemplo": "Como comparar dois períodos.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Como o saldo de {0} se formou entre {1} e {2}. Os valores exatos estão na lista abaixo.",
+  "exemplo": "Como o saldo de R$ 16.564,80 se formou entre janeiro de 2025 e dezembro de 2025. Os valores exatos estão na lista abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Comparamos só em reais. Eu não digo que um período “vale a pena” mais que o outro: só mostro o que aconteceu.",
+  "exemplo": "Comparamos só em reais. Eu não digo que um período “vale a pena” mais que o outro: só mostro o que aconteceu.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Comparar a melhor com a pior",
+  "exemplo": "Comparar a melhor com a pior",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Comparar dois períodos",
+  "exemplo": "Comparar dois períodos",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Comparação em reais: A, B e a diferença (A menos B)",
+  "exemplo": "Comparação em reais: A, B e a diferença (A menos B)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Comparação para {0} enviados",
+  "exemplo": "Comparação para R$ 10.200,00 enviados",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Compare dois meses no quadro lá embaixo.",
+  "exemplo": "Compare dois meses no quadro lá embaixo.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Compare o saldo do começo com o do fim.",
+  "exemplo": "Compare o saldo do começo com o do fim.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Comprovante de endereço (simulado)",
+  "exemplo": "Comprovante de endereço (simulado)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Conferido por fora.",
+  "exemplo": "Conferido por fora.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Conferir se a conta fecha",
+  "exemplo": "Conferir se a conta fecha",
+  "onde": "texto",
+  "telas": [
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Conferência de identidade. Processo em que a instituição confirma quem você é, com documentos. Neste projeto os documentos são inventados e nada é enviado. Pendência de documento não é desconto.",
+  "exemplo": "Conferência de identidade. Processo em que a instituição confirma quem você é, com documentos. Neste projeto os documentos são inventados e nada é enviado. Pendência de documento não é desconto.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Conferência: {0} (cota) {1} (dólar) {2} (custos) = {3}.",
+  "exemplo": "Conferência: + R$ 7,27 (cota) − R$ 10,18 (dólar) + R$ 26,30 (custos) = + R$ 23,39.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Confiança — Saldo Explicado",
+  "exemplo": "Confiança — Saldo Explicado",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Conta",
+  "exemplo": "Conta",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Conte quantos meses foram para cima e quantos para baixo.",
+  "exemplo": "Conte quantos meses foram para cima e quantos para baixo.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Conversão para dólar",
+  "exemplo": "Conversão para dólar",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Conversão para dólar: {0} ÷ {1} = {2}",
+  "exemplo": "Conversão para dólar: R$ 10.098,00 ÷ 5,10 = US$ 1.980,00",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "kyc",
+   "link"
+  ]
+ },
+ {
+  "modelo": "Conversão para reais: {0} × {1} = {2} (CAM{3})",
+  "exemplo": "Conversão para reais: US$ 1.960,00 × 4,90 = R$ 9.604,00 (CAM-2)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Copiar o link desta simulação",
+  "exemplo": "Copiar o link desta simulação",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Cota",
+  "exemplo": "Cota",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Cota no fim",
+  "exemplo": "Cota no fim",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Cota {0} · dólar {1} · custos {2}",
+  "exemplo": "Cota + R$ 1.509,01 · dólar − R$ 42,08 · custos − R$ 665,40",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Cota:",
+  "exemplo": "Cota:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Cotas (no dólar de referência): {0} ({1})",
+  "exemplo": "Cotas (no dólar de referência): R$ 9.850,00 (96,6%)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Cotas compradas",
+  "exemplo": "Cotas compradas",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Cotas compradas: {0} ÷ {1} (só cotas inteiras) = {2} cota",
+  "exemplo": "Cotas compradas: US$ 10,00 ÷ US$ 10,00 (só cotas inteiras) = 1 cota",
+  "onde": "texto",
+  "telas": [
+   "simule valor"
+  ]
+ },
+ {
+  "modelo": "Cotas compradas: {0} ÷ {1} (só cotas inteiras) = {2} cotas",
+  "exemplo": "Cotas compradas: US$ 1.970,00 ÷ US$ 10,00 (só cotas inteiras) = 197 cotas",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "kyc",
+   "link"
+  ]
+ },
+ {
+  "modelo": "Cotas inteiras",
+  "exemplo": "Cotas inteiras",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Cotas que você leva",
+  "exemplo": "Cotas que você leva",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Cotas que você tem",
+  "exemplo": "Cotas que você tem",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Cotas resgatadas: {0} cotas × {1} = {2} (SIM{3})",
+  "exemplo": "Cotas resgatadas: 197 cotas × US$ 10,00 = US$ 1.970,00 (SIM-2)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Cotas só podem ser resgatadas {0} dias depois da compra. A contagem usa a data da compra de cada lote e vale também quando o resgate acontece em outro mês. A posição de abertura não tem carência.",
+  "exemplo": "Cotas só podem ser resgatadas 30 dias depois da compra. A contagem usa a data da compra de cada lote e vale também quando o resgate acontece em outro mês. A posição de abertura não tem carência.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Cotações usadas: C{0}{1} e C{2}{3} ({4} a {5}; câmbio {6} a {7}).",
+  "exemplo": "Cotações usadas: C-2025-11 e C-2025-12 (US$ 11,00 a US$ 11,20; câmbio 4,95 a 5,10).",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Cuidado:",
+  "exemplo": "Cuidado:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Custo total (com a margem do câmbio)",
+  "exemplo": "Custo total (com a margem do câmbio)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Custo total da operação: {0} ({1} do que você enviou)",
+  "exemplo": "Custo total da operação: R$ 350,00 (3,4% do que você enviou)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Custo total:",
+  "exemplo": "Custo total:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Custos",
+  "exemplo": "Custos",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Custos de cada mês",
+  "exemplo": "Custos de cada mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Custos de cada mês, de {0} a {1}. Cada coluna é um botão: ative para ver aquele mês. Os valores exatos estão na tabela logo abaixo.",
+  "exemplo": "Custos de cada mês, de janeiro de 2025 a dezembro de 2025. Cada coluna é um botão: ative para ver aquele mês. Os valores exatos estão na tabela logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "serie",
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Custos de cada mês.",
+  "exemplo": "Custos de cada mês.",
+  "onde": "texto",
+  "telas": [
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Custos do período",
+  "exemplo": "Custos do período",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Custos pagos",
+  "exemplo": "Custos pagos",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Custos pagos por ano",
+  "exemplo": "Custos pagos por ano",
+  "onde": "texto",
+  "telas": [
+   "ajudante",
+   "ajudante opcoes",
+   "analise"
+  ]
+ },
+ {
+  "modelo": "Custos pagos por ano.",
+  "exemplo": "Custos pagos por ano.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Custos pagos por ano. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "Custos pagos por ano. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "ajudante",
+   "ajudante opcoes",
+   "analise"
+  ]
+ },
+ {
+  "modelo": "Custos pagos por dia",
+  "exemplo": "Custos pagos por dia",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Custos pagos por dia.",
+  "exemplo": "Custos pagos por dia.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Custos pagos por dia. Escolha o dia na lista logo acima do gráfico. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "Custos pagos por dia. Escolha o dia na lista logo acima do gráfico. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Custos pagos por mês",
+  "exemplo": "Custos pagos por mês",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Custos pagos por mês.",
+  "exemplo": "Custos pagos por mês.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Custos pagos por mês. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "Custos pagos por mês. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Custos pagos por quinzena",
+  "exemplo": "Custos pagos por quinzena",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Custos pagos por quinzena.",
+  "exemplo": "Custos pagos por quinzena.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Custos pagos por quinzena. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "Custos pagos por quinzena. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Custos pagos por semana",
+  "exemplo": "Custos pagos por semana",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Custos pagos por semana.",
+  "exemplo": "Custos pagos por semana.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Custos pagos por semana. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "Custos pagos por semana. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Custos:",
+  "exemplo": "Custos:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Custos: {0}",
+  "exemplo": "Custos: − R$ 665,40",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "C{0}{1}",
+  "exemplo": "C-2025-12",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Câmbio aplicado",
+  "exemplo": "Câmbio aplicado",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Câmbio aplicado (com margem)",
+  "exemplo": "Câmbio aplicado (com margem)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Câmbio aplicado (com margem): {0} × {1} = {2}",
+  "exemplo": "Câmbio aplicado (com margem): 5,00 × 1,02 = 5,10",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "kyc",
+   "link"
+  ]
+ },
+ {
+  "modelo": "Câmbio aplicado:",
+  "exemplo": "Câmbio aplicado:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Câmbio de referência",
+  "exemplo": "Câmbio de referência",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Câmbio de referência (R$ por US$)",
+  "exemplo": "Câmbio de referência (R$ por US$)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Câmbio de referência:",
+  "exemplo": "Câmbio de referência:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Câmbio de venda (com margem): {0} × {1} = {2} (CAM{3})",
+  "exemplo": "Câmbio de venda (com margem): 5,00 × 0,98 = 4,90 (CAM-1)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Câmbio e taxa arredondam meio acima; a conversão para dólar e o número de cotas arredondam para baixo. A sobra não vira cota.",
+  "exemplo": "Câmbio e taxa arredondam meio acima; a conversão para dólar e o número de cotas arredondam para baixo. A sobra não vira cota.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Código SHA{0} dos arquivos de dados. Se alguém mudar uma vírgula, o código muda. Ele só prova que o arquivo não mudou em relação a um código que você já tenha obtido por outro caminho confiável (por exemplo, o repositório oficial).",
+  "exemplo": "Código SHA-256 dos arquivos de dados. Se alguém mudar uma vírgula, o código muda. Ele só prova que o arquivo não mudou em relação a um código que você já tenha obtido por outro caminho confiável (por exemplo, o repositório oficial).",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Dados que não batem",
+  "exemplo": "Dados que não batem",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Dados {0} inventados.",
+  "exemplo": "Dados 100% inventados.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "De onde vem o seu saldo",
+  "exemplo": "De onde vem o seu saldo",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "De onde vem o seu saldo?",
+  "exemplo": "De onde vem o seu saldo?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "De {0} enviados, {1} viram cotas e {2} são cobranças à parte (taxa de entrada e tarifa). Não sobra nada.",
+  "exemplo": "De R$ 10.200,00 enviados, R$ 10.047,00 viram cotas e R$ 153,00 são cobranças à parte (taxa de entrada e tarifa). Não sobra nada.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "De {0} enviados, {1} viram cotas, {2} são cobranças à parte (taxa de entrada e tarifa) e {3} ficam de sobra: não viram cota, mas também não são custo.",
+  "exemplo": "De R$ 300,00 enviados, R$ 204,00 viram cotas, R$ 54,00 são cobranças à parte (taxa de entrada e tarifa) e R$ 42,00 ficam de sobra: não viram cota, mas também não são custo.",
+  "onde": "texto",
+  "telas": [
+   "simule dificil",
+   "simule valor"
+  ]
+ },
+ {
+  "modelo": "De {0} enviados, {1} vão para custos ({2}): a taxa de entrada ({3}), a tarifa fixa ({4}) e a margem do câmbio ({5}), que vem embutida no dólar mais caro.",
+  "exemplo": "De R$ 10.200,00 enviados, R$ 350,00 vão para custos (3,4%): a taxa de entrada (R$ 102,00), a tarifa fixa (R$ 51,00) e a margem do câmbio (R$ 197,00), que vem embutida no dólar mais caro.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "link",
+   "ponte"
+  ]
+ },
+ {
+  "modelo": "De {0} enviados: Cotas (no dólar de referência): {1} ({2}); Margem do câmbio: {3} ({4}); Taxa de entrada: {5} ({6}); Tarifa fixa: {7} ({8}).",
+  "exemplo": "De R$ 10.200,00 enviados: Cotas (no dólar de referência): R$ 9.850,00 (96,6%); Margem do câmbio: R$ 197,00 (1,9%); Taxa de entrada: R$ 102,00 (1,0%); Tarifa fixa: R$ 51,00 (0,5%).",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "De {0} enviados: Cotas (no dólar de referência): {1} ({2}); Sobra: {3} ({4}); Margem do câmbio: {5} ({6}); Taxa de entrada: {7} ({8}); Tarifa fixa: {9} ({10}).",
+  "exemplo": "De R$ 300,00 enviados: Cotas (no dólar de referência): R$ 200,00 (66,7%); Sobra: R$ 42,00 (14,0%); Margem do câmbio: R$ 4,00 (1,3%); Taxa de entrada: R$ 3,00 (1,0%); Tarifa fixa: R$ 51,00 (17,0%).",
+  "onde": "aria-label",
+  "telas": [
+   "simule dificil",
+   "simule valor"
+  ]
+ },
+ {
+  "modelo": "Declaração de origem dos recursos",
+  "exemplo": "Declaração de origem dos recursos",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Demonstração com",
+  "exemplo": "Demonstração com",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Dia",
+  "exemplo": "Dia",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Dia em que você comprou ou vendeu mostra custos. Dia comum só mostra o mercado mexendo.",
+  "exemplo": "Dia em que você comprou ou vendeu mostra custos. Dia comum só mostra o mercado mexendo.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Difícil",
+  "exemplo": "Difícil",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Diminuir a letra",
+  "exemplo": "Diminuir a letra",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Dinheiro colocado ou retirado muda o saldo, mas não é resultado: a comparação de “quem foi melhor” usa só o resultado líquido.",
+  "exemplo": "Dinheiro colocado ou retirado muda o saldo, mas não é resultado: a comparação de “quem foi melhor” usa só o resultado líquido.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Dinheiro que você colocou",
+  "exemplo": "Dinheiro que você colocou",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Dinheiro que você colocou. É o que saiu do seu bolso para comprar cotas, mais os custos pagos junto. Aporte não é ganho: aumenta o saldo, mas você já tinha esse dinheiro.",
+  "exemplo": "Dinheiro que você colocou. É o que saiu do seu bolso para comprar cotas, mais os custos pagos junto. Aporte não é ganho: aumenta o saldo, mas você já tinha esse dinheiro.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Dinheiro que você retirou",
+  "exemplo": "Dinheiro que você retirou",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Dinheiro que você retirou. É o valor das cotas vendidas, já descontada a tarifa. Diminui o saldo, mas não é perda.",
+  "exemplo": "Dinheiro que você retirou. É o valor das cotas vendidas, já descontada a tarifa. Diminui o saldo, mas não é perda.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Do início ao fim de {0}",
+  "exemplo": "Do início ao fim de dezembro de 2025",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Do início até aqui",
+  "exemplo": "Do início até aqui",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Documentos (exemplo fictício)",
+  "exemplo": "Documentos (exemplo fictício)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Dois cenários lado a lado",
+  "exemplo": "Dois cenários lado a lado",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Dá para conferir.",
+  "exemplo": "Dá para conferir.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Dá para ganhar dinheiro com isso?",
+  "exemplo": "Dá para ganhar dinheiro com isso?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Dólar",
+  "exemplo": "Dólar",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Dólar (R$ por US$)",
+  "exemplo": "Dólar (R$ por US$)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Dólar no fim",
+  "exemplo": "Dólar no fim",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Dólar no fim de cada mês",
+  "exemplo": "Dólar no fim de cada mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Dólar no fim de cada mês, de {0} a {1}. Cada coluna é um botão: ative para ver aquele mês. Os valores exatos estão na tabela logo abaixo.",
+  "exemplo": "Dólar no fim de cada mês, de janeiro de 2025 a dezembro de 2025. Cada coluna é um botão: ative para ver aquele mês. Os valores exatos estão na tabela logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Dólar no fim de cada mês.",
+  "exemplo": "Dólar no fim de cada mês.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Dólares americanos (US$) por cota, no último dia do mês.",
+  "exemplo": "Dólares americanos (US$) por cota, no último dia do mês.",
+  "onde": "texto",
+  "telas": [
+   "serie",
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "E na volta? De cotas para reais",
+  "exemplo": "E na volta? De cotas para reais",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "E o valor que você enviou?",
+  "exemplo": "E o valor que você enviou?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ponte"
+  ]
+ },
+ {
+  "modelo": "E se o câmbio fosse {0}?",
+  "exemplo": "E se o câmbio fosse R$ 5,50?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Efeito da cota",
+  "exemplo": "Efeito da cota",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Efeito do dólar",
+  "exemplo": "Efeito do dólar",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Ele mostra como um extrato pode explicar um investimento feito numa corretora: quanto você tem, o que mudou e por quê.",
+  "exemplo": "Ele mostra como um extrato pode explicar um investimento feito numa corretora: quanto você tem, o que mudou e por quê.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Ele pode mudar de um mês para o outro mesmo que você não faça nada, porque o preço da cota e o dólar mudam.",
+  "exemplo": "Ele pode mudar de um mês para o outro mesmo que você não faça nada, porque o preço da cota e o dólar mudam.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Em cada mês, o que você tinha no começo, mais o que colocou, menos o que retirou, mais o resultado do mês, tem de dar exatamente o que você tem no fim. Conferido agora, no seu navegador: ✓ fechou em {0} de {1} meses.",
+  "exemplo": "Em cada mês, o que você tinha no começo, mais o que colocou, menos o que retirou, mais o resultado do mês, tem de dar exatamente o que você tem no fim. Conferido agora, no seu navegador: ✓ fechou em 36 de 36 meses.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Em palavras",
+  "exemplo": "Em palavras",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Em {0}, do saldo que você tinha no início do mês ao saldo do fim do mês.",
+  "exemplo": "Em janeiro de 2025, do saldo que você tinha no início do mês ao saldo do fim do mês.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise sel",
+   "extrato ana 2025-01"
+  ]
+ },
+ {
+  "modelo": "Em {0}, o efeito da cota foi {1} e o do dólar foi {2}. Aqui estão os números de onde eles vêm:",
+  "exemplo": "Em dezembro de 2025, o efeito da cota foi + R$ 282,33 e o do dólar foi + R$ 467,04. Aqui estão os números de onde eles vêm:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Em {0}, o valor é {1}, abaixo do mês anterior ({2}) em {3}.",
+  "exemplo": "Em junho de 2025, o valor é − R$ 223,20, abaixo do mês anterior (maio de 2025) em R$ 426,20.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Em {0}, o valor é {1}, acima do mês anterior ({2}) em {3}.",
+  "exemplo": "Em junho de 2025, o valor é R$ 25,00, acima do mês anterior (maio de 2025) em R$ 25,00.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Em {0}, o valor é {1}. É o primeiro mês do extrato, então não há mês anterior para comparar.",
+  "exemplo": "Em janeiro de 2025, o valor é R$ 5,10. É o primeiro mês do extrato, então não há mês anterior para comparar.",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "English",
+  "exemplo": "English",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Entender cada campo da simulação",
+  "exemplo": "Entender cada campo da simulação",
+  "onde": "texto",
+  "telas": [
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Entender o que cada número significa",
+  "exemplo": "Entender o que cada número significa",
+  "onde": "texto",
+  "telas": [
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Envie o comprovante de endereço. Até chegar, o envio fica parado; nenhum valor é descontado por isso.",
+  "exemplo": "Envie o comprovante de endereço. Até chegar, o envio fica parado; nenhum valor é descontado por isso.",
+  "onde": "texto",
+  "telas": [
+   "kyc"
+  ]
+ },
+ {
+  "modelo": "Escolha A e B. O melhor é comparar períodos do mesmo tamanho: quinzena com quinzena, mês com mês.",
+  "exemplo": "Escolha A e B. O melhor é comparar períodos do mesmo tamanho: quinzena com quinzena, mês com mês.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Escolha dois dias para ver onde foi melhor.",
+  "exemplo": "Escolha dois dias para ver onde foi melhor.",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Escolha dois meses para ver onde foi melhor.",
+  "exemplo": "Escolha dois meses para ver onde foi melhor.",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Escolha dois períodos diferentes para comparar.",
+  "exemplo": "Escolha dois períodos diferentes para comparar.",
+  "onde": "texto",
+  "telas": [
+   "analise radio",
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Escolha duas quinzenas para ver onde foi melhor.",
+  "exemplo": "Escolha duas quinzenas para ver onde foi melhor.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Escolha duas semanas para ver onde foi melhor.",
+  "exemplo": "Escolha duas semanas para ver onde foi melhor.",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Escolha “{0} meses até aqui” ou “Do início até aqui” lá em cima para ver quanto você colocou, retirou, pagou de custos e quanto o saldo variou no período.",
+  "exemplo": "Escolha “3 meses até aqui” ou “Do início até aqui” lá em cima para ver quanto você colocou, retirou, pagou de custos e quanto o saldo variou no período.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise sel",
+   "extrato ana 2025-01"
+  ]
+ },
+ {
+  "modelo": "Escreva quantas cotas quer resgatar (pelo menos {0}).",
+  "exemplo": "Escreva quantas cotas quer resgatar (pelo menos 1).",
+  "onde": "texto",
+  "telas": [
+   "resgate"
+  ]
+ },
+ {
+  "modelo": "Escreva um número inteiro de cotas, como {0}",
+  "exemplo": "Escreva um número inteiro de cotas, como 10.",
+  "onde": "texto",
+  "telas": [
+   "resgate"
+  ]
+ },
+ {
+  "modelo": "Essa diferença veio principalmente da cota.",
+  "exemplo": "Essa diferença veio principalmente da cota.",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Essa diferença veio principalmente do dólar.",
+  "exemplo": "Essa diferença veio principalmente do dólar.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Essa diferença veio principalmente dos custos.",
+  "exemplo": "Essa diferença veio principalmente dos custos.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Estas semanas não são as do calendário (domingo a sábado): são blocos do mês. O último bloco pode ter só {0} a {1} dias, então ele quase sempre tem menos movimento. O aviso da comparação diz quando os dias são diferentes.",
+  "exemplo": "Estas semanas não são as do calendário (domingo a sábado): são blocos do mês. O último bloco pode ter só 1 a 3 dias, então ele quase sempre tem menos movimento. O aviso da comparação diz quando os dias são diferentes.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Estes são os custos desta demonstração:",
+  "exemplo": "Estes são os custos desta demonstração:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Estes são os três ajudantes do Saldo Explicado. Passe o mouse (ou toque) em um deles para saber o que ele faz.",
+  "exemplo": "Estes são os três ajudantes do Saldo Explicado. Passe o mouse (ou toque) em um deles para saber o que ele faz.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Eu apareço ao lado das palavras difíceis e dos números. Toque em mim e eu explico em frases curtas.",
+  "exemplo": "Eu apareço ao lado das palavras difíceis e dos números. Toque em mim e eu explico em frases curtas.",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "Eu digo se a sua simulação está boa ou não e explico por quê: quanto vai para custos e quanto sobra.",
+  "exemplo": "Eu digo se a sua simulação está boa ou não e explico por quê: quanto vai para custos e quanto sobra.",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "Eu explico os números do gráfico: o maior, o menor, quanto deu no total e o que cada barra quer dizer.",
+  "exemplo": "Eu explico os números do gráfico: o maior, o menor, quanto deu no total e o que cada barra quer dizer.",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "Eu falo só de custo e de sobra. Não digo se o investimento vai render.",
+  "exemplo": "Eu falo só de custo e de sobra. Não digo se o investimento vai render.",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "Eu fico junto dos gráficos. Toque em mim e eu digo o que cada barra mostra, qual período foi o maior e qual foi o menor.",
+  "exemplo": "Eu fico junto dos gráficos. Toque em mim e eu digo o que cada barra mostra, qual período foi o maior e qual foi o menor.",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "Eu fico na tela Simule. Depois que você simula uma entrada, toque em mim: eu digo se o custo está baixo, médio ou alto e por quê.",
+  "exemplo": "Eu fico na tela Simule. Depois que você simula uma entrada, toque em mim: eu digo se o custo está baixo, médio ou alto e por quê.",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "Eu só explico como ler os números. Não digo o que você deve fazer com o seu dinheiro.",
+  "exemplo": "Eu só explico como ler os números. Não digo o que você deve fazer com o seu dinheiro.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Eu só explico o que o gráfico mostra, com os números dele. Não digo o que você deve fazer.",
+  "exemplo": "Eu só explico o que o gráfico mostra, com os números dele. Não digo o que você deve fazer.",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "Eu tiro as suas dúvidas: explico cada palavra e ensino a analisar o extrato por dia, semana, quinzena, mês e ano.",
+  "exemplo": "Eu tiro as suas dúvidas: explico cada palavra e ensino a analisar o extrato por dia, semana, quinzena, mês e ano.",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "Falta o comprovante",
+  "exemplo": "Falta o comprovante",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Fechar",
+  "exemplo": "Fechar",
+  "onde": "texto",
+  "telas": [
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Ficha cadastral",
+  "exemplo": "Ficha cadastral",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Fim do mês",
+  "exemplo": "Fim do mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Fácil",
+  "exemplo": "Fácil",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Ida e volta no mesmo dólar: você enviou {0} e receberia {1}. A diferença de {2} são os custos das duas pontas e a sobra que não virou cota.",
+  "exemplo": "Ida e volta no mesmo dólar: você enviou R$ 300,00 e receberia R$ 147,00. A diferença de R$ 153,00 são os custos das duas pontas e a sobra que não virou cota.",
+  "onde": "texto",
+  "telas": [
+   "simule valor"
+  ]
+ },
+ {
+  "modelo": "Ida e volta no mesmo dólar: você enviou {0} e receberia {1}. A diferença de {2} são os custos das duas pontas.",
+  "exemplo": "Ida e volta no mesmo dólar: você enviou R$ 10.200,00 e receberia R$ 9.604,00. A diferença de R$ 596,00 são os custos das duas pontas.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Identificador TESTE{0} · Pessoa Fictícia da Silva · FICTÍCIO",
+  "exemplo": "Identificador TESTE-001 · Pessoa Fictícia da Silva · FICTÍCIO",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Idioma / Language",
+  "exemplo": "Idioma / Language",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Impressão digital dos dados",
+  "exemplo": "Impressão digital dos dados",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Investidor",
+  "exemplo": "Investidor",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Investimento em cotas em dólar pode subir e pode cair: nos exemplos há meses negativos, como {0} da Ana. Isto não é recomendação de investimento.",
+  "exemplo": "Investimento em cotas em dólar pode subir e pode cair: nos exemplos há meses negativos, como abril de 2025 da Ana. Isto não é recomendação de investimento.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Início do mês",
+  "exemplo": "Início do mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Início — Saldo Explicado",
+  "exemplo": "Início — Saldo Explicado",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Ir para o Simule →",
+  "exemplo": "Ir para o Simule →",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "Ir para o conteúdo",
+  "exemplo": "Ir para o conteúdo",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Item",
+  "exemplo": "Item",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "KYC",
+  "exemplo": "KYC",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "KYC:",
+  "exemplo": "KYC:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Leia os avisos: eles contam quando a comparação não é justa, por exemplo se você tinha mais cotas num período.",
+  "exemplo": "Leia os avisos: eles contam quando a comparação não é justa, por exemplo se você tinha mais cotas num período.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Lembrete: nesta demonstração, cotas só podem ser resgatadas {0} dias depois da compra (regra REG{1}).",
+  "exemplo": "Lembrete: nesta demonstração, cotas só podem ser resgatadas 30 dias depois da compra (regra REG-7.2).",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Letra {0}",
+  "exemplo": "Letra 100%",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Limite de custo:",
+  "exemplo": "Limite de custo:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Linhas de origem de {0}",
+  "exemplo": "Linhas de origem de dezembro de 2025",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Linhas de origem:",
+  "exemplo": "Linhas de origem:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Link copiado. Quem abrir vê esta mesma simulação.",
+  "exemplo": "Link copiado. Quem abrir vê esta mesma simulação.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "link",
+   "ponte"
+  ]
+ },
+ {
+  "modelo": "Link desta simulação",
+  "exemplo": "Link desta simulação",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Marcado agora: Semana {0} de {1} (dias {2} a {3}), com {4}.",
+  "exemplo": "Marcado agora: Semana 5 de junho (dias 29 a 30), com R$ 0,00.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Marcado agora: {0} de {1}, com {2}.",
+  "exemplo": "Marcado agora: 30 de junho, com − R$ 13,09.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Marcado agora: {0}, com {1}.",
+  "exemplo": "Marcado agora: junho de 2025, com R$ 75,00.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Marcado agora: {0}ª quinzena de {1} (dias {2} a {3}), com {4}.",
+  "exemplo": "Marcado agora: 2ª quinzena de abril (dias 16 a 30), com − R$ 211,05.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Margem do câmbio (%, o spread)",
+  "exemplo": "Margem do câmbio (%, o spread)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Margem do câmbio (spread)",
+  "exemplo": "Margem do câmbio (spread)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Margem do câmbio (spread):",
+  "exemplo": "Margem do câmbio (spread):",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Margem do câmbio: {0} ({1})",
+  "exemplo": "Margem do câmbio: R$ 197,00 (1,9%)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Mercado neste período: a cota foi de {0} para {1} e o dólar de {2} para {3}. Você tinha {4} cotas no começo e {5} no fim. O começo é medido na cotação do dia anterior ao primeiro dia do período.",
+  "exemplo": "Mercado neste período: a cota foi de US$ 11,10 para US$ 11,20 e o dólar de R$ 5,03 para R$ 5,10. Você tinha 290 cotas no começo e 290 no fim. O começo é medido na cotação do dia anterior ao primeiro dia do período.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Mesmas regras, ao contrário: o dólar de venda é {0} menos a margem, e a tarifa fixa é cobrada de novo.",
+  "exemplo": "Mesmas regras, ao contrário: o dólar de venda é R$ 5,00 menos a margem, e a tarifa fixa é cobrada de novo.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Mesmo valor enviado, só muda o dólar. Assim dá para ver quanto o câmbio pesa.",
+  "exemplo": "Mesmo valor enviado, só muda o dólar. Assim dá para ver quanto o câmbio pesa.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Mesmos números do gráfico, mês a mês",
+  "exemplo": "Mesmos números do gráfico, mês a mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Mesmos números, em ordem",
+  "exemplo": "Mesmos números, em ordem",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Meu extrato",
+  "exemplo": "Meu extrato",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Meu extrato — Saldo Explicado",
+  "exemplo": "Meu extrato — Saldo Explicado",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Minha régua nesta demonstração, sobre o custo total: até {0} é baixo, até {1} é médio e acima disso é alto; sobra acima de {2} também pede atenção. Eu avalio só o custo e o aproveitamento do dinheiro desta simulação. Não sei se o investimento vai render, e isto não é recomendação.",
+  "exemplo": "Minha régua nesta demonstração, sobre o custo total: até 4,0% é baixo, até 8,0% é médio e acima disso é alto; sobra acima de 5,0% também pede atenção. Eu avalio só o custo e o aproveitamento do dinheiro desta simulação. Não sei se o investimento vai render, e isto não é recomendação.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "link",
+   "ponte"
+  ]
+ },
+ {
+  "modelo": "Modo noite",
+  "exemplo": "Modo noite",
+  "onde": "title",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Mostramos de onde eles vêm e como conferimos cada conta.",
+  "exemplo": "Mostramos de onde eles vêm e como conferimos cada conta.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Mostrando as quinzenas dos {0} meses até {1}.",
+  "exemplo": "Mostrando as quinzenas dos 6 meses até dezembro de 2025.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Mostrando as semanas de {0}. Para ver outro mês, troque o mês lá em cima.",
+  "exemplo": "Mostrando as semanas de junho de 2025. Para ver outro mês, troque o mês lá em cima.",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Mostrando os dias de {0}. Para ver outro mês, troque o mês lá em cima.",
+  "exemplo": "Mostrando os dias de junho de 2025. Para ver outro mês, troque o mês lá em cima.",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Mostrando os meses do ano, e embaixo a conta do ano inteiro.",
+  "exemplo": "Mostrando os meses do ano, e embaixo a conta do ano inteiro.",
+  "onde": "texto",
+  "telas": [
+   "ajudante",
+   "ajudante opcoes",
+   "analise"
+  ]
+ },
+ {
+  "modelo": "Mostrando todos os meses do extrato.",
+  "exemplo": "Mostrando todos os meses do extrato.",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Mostre a conta",
+  "exemplo": "Mostre a conta",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "kyc",
+   "link"
+  ]
+ },
+ {
+  "modelo": "Mostre a conta deste mês",
+  "exemplo": "Mostre a conta deste mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Mudar o valor que eu envio",
+  "exemplo": "Mudar o valor que eu envio",
+  "onde": "texto",
+  "telas": [
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Mudar para o modo noite (fundo escuro)",
+  "exemplo": "Mudar para o modo noite (fundo escuro)",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "M{0}",
+  "exemplo": "M-001",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Médio",
+  "exemplo": "Médio",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Mês",
+  "exemplo": "Mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Mês anterior: {0} · igual",
+  "exemplo": "Mês anterior: R$ 0,00 · igual",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Mês anterior: {0} · {1}",
+  "exemplo": "Mês anterior: R$ 15.246,00 · + R$ 1.318,80",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Mês é o retrato de sempre: do dia {0} ao último dia. O gráfico mostra todos os meses do extrato.",
+  "exemplo": "Mês é o retrato de sempre: do dia 1 ao último dia. O gráfico mostra todos os meses do extrato.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Na primeira cotação desta demonstração ({0}), {1} cota valia {2}. Na última ({3}), valia {4}, cerca de {5} com o dólar a {6}.",
+  "exemplo": "Na primeira cotação desta demonstração (dezembro de 2024), 1 cota valia US$ 10,00. Na última (dezembro de 2025), valia US$ 11,20, cerca de R$ 57,12 com o dólar a R$ 5,10.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Na remessa simulada (tela Simule), cobra-se {0} sobre o valor em reais enviado, antes do câmbio. Os extratos de exemplo de Ana, Bruno e Carla começam com o dinheiro já convertido; por isso mostram só tarifa e custódia, sem essa taxa.",
+  "exemplo": "Na remessa simulada (tela Simule), cobra-se 1% sobre o valor em reais enviado, antes do câmbio. Os extratos de exemplo de Ana, Bruno e Carla começam com o dinheiro já convertido; por isso mostram só tarifa e custódia, sem essa taxa.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca",
+   "inicio"
+  ]
+ },
+ {
+  "modelo": "Nada a fazer.",
+  "exemplo": "Nada a fazer.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Nenhum aporte neste mês",
+  "exemplo": "Nenhum aporte neste mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise sel",
+   "extrato bruno 2025-01"
+  ]
+ },
+ {
+  "modelo": "Nenhum resgate neste mês",
+  "exemplo": "Nenhum resgate neste mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Nenhum resgate no período",
+  "exemplo": "Nenhum resgate no período",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Nenhum sistema é {0} seguro. Esta é uma demonstração e não mexe com dinheiro de verdade. Um produto real precisaria de login, controles no servidor e revisão jurídica.",
+  "exemplo": "Nenhum sistema é 100% seguro. Esta é uma demonstração e não mexe com dinheiro de verdade. Um produto real precisaria de login, controles no servidor e revisão jurídica.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Nesta simulação, {0} cota custa {1}, cerca de {2} no câmbio aplicado de {3}. A taxa de entrada e a tarifa fixa são cobradas à parte.",
+  "exemplo": "Nesta simulação, 1 cota custa US$ 10,00, cerca de R$ 51,00 no câmbio aplicado de R$ 5,10. A taxa de entrada e a tarifa fixa são cobradas à parte.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Neste caso:",
+  "exemplo": "Neste caso:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Neste mês você não aportou nem resgatou: nenhuma linha em movimentos.csv.",
+  "exemplo": "Neste mês você não aportou nem resgatou: nenhuma linha em movimentos.csv.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise sel",
+   "extrato bruno 2025-01"
+  ]
+ },
+ {
+  "modelo": "Neste período você não colocou nem retirou nada: só o mercado mexeu.",
+  "exemplo": "Neste período você não colocou nem retirou nada: só o mercado mexeu.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "No ano, compare dois meses.",
+  "exemplo": "No ano, compare dois meses.",
+  "onde": "texto",
+  "telas": [
+   "ajudante",
+   "ajudante opcoes",
+   "analise"
+  ]
+ },
+ {
+  "modelo": "No dólar de referência, essas cotas valem {0}. A diferença de {1} é a tarifa e a margem do câmbio na saída. Na saída não há taxa de entrada.",
+  "exemplo": "No dólar de referência, essas cotas valem R$ 9.850,00. A diferença de R$ 246,00 é a tarifa e a margem do câmbio na saída. Na saída não há taxa de entrada.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "No extrato de {0}",
+  "exemplo": "No extrato de janeiro de 2025",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ponte"
+  ]
+ },
+ {
+  "modelo": "No fim de {0} você tem {1} ({2} cotas).",
+  "exemplo": "No fim de dezembro de 2025 você tem R$ 16.564,80 (290 cotas).",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "No gráfico ↓",
+  "exemplo": "No gráfico ↓",
+  "onde": "texto",
+  "telas": [
+   "extrato ana 2024-12",
+   "extrato ana 2025-01",
+   "extrato ana 2025-02"
+  ]
+ },
+ {
+  "modelo": "No período marcado ({0} a {1}), o valor foi de {2} para {3}.",
+  "exemplo": "No período marcado (janeiro de 2025 a junho de 2025), o valor foi de R$ 15.606,00 para R$ 11.592,00.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Nos dois cenários você leva o mesmo número de cotas.",
+  "exemplo": "Nos dois cenários você leva o mesmo número de cotas.",
+  "onde": "texto",
+  "telas": [
+   "simule valor"
+  ]
+ },
+ {
+  "modelo": "Numa versão de verdade, quem manda os números é a instituição onde você investe: as compras, as retiradas, as taxas e as cotações. O extrato só organiza e explica, e mostra de qual linha veio cada número.",
+  "exemplo": "Numa versão de verdade, quem manda os números é a instituição onde você investe: as compras, as retiradas, as taxas e as cotações. O extrato só organiza e explica, e mostra de qual linha veio cada número.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Não houve sobra.",
+  "exemplo": "Não houve sobra.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ponte"
+  ]
+ },
+ {
+  "modelo": "Não pede nada de você.",
+  "exemplo": "Não pede nada de você.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Não perguntar mais",
+  "exemplo": "Não perguntar mais",
+  "onde": "texto",
+  "telas": [
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Não tem cadastro, CPF, e-mail nem senha. O site não usa cookies e não rastreia quem entra.",
+  "exemplo": "Não tem cadastro, CPF, e-mail nem senha. O site não usa cookies e não rastreia quem entra.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Não. Este site não compra nem vende cotas, não pede conta e não recebe dinheiro. É uma demonstração com dados inventados.",
+  "exemplo": "Não. Este site não compra nem vende cotas, não pede conta e não recebe dinheiro. É uma demonstração com dados inventados.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Nível",
+  "exemplo": "Nível",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O ajudante do canto da tela pergunta se você precisa de ajuda.",
+  "exemplo": "O ajudante do canto da tela pergunta se você precisa de ajuda.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O ano junta tudo: do começo do primeiro mês ao fim do último. As barras mostram cada mês dentro do ano.",
+  "exemplo": "O ano junta tudo: do começo do primeiro mês ao fim do último. As barras mostram cada mês dentro do ano.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "O caminho do dinheiro",
+  "exemplo": "O caminho do dinheiro",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O campo \"Câmbio de referência\" não está num formato que eu entenda. Escreva um número positivo, como {0} (até {1} casas depois da vírgula).",
+  "exemplo": "O campo \"Câmbio de referência\" não está num formato que eu entenda. Escreva um número positivo, como 5,00 (até 2 casas depois da vírgula).",
+  "onde": "texto",
+  "telas": [
+   "simule dificil"
+  ]
+ },
+ {
+  "modelo": "O campo \"Câmbio de referência\" precisa ser maior que zero.",
+  "exemplo": "O campo \"Câmbio de referência\" precisa ser maior que zero.",
+  "onde": "texto",
+  "telas": [
+   "simule dificil"
+  ]
+ },
+ {
+  "modelo": "O campo \"Margem do câmbio\" não está num formato que eu entenda. Escreva um número positivo, como {0} (até {1} casas depois da vírgula).",
+  "exemplo": "O campo \"Margem do câmbio\" não está num formato que eu entenda. Escreva um número positivo, como 2,00 (até 2 casas depois da vírgula).",
+  "onde": "texto",
+  "telas": [
+   "simule dificil"
+  ]
+ },
+ {
+  "modelo": "O campo \"Preço da cota\" não está num formato que eu entenda. Escreva um número positivo, como {0} (até {1} casas depois da vírgula).",
+  "exemplo": "O campo \"Preço da cota\" não está num formato que eu entenda. Escreva um número positivo, como 10,00 (até 2 casas depois da vírgula).",
+  "onde": "texto",
+  "telas": [
+   "simule dificil"
+  ]
+ },
+ {
+  "modelo": "O campo \"Preço da cota\" precisa ser maior que zero.",
+  "exemplo": "O campo \"Preço da cota\" precisa ser maior que zero.",
+  "onde": "texto",
+  "telas": [
+   "simule dificil"
+  ]
+ },
+ {
+  "modelo": "O campo \"Quanto você envia\" não está num formato que eu entenda. Escreva um número positivo, como {0} (até {1} casas depois da vírgula).",
+  "exemplo": "O campo \"Quanto você envia\" não está num formato que eu entenda. Escreva um número positivo, como 10.200,00 (até 2 casas depois da vírgula).",
+  "onde": "texto",
+  "telas": [
+   "simule valor"
+  ]
+ },
+ {
+  "modelo": "O campo \"Quanto você envia\" precisa ser maior que zero.",
+  "exemplo": "O campo \"Quanto você envia\" precisa ser maior que zero.",
+  "onde": "texto",
+  "telas": [
+   "simule valor"
+  ]
+ },
+ {
+  "modelo": "O campo \"Tarifa fixa\" não está num formato que eu entenda. Escreva um número positivo, como {0} (até {1} casas depois da vírgula).",
+  "exemplo": "O campo \"Tarifa fixa\" não está num formato que eu entenda. Escreva um número positivo, como 10,00 (até 2 casas depois da vírgula).",
+  "onde": "texto",
+  "telas": [
+   "simule dificil"
+  ]
+ },
+ {
+  "modelo": "O campo \"Taxa de entrada\" não está num formato que eu entenda. Escreva um número positivo, como {0} (até {1} casas depois da vírgula).",
+  "exemplo": "O campo \"Taxa de entrada\" não está num formato que eu entenda. Escreva um número positivo, como 1,00 (até 2 casas depois da vírgula).",
+  "onde": "texto",
+  "telas": [
+   "simule dificil"
+  ]
+ },
+ {
+  "modelo": "O custo máximo que você aceita, em % do valor enviado. Você escolhe o número. Se o custo total da simulação (taxa, tarifa e margem do câmbio) passar dele, aparece um aviso. Ele não muda a conta; só avisa.",
+  "exemplo": "O custo máximo que você aceita, em % do valor enviado. Você escolhe o número. Se o custo total da simulação (taxa, tarifa e margem do câmbio) passar dele, aparece um aviso. Ele não muda a conta; só avisa.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O câmbio aplicado é o câmbio de referência mais uma margem de {0} nos aportes e menos {1} nos resgates. Essa margem (o spread) é um custo embutido no câmbio: o simulador a mostra somada no custo total.",
+  "exemplo": "O câmbio aplicado é o câmbio de referência mais uma margem de 2% nos aportes e menos 2% nos resgates. Essa margem (o spread) é um custo embutido no câmbio: o simulador a mostra somada no custo total.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca",
+   "inicio"
+  ]
+ },
+ {
+  "modelo": "O dólar mexeu",
+  "exemplo": "O dólar mexeu",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O dólar mexeu: {0}",
+  "exemplo": "O dólar mexeu: − R$ 42,08",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O efeito da cota foi {0} e o do dólar foi {1}.",
+  "exemplo": "O efeito da cota foi + R$ 282,33 e o do dólar foi + R$ 467,04.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O extrato mostra cada parte separada, para você saber o que foi do mercado e o que foi movimento seu.",
+  "exemplo": "O extrato mostra cada parte separada, para você saber o que foi do mercado e o que foi movimento seu.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "O extrato mostra valores em reais e nunca um percentual de retorno da sua carteira, para não levar a comparações enganosas.",
+  "exemplo": "O extrato mostra valores em reais e nunca um percentual de retorno da sua carteira, para não levar a comparações enganosas.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "O extrato mostra valores em reais e nunca um percentual de retorno, para não induzir comparações enganosas.",
+  "exemplo": "O extrato mostra valores em reais e nunca um percentual de retorno, para não induzir comparações enganosas.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "O extrato separa tudo o que mexeu no seu saldo no mês: o dinheiro que você colocou, o que retirou, quanto a cota subiu ou caiu, quanto o dólar subiu ou caiu e quanto foi de custos.",
+  "exemplo": "O extrato separa tudo o que mexeu no seu saldo no mês: o dinheiro que você colocou, o que retirou, quanto a cota subiu ou caiu, quanto o dólar subiu ou caiu e quanto foi de custos.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "O limite de custo não está num formato que eu entenda. Escreva um número como {0}.",
+  "exemplo": "O limite de custo não está num formato que eu entenda. Escreva um número como 5,00.",
+  "onde": "texto",
+  "telas": [
+   "simule dificil"
+  ]
+ },
+ {
+  "modelo": "O link leva só os números da simulação, nada pessoal. Nada é enviado para nenhum servidor.",
+  "exemplo": "O link leva só os números da simulação, nada pessoal. Nada é enviado para nenhum servidor.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O maior valor foi em Semana {0} de {1} (dias {2} a {3}) ({4}) e o menor em Semana {5} de {6} (dias {7} a {8}) ({9}).",
+  "exemplo": "O maior valor foi em Semana 3 de junho (dias 15 a 21) (R$ 50,00) e o menor em Semana 1 de junho (dias 1 a 7) (R$ 0,00).",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "O maior valor foi em {0} ({1}) e o menor em {2} ({3}).",
+  "exemplo": "O maior valor foi em janeiro de 2025 (+ R$ 606,00) e o menor em abril de 2025 (− R$ 707,00).",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto",
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "O maior valor foi em {0} de {1} ({2}) e o menor em {3} de {4} ({5}).",
+  "exemplo": "O maior valor foi em 22 de junho (+ R$ 89,42) e o menor em 15 de junho (− R$ 82,96).",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "O maior valor foi em {0}ª quinzena de {1} (dias {2} a {3}) ({4}) e o menor em {5}ª quinzena de {6} (dias {7} a {8}) ({9}).",
+  "exemplo": "O maior valor foi em 2ª quinzena de janeiro (dias 16 a 31) (+ R$ 111,65) e o menor em 1ª quinzena de abril (dias 1 a 15) (− R$ 267,27).",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "O melhor mês foi {0} ({1}) e o pior foi {2} ({3}).",
+  "exemplo": "O melhor mês foi dezembro de 2025 (+ R$ 673,07) e o pior foi abril de 2025 (− R$ 478,32).",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O mês ficou no zero a zero, sem contar o que você colocou ou retirou. Cota {0} · dólar {1} · custos {2}",
+  "exemplo": "O mês ficou no zero a zero, sem contar o que você colocou ou retirou. Cota R$ 0,00 · dólar R$ 0,00 · custos − R$ 0,00",
+  "onde": "texto",
+  "telas": [
+   "extrato bruno 2025-07",
+   "extrato carla 2025-07"
+  ]
+ },
+ {
+  "modelo": "O mês foi negativo, sem contar o que você colocou ou retirou. Cota {0} · dólar {1} · custos {2}",
+  "exemplo": "O mês foi negativo, sem contar o que você colocou ou retirou. Cota + R$ 87,78 · dólar − R$ 70,38 · custos − R$ 51,80",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O mês foi positivo, sem contar o que você colocou ou retirou. Cota {0} · dólar {1} · custos {2}",
+  "exemplo": "O mês foi positivo, sem contar o que você colocou ou retirou. Cota + R$ 282,33 · dólar + R$ 467,04 · custos − R$ 76,30",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise radio",
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O nome na ficha não é o mesmo da declaração. Corrija a ficha e envie de novo.",
+  "exemplo": "O nome na ficha não é o mesmo da declaração. Corrija a ficha e envie de novo.",
+  "onde": "texto",
+  "telas": [
+   "kyc"
+  ]
+ },
+ {
+  "modelo": "O que a corretora soma ao dólar para fazer a conversão. Com dólar de referência a {0} e margem de {1}, você paga {2}. Esse acréscimo já vem embutido no câmbio aplicado; não aparece como uma cobrança separada. Margem maior deixa o dólar mais caro para você.",
+  "exemplo": "O que a corretora soma ao dólar para fazer a conversão. Com dólar de referência a R$ 5,00 e margem de 2%, você paga R$ 5,10. Esse acréscimo já vem embutido no câmbio aplicado; não aparece como uma cobrança separada. Margem maior deixa o dólar mais caro para você.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que acontece",
+  "exemplo": "O que acontece",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que mexeu: a cota, o dólar e a quantidade",
+  "exemplo": "O que mexeu: a cota, o dólar e a quantidade",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que mostrar",
+  "exemplo": "O que mostrar",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que mudou?",
+  "exemplo": "O que mudou?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que o mês deu de verdade, depois dos custos. O efeito da cota mais o efeito do dólar, menos os custos. Não inclui aportes nem resgates.",
+  "exemplo": "O que o mês deu de verdade, depois dos custos. O efeito da cota mais o efeito do dólar, menos os custos. Não inclui aportes nem resgates.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que você colocou",
+  "exemplo": "O que você colocou",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que você colocou em cada mês",
+  "exemplo": "O que você colocou em cada mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que você colocou em cada mês, de {0} a {1}. Cada coluna é um botão: ative para ver aquele mês. Os valores exatos estão na tabela logo abaixo.",
+  "exemplo": "O que você colocou em cada mês, de janeiro de 2025 a dezembro de 2025. Cada coluna é um botão: ative para ver aquele mês. Os valores exatos estão na tabela logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "serie",
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "O que você colocou em cada mês.",
+  "exemplo": "O que você colocou em cada mês.",
+  "onde": "texto",
+  "telas": [
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "O que você colocou por ano",
+  "exemplo": "O que você colocou por ano",
+  "onde": "texto",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que você colocou por ano. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "O que você colocou por ano. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que você colocou por dia",
+  "exemplo": "O que você colocou por dia",
+  "onde": "texto",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que você colocou por dia. Escolha o dia na lista logo acima do gráfico. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "O que você colocou por dia. Escolha o dia na lista logo acima do gráfico. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que você colocou por mês",
+  "exemplo": "O que você colocou por mês",
+  "onde": "texto",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que você colocou por mês. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "O que você colocou por mês. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que você colocou por quinzena",
+  "exemplo": "O que você colocou por quinzena",
+  "onde": "texto",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que você colocou por quinzena. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "O que você colocou por quinzena. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que você colocou por semana",
+  "exemplo": "O que você colocou por semana",
+  "onde": "texto",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que você colocou por semana. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "O que você colocou por semana. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que você retirou",
+  "exemplo": "O que você retirou",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que você retirou em cada mês",
+  "exemplo": "O que você retirou em cada mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que você retirou em cada mês, de {0} a {1}. Cada coluna é um botão: ative para ver aquele mês. Os valores exatos estão na tabela logo abaixo.",
+  "exemplo": "O que você retirou em cada mês, de janeiro de 2025 a dezembro de 2025. Cada coluna é um botão: ative para ver aquele mês. Os valores exatos estão na tabela logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "serie",
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "O que você retirou em cada mês.",
+  "exemplo": "O que você retirou em cada mês.",
+  "onde": "texto",
+  "telas": [
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "O que você retirou por ano",
+  "exemplo": "O que você retirou por ano",
+  "onde": "texto",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que você retirou por ano. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "O que você retirou por ano. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que você retirou por dia",
+  "exemplo": "O que você retirou por dia",
+  "onde": "texto",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que você retirou por dia. Escolha o dia na lista logo acima do gráfico. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "O que você retirou por dia. Escolha o dia na lista logo acima do gráfico. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que você retirou por mês",
+  "exemplo": "O que você retirou por mês",
+  "onde": "texto",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que você retirou por mês. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "O que você retirou por mês. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que você retirou por quinzena",
+  "exemplo": "O que você retirou por quinzena",
+  "onde": "texto",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que você retirou por quinzena. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "O que você retirou por quinzena. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que você retirou por semana",
+  "exemplo": "O que você retirou por semana",
+  "onde": "texto",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que você retirou por semana. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "O que você retirou por semana. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "O que é Aporte? Toque no boneco para ouvir a explicação.",
+  "exemplo": "O que é Aporte? Toque no boneco para ouvir a explicação.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que é Cota? Toque no boneco para ouvir a explicação.",
+  "exemplo": "O que é Cota? Toque no boneco para ouvir a explicação.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que é Custo total? Toque no boneco para ouvir a explicação.",
+  "exemplo": "O que é Custo total? Toque no boneco para ouvir a explicação.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que é Custos? Toque no boneco para ouvir a explicação.",
+  "exemplo": "O que é Custos? Toque no boneco para ouvir a explicação.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que é Câmbio de referência? Toque no boneco para ouvir a explicação.",
+  "exemplo": "O que é Câmbio de referência? Toque no boneco para ouvir a explicação.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que é KYC? Toque no boneco para ouvir a explicação.",
+  "exemplo": "O que é KYC? Toque no boneco para ouvir a explicação.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que é Limite de custo? Toque no boneco para ouvir a explicação.",
+  "exemplo": "O que é Limite de custo? Toque no boneco para ouvir a explicação.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que é Margem do câmbio (spread)? Toque no boneco para ouvir a explicação.",
+  "exemplo": "O que é Margem do câmbio (spread)? Toque no boneco para ouvir a explicação.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que é Preço da cota? Toque no boneco para ouvir a explicação.",
+  "exemplo": "O que é Preço da cota? Toque no boneco para ouvir a explicação.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que é Quanto você envia? Toque no boneco para ouvir a explicação.",
+  "exemplo": "O que é Quanto você envia? Toque no boneco para ouvir a explicação.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que é Resgate? Toque no boneco para ouvir a explicação.",
+  "exemplo": "O que é Resgate? Toque no boneco para ouvir a explicação.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que é Resultado líquido? Toque no boneco para ouvir a explicação.",
+  "exemplo": "O que é Resultado líquido? Toque no boneco para ouvir a explicação.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que é Saldo final? Toque no boneco para ouvir a explicação.",
+  "exemplo": "O que é Saldo final? Toque no boneco para ouvir a explicação.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que é Saldo inicial? Toque no boneco para ouvir a explicação.",
+  "exemplo": "O que é Saldo inicial? Toque no boneco para ouvir a explicação.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que é Sobra? Toque no boneco para ouvir a explicação.",
+  "exemplo": "O que é Sobra? Toque no boneco para ouvir a explicação.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que é Tarifa fixa? Toque no boneco para ouvir a explicação.",
+  "exemplo": "O que é Tarifa fixa? Toque no boneco para ouvir a explicação.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que é Taxa de entrada? Toque no boneco para ouvir a explicação.",
+  "exemplo": "O que é Taxa de entrada? Toque no boneco para ouvir a explicação.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O que é uma cota?",
+  "exemplo": "O que é uma cota?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O resultado líquido do mês foi {0}.",
+  "exemplo": "O resultado líquido do mês foi + R$ 505,00.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise sel",
+   "extrato bruno 2025-01"
+  ]
+ },
+ {
+  "modelo": "O resultado líquido do mês foi {0}. O saldo variou {1}, mas só {2} é resultado: o resto veio de aportes e resgates.",
+  "exemplo": "O resultado líquido do mês foi + R$ 673,07. O saldo variou + R$ 1.318,80, mas só + R$ 673,07 é resultado: o resto veio de aportes e resgates.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O simulador mostra cada passo da conta com a regra usada.",
+  "exemplo": "O simulador mostra cada passo da conta com a regra usada.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "O site não faz o dinheiro render e não promete ganho. Ele explica o que aconteceu com o dinheiro, mês a mês.",
+  "exemplo": "O site não faz o dinheiro render e não promete ganho. Ele explica o que aconteceu com o dinheiro, mês a mês.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "O total do ano é a soma dos meses para resultado, colocou, retirou e custos. Já a divisão “cota × dólar” do ano não é a soma da divisão de cada mês, porque cada período mede a partir do seu próprio começo.",
+  "exemplo": "O total do ano é a soma dos meses para resultado, colocou, retirou e custos. Já a divisão “cota × dólar” do ano não é a soma da divisão de cada mês, porque cada período mede a partir do seu próprio começo.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "O total em reais que sai da sua conta. É o único número que você precisa digitar. Desse total saem a taxa de entrada e a tarifa; o resto vira dólar e depois cotas inteiras. Se sobrar um troco que não completa uma cota, ele aparece como sobra.",
+  "exemplo": "O total em reais que sai da sua conta. É o único número que você precisa digitar. Desse total saem a taxa de entrada e a tarifa; o resto vira dólar e depois cotas inteiras. Se sobrar um troco que não completa uma cota, ele aparece como sobra.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O troco que não completa uma cota. Só se compram cotas inteiras. O que sobra depois de comprar as cotas não vira cota e não é custo: aparece separado, como dinheiro que ficou de fora das cotas.",
+  "exemplo": "O troco que não completa uma cota. Só se compram cotas inteiras. O que sobra depois de comprar as cotas não vira cota e não é custo: aparece separado, como dinheiro que ficou de fora das cotas.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "O valor das cotas ({0}) não cobre a tarifa fixa de {1}.",
+  "exemplo": "O valor das cotas (US$ 10,00) não cobre a tarifa fixa de US$ 10,00.",
+  "onde": "texto",
+  "telas": [
+   "resgate",
+   "simule valor"
+  ]
+ },
+ {
+  "modelo": "O valor não cobre a tarifa fixa e pelo menos uma cota. Com estes números, o mínimo para levar {0} cota é cerca de R$ ∞.",
+  "exemplo": "O valor não cobre a tarifa fixa e pelo menos uma cota. Com estes números, o mínimo para levar 1 cota é cerca de R$ ∞.",
+  "onde": "texto",
+  "telas": [
+   "simule dificil"
+  ]
+ },
+ {
+  "modelo": "O valor não cobre a tarifa fixa e pelo menos uma cota. Com estes números, o mínimo para levar {0} cota é cerca de {1}.",
+  "exemplo": "O valor não cobre a tarifa fixa e pelo menos uma cota. Com estes números, o mínimo para levar 1 cota é cerca de R$ 103,03.",
+  "onde": "texto",
+  "telas": [
+   "simule dificil",
+   "simule valor"
+  ]
+ },
+ {
+  "modelo": "Oi! Está precisando de ajuda?",
+  "exemplo": "Oi! Está precisando de ajuda?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "analise"
+  ]
+ },
+ {
+  "modelo": "Olhe a linha “Resultado líquido”. A coluna “A − B” positiva quer dizer que A foi melhor.",
+  "exemplo": "Olhe a linha “Resultado líquido”. A coluna “A − B” positiva quer dizer que A foi melhor.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Olhe as barras: as maiores, para cima ou para baixo, são os dias em que mais coisa mexeu.",
+  "exemplo": "Olhe as barras: as maiores, para cima ou para baixo, são os dias em que mais coisa mexeu.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Os custos do mês somaram {0}.",
+  "exemplo": "Os custos do mês somaram R$ 76,30.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Os dados do exemplo ficam em arquivos simples e o programa foi escrito para ser lido por quem quiser conferir as contas. Para quem avalia ou desenvolve, o caminho está no README do projeto.",
+  "exemplo": "Os dados do exemplo ficam em arquivos simples e o programa foi escrito para ser lido por quem quiser conferir as contas. Para quem avalia ou desenvolve, o caminho está no README do projeto.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Os dois períodos deram o mesmo resultado líquido: {0}.",
+  "exemplo": "Os dois períodos deram o mesmo resultado líquido: R$ 0,00.",
+  "onde": "texto",
+  "telas": [
+   "extrato bruno 2024-12",
+   "extrato bruno 2025-07",
+   "extrato bruno 2025-08"
+  ]
+ },
+ {
+  "modelo": "Os testes automáticos comparam o resultado do site com uma planilha feita à parte. As duas têm de dar o mesmo número.",
+  "exemplo": "Os testes automáticos comparam o resultado do site com uma planilha feita à parte. As duas têm de dar o mesmo número.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Os três investidores são fictícios. Aqui ninguém vende produto, recomenda investimento ou promete retorno.",
+  "exemplo": "Os três investidores são fictícios. Aqui ninguém vende produto, recomenda investimento ou promete retorno.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Os {0} documentos foram recebidos. Isso não muda nenhum número da simulação acima.",
+  "exemplo": "Os 3 documentos foram recebidos. Isso não muda nenhum número da simulação acima.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Os {0} meses",
+  "exemplo": "Os 12 meses",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Para onde foi cada real enviado",
+  "exemplo": "Para onde foi cada real enviado",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Para quem quer conferir em detalhe (técnico)",
+  "exemplo": "Para quem quer conferir em detalhe (técnico)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Para saber ONDE foi melhor, escolha duas no quadro de comparação, ou aperte “Comparar a melhor com a pior”.",
+  "exemplo": "Para saber ONDE foi melhor, escolha duas no quadro de comparação, ou aperte “Comparar a melhor com a pior”.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Para saber qual foi melhor, compare duas semanas no quadro lá embaixo.",
+  "exemplo": "Para saber qual foi melhor, compare duas semanas no quadro lá embaixo.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Para ver a cota ou o dólar em todos os meses, escolha “Cota” ou “Dólar” em “O que mostrar”, no gráfico acima.",
+  "exemplo": "Para ver a cota ou o dólar em todos os meses, escolha “Cota” ou “Dólar” em “O que mostrar”, no gráfico acima.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Parâmetros (números inventados para a demonstração)",
+  "exemplo": "Parâmetros (números inventados para a demonstração)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Passe o mouse ou toque em um boneco para ouvir o que ele diz.",
+  "exemplo": "Passe o mouse ou toque em um boneco para ouvir o que ele diz.",
+  "onde": "texto",
+  "telas": [
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Passo",
+  "exemplo": "Passo",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Passo a passo:",
+  "exemplo": "Passo a passo:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Pendência de documento não é desconto e não é aprovação de identidade: é uma lista separada da conta do dinheiro.",
+  "exemplo": "Pendência de documento não é desconto e não é aprovação de identidade: é uma lista separada da conta do dinheiro.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Perguntas que as pessoas mais fazem",
+  "exemplo": "Perguntas que as pessoas mais fazem",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Personalizado",
+  "exemplo": "Personalizado",
+  "onde": "texto",
+  "telas": [
+   "simule dificil"
+  ]
+ },
+ {
+  "modelo": "Período A",
+  "exemplo": "Período A",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Período B",
+  "exemplo": "Período B",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Por que alguns meses ficam negativos?",
+  "exemplo": "Por que alguns meses ficam negativos?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Por que confiar na plataforma",
+  "exemplo": "Por que confiar na plataforma",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Por que confiar nos números",
+  "exemplo": "Por que confiar nos números",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Por que confiar?",
+  "exemplo": "Por que confiar?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca",
+   "inicio"
+  ]
+ },
+ {
+  "modelo": "Por que o saldo muda se eu não fiz nada?",
+  "exemplo": "Por que o saldo muda se eu não fiz nada?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Porque o saldo é calculado todo mês com o preço da cota e o dólar daquele dia. Se a cota sobe, o saldo sobe. Se o dólar cai, o saldo em reais cai, mesmo com a cota parada.",
+  "exemplo": "Porque o saldo é calculado todo mês com o preço da cota e o dólar daquele dia. Se a cota sobe, o saldo sobe. Se o dólar cai, o saldo em reais cai, mesmo com a cota parada.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Português (Brasil)",
+  "exemplo": "Português (Brasil)",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Posso investir por aqui?",
+  "exemplo": "Posso investir por aqui?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Precisão",
+  "exemplo": "Precisão",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Preencha o campo \"Quanto você envia\".",
+  "exemplo": "Preencha o campo \"Quanto você envia\".",
+  "onde": "texto",
+  "telas": [
+   "simule valor"
+  ]
+ },
+ {
+  "modelo": "Preço da cota",
+  "exemplo": "Preço da cota",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Preço da cota (US$)",
+  "exemplo": "Preço da cota (US$)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Preço da cota no fim de cada mês",
+  "exemplo": "Preço da cota no fim de cada mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Preço da cota no fim de cada mês, de {0} a {1}. Cada coluna é um botão: ative para ver aquele mês. Os valores exatos estão na tabela logo abaixo.",
+  "exemplo": "Preço da cota no fim de cada mês, de janeiro de 2025 a dezembro de 2025. Cada coluna é um botão: ative para ver aquele mês. Os valores exatos estão na tabela logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "serie",
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Preço da cota no fim de cada mês.",
+  "exemplo": "Preço da cota no fim de cada mês.",
+  "onde": "texto",
+  "telas": [
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Preço da cota:",
+  "exemplo": "Preço da cota:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Primeiro mês do extrato: não há mês anterior para comparar.",
+  "exemplo": "Primeiro mês do extrato: não há mês anterior para comparar.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise sel",
+   "extrato ana 2025-01"
+  ]
+ },
+ {
+  "modelo": "Primeiro mês: o início do mês é a posição de abertura.",
+  "exemplo": "Primeiro mês: o início do mês é a posição de abertura.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise sel",
+   "extrato ana 2025-01"
+  ]
+ },
+ {
+  "modelo": "Principal",
+  "exemplo": "Principal",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Procure as barras mais altas: foram as melhores quinzenas.",
+  "exemplo": "Procure as barras mais altas: foram as melhores quinzenas.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Próxima quinzena →",
+  "exemplo": "Próxima quinzena →",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Próxima semana →",
+  "exemplo": "Próxima semana →",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Próximo dia →",
+  "exemplo": "Próximo dia →",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Próximo mês →",
+  "exemplo": "Próximo mês →",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Quando posso retirar?",
+  "exemplo": "Quando posso retirar?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Quantas cotas resgatar",
+  "exemplo": "Quantas cotas resgatar",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Quantidade acima do limite desta demonstração ({0} cotas).",
+  "exemplo": "Quantidade acima do limite desta demonstração (100.000 cotas).",
+  "onde": "texto",
+  "telas": [
+   "resgate"
+  ]
+ },
+ {
+  "modelo": "Quanto custa uma cota?",
+  "exemplo": "Quanto custa uma cota?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Quanto custa {0} cota, em dólar. Só se compram cotas inteiras. Divide-se o dólar disponível por este preço e ignora-se a parte quebrada. Se o preço da cota muda, mudam o número de cotas e a sobra.",
+  "exemplo": "Quanto custa 1 cota, em dólar. Só se compram cotas inteiras. Divide-se o dólar disponível por este preço e ignora-se a parte quebrada. Se o preço da cota muda, mudam o número de cotas e a sobra.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Quanto custou, no total, para entrar. Soma da taxa de entrada (como o IOF), da tarifa e da margem do câmbio, também chamada de spread (vem embutida no dólar mais caro). Nas corretoras ele aparece como valor efetivo total. A sobra que não completa uma cota não é custo: é dinheiro seu que fica fora das cotas.",
+  "exemplo": "Quanto custou, no total, para entrar. Soma da taxa de entrada (como o IOF), da tarifa e da margem do câmbio, também chamada de spread (vem embutida no dólar mais caro). Nas corretoras ele aparece como valor efetivo total. A sobra que não completa uma cota não é custo: é dinheiro seu que fica fora das cotas.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Quanto eu coloquei?",
+  "exemplo": "Quanto eu coloquei?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Quanto eu retirei?",
+  "exemplo": "Quanto eu retirei?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Quanto eu tenho?",
+  "exemplo": "Quanto eu tenho?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Quanto isso custou?",
+  "exemplo": "Quanto isso custou?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Quanto você envia (R$)",
+  "exemplo": "Quanto você envia (R$)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Quanto você envia:",
+  "exemplo": "Quanto você envia:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Quanto você tem no fim deste mês. Suas cotas multiplicadas pelo preço da cota e pelo câmbio da última cotação do mês.",
+  "exemplo": "Quanto você tem no fim deste mês. Suas cotas multiplicadas pelo preço da cota e pelo câmbio da última cotação do mês.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Quanto você tinha no fim do mês anterior. É o valor das suas cotas na última cotação do mês anterior, já em reais.",
+  "exemplo": "Quanto você tinha no fim do mês anterior. É o valor das suas cotas na última cotação do mês anterior, já em reais.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Quantos meses somar nos blocos abaixo",
+  "exemplo": "Quantos meses somar nos blocos abaixo",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Quantos reais vale {0} dólar no dia, sem a margem da corretora. É a cotação de vitrine do dólar. O câmbio que você realmente paga é um pouco maior, porque a corretora soma a margem (o spread). Se o dólar sobe, o mesmo dinheiro compra menos cotas.",
+  "exemplo": "Quantos reais vale 1 dólar no dia, sem a margem da corretora. É a cotação de vitrine do dólar. O câmbio que você realmente paga é um pouco maior, porque a corretora soma a margem (o spread). Se o dólar sobe, o mesmo dinheiro compra menos cotas.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Quem atualiza o meu extrato?",
+  "exemplo": "Quem atualiza o meu extrato?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Quer saber se pode confiar nestes números?",
+  "exemplo": "Quer saber se pode confiar nestes números?",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Quinzena",
+  "exemplo": "Quinzena",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Quinzena é meio mês: do dia {0} ao dia {1} e do dia {2} até o último dia. O gráfico mostra as quinzenas dos últimos {3} meses, até o mês escolhido (menos, se o extrato ainda não tem {4} meses).",
+  "exemplo": "Quinzena é meio mês: do dia 1 ao dia 15 e do dia 16 até o último dia. O gráfico mostra as quinzenas dos últimos 6 meses, até o mês escolhido (menos, se o extrato ainda não tem 6 meses).",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "REG-RET{0}",
+  "exemplo": "REG-RET-1",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "REG{0}",
+  "exemplo": "REG-7.2",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Reais (R$) por dólar, no último dia do mês.",
+  "exemplo": "Reais (R$) por dólar, no último dia do mês.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Regra",
+  "exemplo": "Regra",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Regras",
+  "exemplo": "Regras",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Regras usadas nas contas (versão {0})",
+  "exemplo": "Regras usadas nas contas (versão 4)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Resgate:",
+  "exemplo": "Resgate:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Resultado",
+  "exemplo": "Resultado",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Resultado do período",
+  "exemplo": "Resultado do período",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Resultado líquido",
+  "exemplo": "Resultado líquido",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Resultado líquido de cada mês",
+  "exemplo": "Resultado líquido de cada mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Resultado líquido de cada mês, de {0} a {1}. Cada coluna é um botão: ative para ver aquele mês. Os valores exatos estão na tabela logo abaixo.",
+  "exemplo": "Resultado líquido de cada mês, de janeiro de 2025 a dezembro de 2025. Cada coluna é um botão: ative para ver aquele mês. Os valores exatos estão na tabela logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "extrato ana 2024-12",
+   "extrato ana 2025-01",
+   "extrato ana 2025-02"
+  ]
+ },
+ {
+  "modelo": "Resultado líquido de cada mês.",
+  "exemplo": "Resultado líquido de cada mês.",
+  "onde": "texto",
+  "telas": [
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Resultado líquido por ano",
+  "exemplo": "Resultado líquido por ano",
+  "onde": "texto",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Resultado líquido por ano. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "Resultado líquido por ano. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Resultado líquido por dia",
+  "exemplo": "Resultado líquido por dia",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Resultado líquido por dia.",
+  "exemplo": "Resultado líquido por dia.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Resultado líquido por dia. Escolha o dia na lista logo acima do gráfico. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "Resultado líquido por dia. Escolha o dia na lista logo acima do gráfico. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Resultado líquido por mês",
+  "exemplo": "Resultado líquido por mês",
+  "onde": "texto",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Resultado líquido por mês. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "Resultado líquido por mês. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Resultado líquido por quinzena",
+  "exemplo": "Resultado líquido por quinzena",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise sel",
+   "extrato ana 2024-12"
+  ]
+ },
+ {
+  "modelo": "Resultado líquido por quinzena.",
+  "exemplo": "Resultado líquido por quinzena.",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "Resultado líquido por quinzena. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "Resultado líquido por quinzena. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "analise sel",
+   "extrato ana 2024-12"
+  ]
+ },
+ {
+  "modelo": "Resultado líquido por semana",
+  "exemplo": "Resultado líquido por semana",
+  "onde": "texto",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Resultado líquido por semana. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "Resultado líquido por semana. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Resultado líquido:",
+  "exemplo": "Resultado líquido:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Resultado, colocou, retirou e custos somam de um período para o outro. A divisão “da cota / do dólar” vale só para este período, porque cada um mede a partir do seu próprio começo.",
+  "exemplo": "Resultado, colocou, retirou e custos somam de um período para o outro. A divisão “da cota / do dólar” vale só para este período, porque cada um mede a partir do seu próprio começo.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Retirar diminui o saldo, mas não é perda: o dinheiro saiu das cotas e foi para você.",
+  "exemplo": "Retirar diminui o saldo, mas não é perda: o dinheiro saiu das cotas e foi para você.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Retirou",
+  "exemplo": "Retirou",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Rua Inventada, {0}, Cidade Exemplo · FICTÍCIO",
+  "exemplo": "Rua Inventada, 123, Cidade Exemplo · FICTÍCIO",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "SIM{0}",
+  "exemplo": "SIM-1",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Saber o que é uma cota",
+  "exemplo": "Saber o que é uma cota",
+  "onde": "texto",
+  "telas": [
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Saber se a minha simulação está boa",
+  "exemplo": "Saber se a minha simulação está boa",
+  "onde": "texto",
+  "telas": [
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Saldo Explicado",
+  "exemplo": "Saldo Explicado",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Saldo final",
+  "exemplo": "Saldo final",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Saldo final:",
+  "exemplo": "Saldo final:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Saldo final: {0}",
+  "exemplo": "Saldo final: R$ 16.564,80",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Saldo inicial",
+  "exemplo": "Saldo inicial",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Saldo inicial:",
+  "exemplo": "Saldo inicial:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Saldo no fim",
+  "exemplo": "Saldo no fim",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Saldo no fim de cada mês",
+  "exemplo": "Saldo no fim de cada mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Saldo no fim de cada mês, de {0} a {1}. Cada coluna é um botão: ative para ver aquele mês. Os valores exatos estão na tabela logo abaixo.",
+  "exemplo": "Saldo no fim de cada mês, de janeiro de 2025 a dezembro de 2025. Cada coluna é um botão: ative para ver aquele mês. Os valores exatos estão na tabela logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "serie",
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Saldo no fim de cada mês.",
+  "exemplo": "Saldo no fim de cada mês.",
+  "onde": "texto",
+  "telas": [
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Saldo no fim do período",
+  "exemplo": "Saldo no fim do período",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Saldo no fim do período por ano",
+  "exemplo": "Saldo no fim do período por ano",
+  "onde": "texto",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Saldo no fim do período por ano. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "Saldo no fim do período por ano. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Saldo no fim do período por dia",
+  "exemplo": "Saldo no fim do período por dia",
+  "onde": "texto",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Saldo no fim do período por dia. Escolha o dia na lista logo acima do gráfico. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "Saldo no fim do período por dia. Escolha o dia na lista logo acima do gráfico. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Saldo no fim do período por mês",
+  "exemplo": "Saldo no fim do período por mês",
+  "onde": "texto",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Saldo no fim do período por mês. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "Saldo no fim do período por mês. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Saldo no fim do período por quinzena",
+  "exemplo": "Saldo no fim do período por quinzena",
+  "onde": "texto",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Saldo no fim do período por quinzena. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "Saldo no fim do período por quinzena. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Saldo no fim do período por semana",
+  "exemplo": "Saldo no fim do período por semana",
+  "onde": "texto",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Saldo no fim do período por semana. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "exemplo": "Saldo no fim do período por semana. Cada coluna é um botão: ative para ver a conta daquele período. Os valores exatos estão no quadro logo abaixo.",
+  "onde": "aria-label",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Saldo no início",
+  "exemplo": "Saldo no início",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Saldo no início do mês",
+  "exemplo": "Saldo no início do mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Se algo não bate, o site não mostra.",
+  "exemplo": "Se algo não bate, o site não mostra.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Se num mês você colocou ou retirou dinheiro, o saldo muda, mas isso não é resultado. Por isso comparamos o resultado líquido, e não o saldo.",
+  "exemplo": "Se num mês você colocou ou retirou dinheiro, o saldo muda, mas isso não é resultado. Por isso comparamos o resultado líquido, e não o saldo.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Se você tivesse enviado esse valor no início de {0}, o extrato do mês ficaria assim:",
+  "exemplo": "Se você tivesse enviado esse valor no início de janeiro, o extrato do mês ficaria assim:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ponte"
+  ]
+ },
+ {
+  "modelo": "Sem aportes no período",
+  "exemplo": "Sem aportes no período",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "extrato bruno 2025-02",
+   "extrato bruno 2025-03"
+  ]
+ },
+ {
+  "modelo": "Sem arredondamento escondido.",
+  "exemplo": "Sem arredondamento escondido.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Sem custos neste mês",
+  "exemplo": "Sem custos neste mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise sel",
+   "extrato bruno 2025-01"
+  ]
+ },
+ {
+  "modelo": "Sem linhas de origem: não houve movimentos.",
+  "exemplo": "Sem linhas de origem: não houve movimentos.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise sel",
+   "extrato bruno 2025-01"
+  ]
+ },
+ {
+  "modelo": "Sem percentual de retorno",
+  "exemplo": "Sem percentual de retorno",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Sem promessa de ganho.",
+  "exemplo": "Sem promessa de ganho.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Semana",
+  "exemplo": "Semana",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Semana {0} de {1} (dias {2} a {3})",
+  "exemplo": "Semana 1 de junho (dias 1 a 7)",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Semana {0} de {1} (dias {2} a {3}): {4}",
+  "exemplo": "Semana 5 de junho (dias 29 a 30): R$ 0,00",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Semana {0} de {1} (dias {2} a {3}): {4}. Ver a conta deste período",
+  "exemplo": "Semana 1 de junho (dias 1 a 7): R$ 0,00. Ver a conta deste período",
+  "onde": "aria-label",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Separe duas coisas: quanto foi dinheiro que VOCÊ colocou ou retirou, e quanto foi resultado.",
+  "exemplo": "Separe duas coisas: quanto foi dinheiro que VOCÊ colocou ou retirou, e quanto foi resultado.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Seu saldo de {0} em {1} tem cinco origens: {2} que você já tinha, {3} que você colocou, {4} retirados, {5} de efeito da cota e do dólar e {6} de custos.",
+  "exemplo": "Seu saldo de R$ 16.564,80 em dezembro de 2025 tem cinco origens: R$ 5.000,00 que você já tinha, R$ 10.763,27 que você colocou, R$ 0,00 retirados, + R$ 1.466,93 de efeito da cota e do dólar e R$ 665,40 de custos.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Sim, preciso",
+  "exemplo": "Sim, preciso",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "analise"
+  ]
+ },
+ {
+  "modelo": "Simulador",
+  "exemplo": "Simulador",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Simular uma entrada →",
+  "exemplo": "Simular uma entrada →",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Simulação com regras fictícias da demonstração (veja a lista em Confiança). Não é uma oferta nem recomendação.",
+  "exemplo": "Simulação com regras fictícias da demonstração (veja a lista em Confiança). Não é uma oferta nem recomendação.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Simule",
+  "exemplo": "Simule",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Simule antes de enviar",
+  "exemplo": "Simule antes de enviar",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Simule — Saldo Explicado",
+  "exemplo": "Simule — Saldo Explicado",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Sobra",
+  "exemplo": "Sobra",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Sobra (não vira cota)",
+  "exemplo": "Sobra (não vira cota)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Sobra (não vira cota, não é custo)",
+  "exemplo": "Sobra (não vira cota, não é custo)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Sobra (não vira cota, não é custo): {0} {1} × {2} = {3} ({4})",
+  "exemplo": "Sobra (não vira cota, não é custo): US$ 1.970,00 − 197 × US$ 10,00 = US$ 0,00 (R$ 0,00)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "kyc",
+   "link"
+  ]
+ },
+ {
+  "modelo": "Sobra:",
+  "exemplo": "Sobra:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Sobra: {0} ({1})",
+  "exemplo": "Sobra: R$ 42,00 (14,0%)",
+  "onde": "texto",
+  "telas": [
+   "simule dificil",
+   "simule valor"
+  ]
+ },
+ {
+  "modelo": "Somando as partes, a conta fecha ao centavo.",
+  "exemplo": "Somando as partes, a conta fecha ao centavo.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Somando os meses com resgate",
+  "exemplo": "Somando os meses com resgate",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Somando os {0} meses",
+  "exemplo": "Somando os 12 meses",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Somando os {0} meses ({1} a {2}), do saldo que você tinha no começo ao saldo do fim.",
+  "exemplo": "Somando os 12 meses (janeiro de 2025 a dezembro de 2025), do saldo que você tinha no começo ao saldo do fim.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Somando os {0} meses do período marcado no gráfico (até {1}), dá {2}.",
+  "exemplo": "Somando os 6 meses do período marcado no gráfico (até junho de 2025), dá − R$ 262,53.",
+  "onde": "texto",
+  "telas": [
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Somando tudo o que o gráfico mostra (de {0} a {1}): {2}.",
+  "exemplo": "Somando tudo o que o gráfico mostra (de 01/01/2025 a 30/04/2025): − R$ 556,87.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Somando vários meses",
+  "exemplo": "Somando vários meses",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise sel",
+   "extrato ana 2025-01"
+  ]
+ },
+ {
+  "modelo": "Somando {0} meses: {1} a {2}",
+  "exemplo": "Somando 12 meses: janeiro de 2025 a dezembro de 2025",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "S{0}",
+  "exemplo": "S1",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Só dá para comprar cotas inteiras. O dinheiro que não completa uma cota fica de sobra: não vira cota e não é custo.",
+  "exemplo": "Só dá para comprar cotas inteiras. O dinheiro que não completa uma cota fica de sobra: não vira cota e não é custo.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Só este mês",
+  "exemplo": "Só este mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Só se compram cotas inteiras. A sobra (o que não completa uma cota) não vira cota e não é custo: ela aparece separada, como dinheiro que ficou de fora das cotas.",
+  "exemplo": "Só se compram cotas inteiras. A sobra (o que não completa uma cota) não vira cota e não é custo: ela aparece separada, como dinheiro que ficou de fora das cotas.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "TAX{0}",
+  "exemplo": "TAX-1.1",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Tabela de parâmetros desta simulação",
+  "exemplo": "Tabela de parâmetros desta simulação",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Tabela dos {0} meses",
+  "exemplo": "Tabela dos 12 meses",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Tamanho da letra",
+  "exemplo": "Tamanho da letra",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Também ensino, passo a passo, como analisar o seu extrato por dia, por semana, por quinzena, por mês e por ano, e como comparar dois períodos.",
+  "exemplo": "Também ensino, passo a passo, como analisar o seu extrato por dia, por semana, por quinzena, por mês e por ano, e como comparar dois períodos.",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "Tarifa fixa",
+  "exemplo": "Tarifa fixa",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Tarifa fixa (US$)",
+  "exemplo": "Tarifa fixa (US$)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Tarifa fixa ({0} no câmbio aplicado)",
+  "exemplo": "Tarifa fixa (US$ 10,00 no câmbio aplicado)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Tarifa fixa:",
+  "exemplo": "Tarifa fixa:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Tarifa fixa: {0} ({1})",
+  "exemplo": "Tarifa fixa: R$ 51,00 (0,5%)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Tarifa fixa: {0} {1} = {2}",
+  "exemplo": "Tarifa fixa: US$ 1.980,00 − US$ 10,00 = US$ 1.970,00",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "kyc",
+   "link"
+  ]
+ },
+ {
+  "modelo": "Tarifa fixa: {0} {1} = {2} (TAX{3})",
+  "exemplo": "Tarifa fixa: US$ 1.970,00 − US$ 10,00 = US$ 1.960,00 (TAX-2.1)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Tarifas e taxas do mês",
+  "exemplo": "Tarifas e taxas do mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Taxa de entrada",
+  "exemplo": "Taxa de entrada",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Taxa de entrada (%, como o IOF)",
+  "exemplo": "Taxa de entrada (%, como o IOF)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Taxa de entrada (como o IOF)",
+  "exemplo": "Taxa de entrada (como o IOF)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Taxa de entrada (tributo simulado, como o IOF)",
+  "exemplo": "Taxa de entrada (tributo simulado, como o IOF)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Taxa de entrada:",
+  "exemplo": "Taxa de entrada:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Taxa de entrada: {0} ({1})",
+  "exemplo": "Taxa de entrada: R$ 102,00 (1,0%)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Taxa de entrada: {0} × {1} = {2}",
+  "exemplo": "Taxa de entrada: R$ 10.200,00 × 1% = R$ 102,00",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "kyc",
+   "link"
+  ]
+ },
+ {
+  "modelo": "Taxa semestral de guarda das cotas (custódia)",
+  "exemplo": "Taxa semestral de guarda das cotas (custódia)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Taxa semestral de guarda das cotas (custódia):",
+  "exemplo": "Taxa semestral de guarda das cotas (custódia):",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Tire suas dúvidas",
+  "exemplo": "Tire suas dúvidas",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Todos os valores em reais (R$). Em telas pequenas, cada mês aparece como um cartão.",
+  "exemplo": "Todos os valores em reais (R$). Em telas pequenas, cada mês aparece como um cartão.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Toque em mim e eu ensino a analisar por ano.",
+  "exemplo": "Toque em mim e eu ensino a analisar por ano.",
+  "onde": "texto",
+  "telas": [
+   "ajudante",
+   "ajudante opcoes",
+   "analise"
+  ]
+ },
+ {
+  "modelo": "Toque em mim e eu ensino a analisar por dia.",
+  "exemplo": "Toque em mim e eu ensino a analisar por dia.",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Toque em mim e eu ensino a analisar por mês.",
+  "exemplo": "Toque em mim e eu ensino a analisar por mês.",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Toque em mim e eu ensino a analisar por quinzena.",
+  "exemplo": "Toque em mim e eu ensino a analisar por quinzena.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Toque em mim e eu ensino a analisar por semana.",
+  "exemplo": "Toque em mim e eu ensino a analisar por semana.",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Toque em mim e eu ensino a comparar.",
+  "exemplo": "Toque em mim e eu ensino a comparar.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Toque em mim e eu explico os números deste gráfico.",
+  "exemplo": "Toque em mim e eu explico os números deste gráfico.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Toque em mim: eu digo se esta simulação está boa e explico por quê.",
+  "exemplo": "Toque em mim: eu digo se esta simulação está boa e explico por quê.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Toque em uma pergunta para ver a resposta.",
+  "exemplo": "Toque em uma pergunta para ver a resposta.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Toque em “Ver no gráfico” para acompanhar qualquer um destes números mês a mês.",
+  "exemplo": "Toque em “Ver no gráfico” para acompanhar qualquer um destes números mês a mês.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Toque num dia (ou escolha na lista) para ver a conta dele: o que você tinha, o que colocou ou retirou, e o que o mercado fez.",
+  "exemplo": "Toque num dia (ou escolha na lista) para ver a conta dele: o que você tinha, o que colocou ou retirou, e o que o mercado fez.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Toque num mês: todo o extrato lá em cima passa a mostrar aquele mês.",
+  "exemplo": "Toque num mês: todo o extrato lá em cima passa a mostrar aquele mês.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Toque numa coluna para ver aquele mês em todo o extrato. A faixa clara marca o período escolhido lá em cima.",
+  "exemplo": "Toque numa coluna para ver aquele mês em todo o extrato. A faixa clara marca o período escolhido lá em cima.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Toque numa quinzena para ver a conta dela.",
+  "exemplo": "Toque numa quinzena para ver a conta dela.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Toque numa semana e leia a conta dela.",
+  "exemplo": "Toque numa semana e leia a conta dela.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Total enviado",
+  "exemplo": "Total enviado",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Trocar A e B",
+  "exemplo": "Trocar A e B",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Trocar de mês",
+  "exemplo": "Trocar de mês",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Trocar de período",
+  "exemplo": "Trocar de período",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Trocou o mês ou o gráfico? Toque em mim de novo e eu explico com os números novos.",
+  "exemplo": "Trocou o mês ou o gráfico? Toque em mim de novo e eu explico com os números novos.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Trocou o período ou o gráfico? Toque em mim de novo e eu explico com os números novos.",
+  "exemplo": "Trocou o período ou o gráfico? Toque em mim de novo e eu explico com os números novos.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Tudo entregue",
+  "exemplo": "Tudo entregue",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Tudo que você pagou em taxas e tarifas. Tarifas fixas dos aportes e resgates e taxas avulsas, como a taxa semestral de guarda das cotas.",
+  "exemplo": "Tudo que você pagou em taxas e tarifas. Tarifas fixas dos aportes e resgates e taxas avulsas, como a taxa semestral de guarda das cotas.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "US",
+  "exemplo": "US",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Um dia sozinho balança muito para cima e para baixo. Não tire conclusão de um dia só: para ver a tendência, use a semana ou a quinzena.",
+  "exemplo": "Um dia sozinho balança muito para cima e para baixo. Não tire conclusão de um dia só: para ver a tendência, use a semana ou a quinzena.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Um dia é uma foto bem de perto: mostra o que aconteceu naquele dia, e só nele.",
+  "exemplo": "Um dia é uma foto bem de perto: mostra o que aconteceu naquele dia, e só nele.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Um mês negativo significa que, naquele mês, a cota ou o dólar caíram ou os custos pesaram mais do que o ganho. Não significa que seus aportes sumiram. Neste perfil:",
+  "exemplo": "Um mês negativo significa que, naquele mês, a cota ou o dólar caíram ou os custos pesaram mais do que o ganho. Não significa que seus aportes sumiram. Neste perfil:",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Um percentual descontado do valor que você envia. Sai do valor antes de ele virar dólar. Funciona como o IOF que você vê ao comprar dólar (aqui, com número inventado). Regra TAX{0}",
+  "exemplo": "Um percentual descontado do valor que você envia. Sai do valor antes de ele virar dólar. Funciona como o IOF que você vê ao comprar dólar (aqui, com número inventado). Regra TAX-1.1.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Um valor fixo, em dólar, cobrado a cada aporte. Não depende do tamanho do valor enviado: {0} pesam mais num aporte pequeno do que num grande. É descontada dos dólares antes de comprar as cotas.",
+  "exemplo": "Um valor fixo, em dólar, cobrado a cada aporte. Não depende do tamanho do valor enviado: US$ 10 pesam mais num aporte pequeno do que num grande. É descontada dos dólares antes de comprar as cotas.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Uma cota é uma fatia pequena do fundo, com preço em dólar. Quando o preço sobe, as suas cotas valem mais; quando cai, valem menos.",
+  "exemplo": "Uma cota é uma fatia pequena do fundo, com preço em dólar. Quando o preço sobe, as suas cotas valem mais; quando cai, valem menos.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Uma fatia do fundo. Você compra cotas inteiras. O preço de cada uma é dado em dólares.",
+  "exemplo": "Uma fatia do fundo. Você compra cotas inteiras. O preço de cada uma é dado em dólares.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Uma fatia pequena do fundo, com preço em dólar. Você só compra cotas inteiras.",
+  "exemplo": "Uma fatia pequena do fundo, com preço em dólar. Você só compra cotas inteiras.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Uma taxa de {0} pela guarda das cotas (a custódia) é cobrada em {1} e {2}, registrada como linha do tipo taxa.",
+  "exemplo": "Uma taxa de R$ 25,00 pela guarda das cotas (a custódia) é cobrada em junho e dezembro, registrada como linha do tipo taxa.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca",
+   "inicio"
+  ]
+ },
+ {
+  "modelo": "Valor acima do limite desta demonstração ({0}).",
+  "exemplo": "Valor acima do limite desta demonstração (R$ 10.000.000,00).",
+  "onde": "texto",
+  "telas": [
+   "simule valor"
+  ]
+ },
+ {
+  "modelo": "Valor enviado",
+  "exemplo": "Valor enviado",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Valor enviado: {0} = {1}",
+  "exemplo": "Valor enviado: R$ 10.200,00 = R$ 10.200,00",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "kyc",
+   "link"
+  ]
+ },
+ {
+  "modelo": "Valor que segue para câmbio",
+  "exemplo": "Valor que segue para câmbio",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Valor que segue para câmbio: {0} {1} = {2}",
+  "exemplo": "Valor que segue para câmbio: R$ 10.200,00 − R$ 102,00 = R$ 10.098,00",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "kyc",
+   "link"
+  ]
+ },
+ {
+  "modelo": "Valores em reais (R$). Barras para baixo e sinal − indicam resultado negativo no mês. A tabela abaixo traz os mesmos números.",
+  "exemplo": "Valores em reais (R$). Barras para baixo e sinal − indicam resultado negativo no mês. A tabela abaixo traz os mesmos números.",
+  "onde": "texto",
+  "telas": [
+   "extrato ana 2024-12",
+   "extrato ana 2025-01",
+   "extrato ana 2025-02"
+  ]
+ },
+ {
+  "modelo": "Valores em reais (R$). Cada barra é o saldo no último dia do mês.",
+  "exemplo": "Valores em reais (R$). Cada barra é o saldo no último dia do mês.",
+  "onde": "texto",
+  "telas": [
+   "serie",
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Valores em reais (R$): cotas compradas mais as taxas e tarifas de entrada.",
+  "exemplo": "Valores em reais (R$): cotas compradas mais as taxas e tarifas de entrada.",
+  "onde": "texto",
+  "telas": [
+   "serie",
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Valores em reais (R$): o que saiu das cotas menos a tarifa de saída.",
+  "exemplo": "Valores em reais (R$): o que saiu das cotas menos a tarifa de saída.",
+  "onde": "texto",
+  "telas": [
+   "serie",
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Valores em reais (R$): taxas de entrada, tarifas e cobranças avulsas.",
+  "exemplo": "Valores em reais (R$): taxas de entrada, tarifas e cobranças avulsas.",
+  "onde": "texto",
+  "telas": [
+   "serie",
+   "serie boneco"
+  ]
+ },
+ {
+  "modelo": "Variação",
+  "exemplo": "Variação",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Variou {0} desde {1}. Inclui o que você colocou: não é ganho.",
+  "exemplo": "Variou + R$ 11.564,80 desde R$ 5.000,00. Inclui o que você colocou: não é ganho.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Veja a barra de cada mês e conte quantos foram para cima.",
+  "exemplo": "Veja a barra de cada mês e conte quantos foram para cima.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Veja as três linhas de baixo (cota, dólar, custos): elas somam exatamente a diferença e mostram de onde ela veio.",
+  "exemplo": "Veja as três linhas de baixo (cota, dólar, custos): elas somam exatamente a diferença e mostram de onde ela veio.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Veja o seu extrato por dia, semana, quinzena, mês ou ano e compare dois períodos para saber em qual foi melhor.",
+  "exemplo": "Veja o seu extrato por dia, semana, quinzena, mês ou ano e compare dois períodos para saber em qual foi melhor.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Veja quais blocos foram para cima e quais foram para baixo.",
+  "exemplo": "Veja quais blocos foram para cima e quais foram para baixo.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Veja, passo a passo, o que acontece com o dinheiro que você envia: taxa, câmbio, tarifa e quantas cotas você leva.",
+  "exemplo": "Veja, passo a passo, o que acontece com o dinheiro que você envia: taxa, câmbio, tarifa e quantas cotas você leva.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Ver a conta de um dia",
+  "exemplo": "Ver a conta de um dia",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Ver a conta de um mês",
+  "exemplo": "Ver a conta de um mês",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Ver a conta de uma quinzena",
+  "exemplo": "Ver a conta de uma quinzena",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Ver a conta de uma semana",
+  "exemplo": "Ver a conta de uma semana",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "Ver como isso aparece no meu extrato",
+  "exemplo": "Ver como isso aparece no meu extrato",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Ver como ler o gráfico",
+  "exemplo": "Ver como ler o gráfico",
+  "onde": "texto",
+  "telas": [
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Ver de onde vem cada número →",
+  "exemplo": "Ver de onde vem cada número →",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Ver no gráfico ↓",
+  "exemplo": "Ver no gráfico ↓",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Ver no meu extrato →",
+  "exemplo": "Ver no meu extrato →",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Ver o exemplo",
+  "exemplo": "Ver o exemplo",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Ver o exemplo do Bruno, que só mantém →",
+  "exemplo": "Ver o exemplo do Bruno, que só mantém →",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Ver os custos no meu extrato →",
+  "exemplo": "Ver os custos no meu extrato →",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Ver os gráficos no meu extrato →",
+  "exemplo": "Ver os gráficos no meu extrato →",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "Ver para onde foi cada real",
+  "exemplo": "Ver para onde foi cada real",
+  "onde": "texto",
+  "telas": [
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Ver por",
+  "exemplo": "Ver por",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Ver quantas cotas eu levo →",
+  "exemplo": "Ver quantas cotas eu levo →",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Ver um exemplo com retiradas (Carla) →",
+  "exemplo": "Ver um exemplo com retiradas (Carla) →",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Ver um extrato de exemplo →",
+  "exemplo": "Ver um extrato de exemplo →",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Ver um mês negativo explicado →",
+  "exemplo": "Ver um mês negativo explicado →",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "Você colocou",
+  "exemplo": "Você colocou",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Você colocou {0} do seu bolso ({1} aplicados em cotas e {2} de custos pagos à parte).",
+  "exemplo": "Você colocou R$ 645,73 do seu bolso (R$ 569,43 aplicados em cotas e R$ 76,30 de custos pagos à parte).",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Você colocou: {0}",
+  "exemplo": "Você colocou: + R$ 10.763,27",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Você enviou {0}. No extrato aparecem {1} ({2} em cotas e {3} de custos).",
+  "exemplo": "Você enviou R$ 10.200,00. No extrato aparecem R$ 10.200,00 (R$ 10.047,00 em cotas e R$ 153,00 de custos).",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ponte"
+  ]
+ },
+ {
+  "modelo": "Você já tinha",
+  "exemplo": "Você já tinha",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Você já tinha: {0}",
+  "exemplo": "Você já tinha: R$ 5.000,00",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Você leva {0} cota.",
+  "exemplo": "Você leva 1 cota.",
+  "onde": "texto",
+  "telas": [
+   "simule valor"
+  ]
+ },
+ {
+  "modelo": "Você leva {0} cotas.",
+  "exemplo": "Você leva 197 cotas.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Você não precisa acreditar na nossa palavra. Aqui estão as razões, em linguagem simples, e o que você mesmo pode conferir.",
+  "exemplo": "Você não precisa acreditar na nossa palavra. Aqui estão as razões, em linguagem simples, e o que você mesmo pode conferir.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "Você recebe {0}.",
+  "exemplo": "Você recebe R$ 9.604,00.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Você recebeu {0} de resgates ({1} em cotas menos {2} de tarifa).",
+  "exemplo": "Você recebeu R$ 5.884,80 de resgates (R$ 5.932,80 em cotas menos R$ 48,00 de tarifa).",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "Você retirou",
+  "exemplo": "Você retirou",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Você retirou: {0}",
+  "exemplo": "Você retirou: R$ 0,00",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "Você tinha mais cotas em A (em média {0} contra {1}); com mais cotas, o mesmo movimento do mercado rende mais reais. Por isso a comparação em reais favorece quem tinha mais.",
+  "exemplo": "Você tinha mais cotas em A (em média 350 contra 230); com mais cotas, o mesmo movimento do mercado rende mais reais. Por isso a comparação em reais favorece quem tinha mais.",
+  "onde": "texto",
+  "telas": [
+   "analise sel"
+  ]
+ },
+ {
+  "modelo": "Você tinha mais cotas em B (em média {0} contra {1}); com mais cotas, o mesmo movimento do mercado rende mais reais. Por isso a comparação em reais favorece quem tinha mais.",
+  "exemplo": "Você tinha mais cotas em B (em média 290 contra 230); com mais cotas, o mesmo movimento do mercado rende mais reais. Por isso a comparação em reais favorece quem tinha mais.",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "abertura",
+  "exemplo": "abertura",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "abr",
+  "exemplo": "abr",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "ago",
+  "exemplo": "ago",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "ao centavo",
+  "exemplo": "ao centavo",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "aporte",
+  "exemplo": "aporte",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "centavos de real e de dólar; câmbio com {0} casas",
+  "exemplo": "centavos de real e de dólar; câmbio com 2 casas",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "cotacoes.csv",
+  "exemplo": "cotacoes.csv",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "cotas",
+  "exemplo": "cotas",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "custos",
+  "exemplo": "custos",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "câmbio",
+  "exemplo": "câmbio",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "câmbio e taxa: meio acima; dólares e cotas: para baixo (só cotas inteiras)",
+  "exemplo": "câmbio e taxa: meio acima; dólares e cotas: para baixo (só cotas inteiras)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "da cota",
+  "exemplo": "da cota",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "dados {0} fictícios",
+  "exemplo": "dados 100% fictícios",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "data",
+  "exemplo": "data",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "dez",
+  "exemplo": "dez",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "do dólar",
+  "exemplo": "do dólar",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "fev",
+  "exemplo": "fev",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "id",
+  "exemplo": "id",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "jan",
+  "exemplo": "jan",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "jul",
+  "exemplo": "jul",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "jun",
+  "exemplo": "jun",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "mai",
+  "exemplo": "mai",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "mar",
+  "exemplo": "mar",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "movimentos.csv",
+  "exemplo": "movimentos.csv",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "nov",
+  "exemplo": "nov",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "null",
+  "exemplo": "null",
+  "onde": "texto",
+  "telas": [
+   "resgate"
+  ]
+ },
+ {
+  "modelo": "out",
+  "exemplo": "out",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "preço",
+  "exemplo": "preço",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "resgate",
+  "exemplo": "resgate",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "set",
+  "exemplo": "set",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "tarifa",
+  "exemplo": "tarifa",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "tarifa fixa {0} × câmbio {1}",
+  "exemplo": "tarifa fixa US$ 10,00 × câmbio 5,13",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "tarifa fixa {0} × câmbio {1} (descontada do valor recebido)",
+  "exemplo": "tarifa fixa US$ 10,00 × câmbio 4,80 (descontada do valor recebido)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "taxa",
+  "exemplo": "taxa",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "taxa avulsa {0} × {1}",
+  "exemplo": "taxa avulsa 1 × R$ 25,00",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "tipo",
+  "exemplo": "tipo",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "versão {0} (TAX{1}, CAM{2}, CAM{3}, TAX{4}, SIM{5})",
+  "exemplo": "versão 4 (TAX-1.1, CAM-1, CAM-2, TAX-2.1, SIM-2)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0}",
+  "exemplo": "janeiro de 2025",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} ({1})",
+  "exemplo": "US$ 0,00 (R$ 0,00)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} cota",
+  "exemplo": "1 cota",
+  "onde": "texto",
+  "telas": [
+   "simule valor"
+  ]
+ },
+ {
+  "modelo": "{0} cotas",
+  "exemplo": "197 cotas",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} cotas (compra M{1}): ({2} {3}) × câmbio base {4}",
+  "exemplo": "10 cotas (compra M-014): (US$ 11,20 − US$ 11,10) × câmbio base 5,13",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} cotas (compra M{1}): {2} × ({3} {4})",
+  "exemplo": "10 cotas (compra M-014): US$ 11,20 × (5,10 − 5,13)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} cotas (posição do início do mês): ({1} {2}) × câmbio base {3}",
+  "exemplo": "280 cotas (posição do início do mês): (US$ 11,20 − US$ 11,00) × câmbio base 4,95",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} cotas (posição do início do mês): {1} × ({2} {3})",
+  "exemplo": "280 cotas (posição do início do mês): US$ 11,20 × (5,10 − 4,95)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} cotas vendidas: ({1} {2}) × câmbio base {3}",
+  "exemplo": "120 cotas vendidas: (US$ 10,30 − US$ 10,10) × câmbio base 5,00",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "{0} cotas vendidas: {1} × ({2} {3})",
+  "exemplo": "120 cotas vendidas: US$ 10,30 × (4,80 − 5,00)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "{0} cotas × {1} = {2}, a {3} por dólar (cotação do fim do mês)",
+  "exemplo": "290 cotas × US$ 11,20 = US$ 3.248,00, a R$ 5,10 por dólar (cotação do fim do mês)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} cotas × {1} × câmbio {2}",
+  "exemplo": "10 cotas × US$ 11,10 × câmbio 5,13",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} de {1}",
+  "exemplo": "1 de junho",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "{0} de {1} dias deram ganho, {2} deram perda e {3} ficaram sem resultado.",
+  "exemplo": "12 de 30 dias deram ganho, 16 deram perda e 2 ficaram sem resultado.",
+  "onde": "texto",
+  "telas": [
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "{0} de {1} quinzenas deram ganho, {2} deram perda.",
+  "exemplo": "3 de 8 quinzenas deram ganho, 5 deram perda.",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "{0} de {1} quinzenas deram ganho, {2} deu perda e {3} ficaram sem resultado.",
+  "exemplo": "9 de 12 quinzenas deram ganho, 1 deu perda e 2 ficaram sem resultado.",
+  "onde": "texto",
+  "telas": [
+   "aberto"
+  ]
+ },
+ {
+  "modelo": "{0} de {1}: {2}",
+  "exemplo": "30 de junho: − R$ 13,09",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "{0} documento precisa de atenção. Isso não muda nenhum número da simulação acima.",
+  "exemplo": "1 documento precisa de atenção. Isso não muda nenhum número da simulação acima.",
+  "onde": "texto",
+  "telas": [
+   "kyc"
+  ]
+ },
+ {
+  "modelo": "{0} em cinco respostas",
+  "exemplo": "Dezembro de 2025 em cinco respostas",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} em cotas {1} de custos",
+  "exemplo": "R$ 569,43 em cotas + R$ 76,30 de custos",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} em cotas {1} de tarifa",
+  "exemplo": "R$ 5.932,80 em cotas − R$ 48,00 de tarifa",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "{0} meses até aqui",
+  "exemplo": "3 meses até aqui",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} por US$",
+  "exemplo": "R$ 5,00 por US$",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} sobre a cotação",
+  "exemplo": "2,00% sobre a cotação",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} sobre o valor em reais enviado",
+  "exemplo": "1,00% sobre o valor em reais enviado",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} sobre os dólares, depois da conversão",
+  "exemplo": "US$ 10,00 sobre os dólares, depois da conversão",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} {1}",
+  "exemplo": "R$ 10.200,00 − R$ 102,00",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} {1} × {2}",
+  "exemplo": "US$ 1.970,00 − 197 × US$ 10,00",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} × {1}",
+  "exemplo": "R$ 10.200,00 × 1%",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} ÷ {1}",
+  "exemplo": "R$ 10.098,00 ÷ 5,10",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0} ÷ {1} (só cotas inteiras)",
+  "exemplo": "US$ 1.970,00 ÷ US$ 10,00 (só cotas inteiras)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0}: {1}",
+  "exemplo": "dezembro de 2025: + R$ 673,07",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0}: {1}. Ver a conta deste período",
+  "exemplo": "janeiro de 2025: R$ 51,50. Ver a conta deste período",
+  "onde": "aria-label",
+  "telas": [
+   "ajudante",
+   "ajudante opcoes",
+   "analise"
+  ]
+ },
+ {
+  "modelo": "{0}: {1}. Ver este mês",
+  "exemplo": "janeiro de 2025: + R$ 150,55. Ver este mês",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "{0}ebef{1}ebccc{2}ccc{3}bfc{4}e{5}e{6}aec{7}a{8}dbd{9}ec{10}f{11}b{12}ca{13}c{14}fc{15}e{16}",
+  "exemplo": "2ebef7ebccc122ccc7bfc31e8e82aec81a1dbd62ec10f6b98ca34c4fc78031e0",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "{0}e{1}e{2}cc{3}f{4}a{5}bd{6}ef{7}e{8}eb{9}a{10}d{11}bf{12}cefd{13}f{14}a{15}a",
+  "exemplo": "58872e42e73cc21876f183085a1bd65ef915e7eb69a7d3bf0cefd3f159569a9a",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "{0}ª quinzena de {1} (dias {2} a {3})",
+  "exemplo": "1ª quinzena de julho (dias 1 a 15)",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "{0}ª quinzena de {1} (dias {2} a {3}): {4}",
+  "exemplo": "2ª quinzena de dezembro (dias 16 a 31): + R$ 348,23",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "{0}ª quinzena de {1} (dias {2} a {3}): {4}. Ver a conta deste período",
+  "exemplo": "1ª quinzena de julho (dias 1 a 15): − R$ 59,50. Ver a conta deste período",
+  "onde": "aria-label",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "± Ajuste de arredondamento",
+  "exemplo": "± Ajuste de arredondamento",
+  "onde": "texto",
+  "telas": [
+   "analise sel",
+   "extrato bruno 2025-02",
+   "extrato carla 2025-02"
+  ]
+ },
+ {
+  "modelo": "± Resultado líquido",
+  "exemplo": "± Resultado líquido",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "± Resultado líquido do mês",
+  "exemplo": "± Resultado líquido do mês",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "É o dinheiro que saiu do seu bolso no mês para comprar cotas, junto com os custos pagos na compra.",
+  "exemplo": "É o dinheiro que saiu do seu bolso no mês para comprar cotas, junto com os custos pagos na compra.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "É o seu saldo no último dia do mês: quantas cotas você tem, vezes o preço de cada cota em dólar, vezes o valor do dólar naquele dia. O resultado vem em reais.",
+  "exemplo": "É o seu saldo no último dia do mês: quantas cotas você tem, vezes o preço de cada cota em dólar, vezes o valor do dólar naquele dia. O resultado vem em reais.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "É o valor das cotas que você vendeu, já descontada a tarifa de saída.",
+  "exemplo": "É o valor das cotas que você vendeu, já descontada a tarifa de saída.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "inicio",
+   "rota"
+  ]
+ },
+ {
+  "modelo": "“Economias do salário” · FICTÍCIO",
+  "exemplo": "“Economias do salário” · FICTÍCIO",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "← Dia anterior",
+  "exemplo": "← Dia anterior",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "← Mês anterior",
+  "exemplo": "← Mês anterior",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "← Quinzena anterior",
+  "exemplo": "← Quinzena anterior",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "analise",
+   "analise aberto"
+  ]
+ },
+ {
+  "modelo": "← Semana anterior",
+  "exemplo": "← Semana anterior",
+  "onde": "texto",
+  "telas": [
+   "analise",
+   "analise aberto",
+   "analise radio"
+  ]
+ },
+ {
+  "modelo": "− O que você retirou",
+  "exemplo": "− O que você retirou",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "⏳ Pendente",
+  "exemplo": "⏳ Pendente",
+  "onde": "texto",
+  "telas": [
+   "kyc"
+  ]
+ },
+ {
+  "modelo": "⚠ Atenção: o custo total ({0}) passou do seu limite de {1}.",
+  "exemplo": "⚠ Atenção: o custo total (51,5%) passou do seu limite de 5,0%.",
+  "onde": "texto",
+  "telas": [
+   "simule dificil",
+   "simule valor"
+  ]
+ },
+ {
+  "modelo": "⚠ Precisa de revisão",
+  "exemplo": "⚠ Precisa de revisão",
+  "onde": "texto",
+  "telas": [
+   "kyc"
+  ]
+ },
+ {
+  "modelo": "✓ A conta fecha",
+  "exemplo": "✓ A conta fecha",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "✓ A soma fecha ao centavo",
+  "exemplo": "✓ A soma fecha ao centavo",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "✓ Está boa: custo baixo.",
+  "exemplo": "✓ Está boa: custo baixo.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "link",
+   "ponte"
+  ]
+ },
+ {
+  "modelo": "✓ O custo total está dentro do seu limite de {0}.",
+  "exemplo": "✓ O custo total está dentro do seu limite de 5,0%.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "✓ Os dados passaram na verificação. Se faltar um dado ou a conta não fechar, aparece \"não foi possível calcular\" em vez de um número inventado.",
+  "exemplo": "✓ Os dados passaram na verificação. Se faltar um dado ou a conta não fechar, aparece \"não foi possível calcular\" em vez de um número inventado.",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "confianca"
+  ]
+ },
+ {
+  "modelo": "✓ Recebido",
+  "exemplo": "✓ Recebido",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ajudante",
+   "ajudante opcoes"
+  ]
+ },
+ {
+  "modelo": "✓ {0} no extrato {1} de sobra = {2} enviados",
+  "exemplo": "✓ R$ 10.200,00 no extrato + R$ 0,00 de sobra = R$ 10.200,00 enviados",
+  "onde": "texto",
+  "telas": [
+   "aberto",
+   "ponte"
+  ]
+ }
+]

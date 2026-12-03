@@ -618,7 +618,7 @@ T("F. API e dados", "Nada privado no repositório público",
   "Zero ocorrências fora dos exemplos fictícios permitidos.",
   () => {
     const arquivos = []; const andar = (d) => { for (const f of readdirSync(RAIZ + d)) { if (["node_modules", ".git"].includes(f)) continue; const p = join(d, f); if (statSync(RAIZ + p).isDirectory()) andar(p); else if (/\.(js|mjs|json|md|html|css|txt|csv|py|yml|yaml)$/.test(f)) arquivos.push(p); } }; andar("");
-    const padroes = { "e-mail": /[A-Za-z0-9._%+-]+@(?!example\.|users\.noreply)[A-Za-z0-9.-]+\.[a-z]{2,}/, "CPF": /\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/, "telefone": /\(?\b\d{2}\)?\s?9?\d{4}-\d{4}\b/, "chave/token": /(ghp_[A-Za-z0-9]{20,}|github_pat_|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY)/, "caminho pessoal": /(\/home\/[a-z]+\/|\/Users\/[A-Za-z]+\/|C:\\Users\\)/, "M-GBI": /M-GBI/i, "gmail": /gmail/i };
+    const padroes = { "e-mail": /[A-Za-z0-9._%+-]+@(?!example\.|users\.noreply)[A-Za-z0-9.-]+\.[a-z]{2,}/, "CPF": /\b\d{3}\.\d{3}\.\d{3}-\d{2}\b/, "telefone": /\(?\b\d{2}\)?\s?9?\d{4}-\d{4}\b/, "chave/token": /(ghp_[A-Za-z0-9]{20,}|github_pat_|sk-[A-Za-z0-9]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY)/, "caminho pessoal": /(\/home\/[a-z]+\/|\/Users\/[A-Za-z]+\/|C:\\Users\\)/, "M-GBI (fora do nome do time Radar M-GBI)": /(?<!Radar )M-GBI/i, "gmail": /gmail/i };
     const achados = [];
     for (const p of arquivos) { if (/^tests\/bateria50/.test(p) || /^tests\/auditoria/.test(p)) continue; const t = ler(p); for (const [nome, re] of Object.entries(padroes)) { const m = t.match(re); if (m) achados.push(`${p}: ${nome} → ${m[0].slice(0, 40)}`); } }
     assert.deepEqual(achados, [], achados.join("\n"));

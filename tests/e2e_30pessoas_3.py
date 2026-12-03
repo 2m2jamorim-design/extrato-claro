@@ -367,7 +367,7 @@ with sync_playwright() as p:
 
     # 26 — modo noite: contraste das novidades
     def t26(pg, c):
-        ir(pg, "#/simule?nivel=dificil"); pg.click("text=Modo noite"); pg.wait_for_timeout(200); pg.fill("#c-limite", "1"); pg.wait_for_timeout(100)
+        ir(pg, "#/simule?nivel=dificil"); pg.click("#btn-tema"); pg.wait_for_timeout(200); pg.fill("#c-limite", "1"); pg.wait_for_timeout(100)
         r = pg.evaluate("""(()=>{const lum=c=>{const a=c.match(/\\d+(\\.\\d+)?/g).slice(0,3).map(Number).map(v=>{v/=255;return v<=0.03928?v/12.92:Math.pow((v+0.055)/1.055,2.4)});return 0.2126*a[0]+0.7152*a[1]+0.0722*a[2]};
           const fundo=e=>{while(e){const b=getComputedStyle(e).backgroundColor;if(b&&!/rgba\\(.*,\\s*0\\)|transparent/.test(b))return b;e=e.parentElement}return 'rgb(0,0,0)'};
           return ['#custo-total strong','#alerta-limite','.caminho-legenda li','.kyc-item strong','.kyc-status','.resultado-medio'].map(s=>{const e=document.querySelector(s); const f=lum(getComputedStyle(e).color),g=lum(fundo(e)); return [s,+((Math.max(f,g)+.05)/(Math.min(f,g)+.05)).toFixed(2)]})})()""")

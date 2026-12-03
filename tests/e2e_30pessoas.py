@@ -84,7 +84,7 @@ with sync_playwright() as p:
         for _ in range(6):
             b = pg.locator("button", has_text="A+")
             if b.count() and b.first.is_enabled(): b.first.click(); pg.wait_for_timeout(60)
-        n = pg.locator("button", has_text=re.compile("Modo noite")).first
+        n = pg.locator("#btn-tema")
         if n.count(): n.click(); pg.wait_for_timeout(150)
         sw = pg.evaluate("document.documentElement.scrollWidth <= window.innerWidth + 1")
         ok(sw, "letra grande + modo noite: sem rolagem para o lado em 360 px")
@@ -328,7 +328,7 @@ with sync_playwright() as p:
     # 27 — contraste no modo noite em todas as telas
     def t27(pg, c):
         ir(pg, "#/")
-        n = pg.locator("button", has_text=re.compile("Modo noite")).first
+        n = pg.locator("#btn-tema")
         if n.count(): n.click(); pg.wait_for_timeout(150)
         ruins = []
         for rota in ["#/", "#/extrato?perfil=ana&mes=2025-04", "#/simule", "#/confianca"]:

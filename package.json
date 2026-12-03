@@ -16,7 +16,9 @@
     "analise": "python3 tests/e2e_analise.py",
     "aparencia": "python3 tests/e2e_aparencia.py",
     "estresse": "python3 tests/e2e_estresse.py",
-    "pessoas30": "python3 tests/e2e_30pessoas.py && python3 tests/e2e_30pessoas_2.py && python3 tests/e2e_30pessoas_3.py && python3 tests/e2e_30pessoas_4.py"
+    "pessoas30": "python3 tests/e2e_30pessoas.py && python3 tests/e2e_30pessoas_2.py && python3 tests/e2e_30pessoas_3.py && python3 tests/e2e_30pessoas_4.py",
+    "ingles": "python3 tests/e2e_ingles.py",
+    "i18n": "python3 scripts/build-i18n.py"
   },
   "engines": {
     "node": ">=20"

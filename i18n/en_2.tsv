@@ -1,0 +1,210 @@
+210	Of {0} sent, {1} become shares, {2} are separate charges (entry fee and flat fee) and {3} is left over: it does not become a share, but it is not a cost either.
+211	Of {0} sent, {1} goes to costs ({2}): the entry fee ({3}), the flat fee ({4}) and the exchange-rate margin ({5}), which comes built into the more expensive dollar.
+212	Of {0} sent: Shares (at the reference dollar): {1} ({2}); Exchange-rate margin: {3} ({4}); Entry fee: {5} ({6}); Flat fee: {7} ({8}).
+213	Of {0} sent: Shares (at the reference dollar): {1} ({2}); Leftover: {3} ({4}); Exchange-rate margin: {5} ({6}); Entry fee: {7} ({8}); Flat fee: {9} ({10}).
+214	Declaration of source of funds
+215	Demonstration with
+216	Day
+217	A day when you bought or sold shows costs. An ordinary day only shows the market moving.
+218	Hard
+219	Make text smaller
+220	Money put in or taken out changes the balance, but it is not a result: the “which did better” comparison uses only the net result.
+221	Money you put in
+222	Money you put in. It is what left your pocket to buy shares, plus the costs paid along with it. A deposit is not a gain: it raises the balance, but you already had that money.
+223	Money you took out
+224	Money you took out. It is the value of the shares sold, already net of the fee. It lowers the balance, but it is not a loss.
+225	From the start to the end of {0}
+226	From the start until now
+227	Documents (fictional example)
+228	Two scenarios side by side
+229	You can check it.
+230	Can I make money with this?
+231	Dollar
+232	Dollar (R$ per US$)
+233	Dollar at the end
+234	Dollar at the end of each month
+235	Dollar at the end of each month, from {0} to {1}. Each column is a button: activate it to see that month. The exact values are in the table right below.
+236	Dollar at the end of each month.
+237	US dollars (US$) per share, on the last day of the month.
+238	And on the way back? From shares to reais
+239	And the amount you sent?
+240	What if the exchange rate were {0}?
+241	Share effect
+242	Dollar effect
+243	It shows how a statement can explain an investment made with a brokerage: how much you have, what changed and why.
+244	It can change from one month to the next even if you do nothing, because the share price and the dollar change.
+245	Each month, what you had at the start, plus what you put in, minus what you took out, plus the month's result, must give exactly what you have at the end. Checked just now, in your browser: ✓ it added up in {0} of {1} months.
+246	In words
+247	In {0}, from the balance you had at the start of the month to the balance at the end of the month.
+248	In {0}, the share effect was {1} and the dollar effect was {2}. Here are the numbers they come from:
+249	In {0}, the value is {1}, below the previous month ({2}) by {3}.
+250	In {0}, the value is {1}, above the previous month ({2}) by {3}.
+251	In {0}, the value is {1}. It is the first month of the statement, so there is no previous month to compare.
+252	English
+253	Understand each field of the simulation
+254	Understand what each number means
+255	Send the proof of address. Until it arrives, the transfer stays on hold; no amount is deducted because of it.
+256	Choose A and B. It is best to compare periods of the same length: half-month with half-month, month with month.
+257	Choose two days to see where it went better.
+258	Choose two months to see where it went better.
+259	Choose two different periods to compare.
+260	Choose two half-months to see where it went better.
+261	Choose two weeks to see where it went better.
+262	Choose “{0} months until now” or “From the start until now” up top to see how much you put in, took out, paid in costs and how much the balance changed in the period.
+263	Write how many shares you want to withdraw (at least {0}).
+264	Write a whole number of shares, such as {0}
+265	That difference came mainly from the share.
+266	That difference came mainly from the dollar.
+267	That difference came mainly from the costs.
+268	These weeks are not calendar weeks (Sunday to Saturday): they are blocks of the month. The last block may have only {0} to {1} days, so it almost always has less movement. The comparison warning says when the days are different.
+269	These are the costs in this demonstration:
+270	These are the three helpers of Saldo Explicado. Hover over (or tap) one of them to find out what it does.
+271	I show up next to difficult words and numbers. Tap me and I explain in short sentences.
+272	I tell you whether your simulation is good or not and explain why: how much goes to costs and how much is left over.
+273	I explain the chart's numbers: the highest, the lowest, the total and what each bar means.
+274	I only talk about costs and leftovers. I do not say whether the investment will pay off.
+275	I stay with the charts. Tap me and I tell you what each bar shows, which period was the highest and which was the lowest.
+276	I stay on the Simulate screen. After you simulate a deposit, tap me: I tell you whether the cost is low, medium or high and why.
+277	I only explain how to read the numbers. I do not tell you what to do with your money.
+278	I only explain what the chart shows, with its own numbers. I do not tell you what to do.
+279	I answer your questions: I explain each word and teach you to analyze the statement by day, week, half-month, month and year.
+280	Proof missing
+281	Close
+282	Registration form
+283	End of the month
+284	Easy
+285	Round trip at the same dollar: you sent {0} and would receive {1}. The {2} difference is the costs at both ends plus the leftover that did not become a share.
+286	Round trip at the same dollar: you sent {0} and would receive {1}. The {2} difference is the costs at both ends.
+287	Identifier TESTE{0} · Pessoa Fictícia da Silva · FICTIONAL
+288	Idioma / Language
+289	Data fingerprint
+290	Investor
+291	Investing in dollar-denominated shares can go up and can go down: the examples include negative months, such as Ana's {0}. This is not investment advice.
+292	Start of the month
+293	Home — Saldo Explicado
+294	Go to Simulate →
+295	Skip to content
+296	Item
+297	KYC
+298	KYC:
+299	Read the warnings: they tell you when the comparison is not fair, for example if you had more shares in one period.
+300	Reminder: in this demonstration, shares can only be withdrawn {0} days after purchase (rule REG{1}).
+301	Text {0}
+302	Cost limit:
+303	Source lines for {0}
+304	Source lines:
+305	Link copied. Whoever opens it sees this same simulation.
+306	Link to this simulation
+307	Selected now: Week {0} of {1} (days {2} to {3}), with {4}.
+308	Selected now: {0} of {1}, with {2}.
+309	Selected now: {0}, with {1}.
+310	Selected now: half {0} of {1} (days {2} to {3}), with {4}.
+311	Exchange-rate margin (%, the spread)
+312	Exchange-rate margin (spread)
+313	Exchange-rate margin (spread):
+314	Exchange-rate margin: {0} ({1})
+315	Market in this period: the share went from {0} to {1} and the dollar from {2} to {3}. You had {4} shares at the start and {5} at the end. The start is measured at the prices of the day before the first day of the period.
+316	Same rules, in reverse: the selling dollar is {0} minus the margin, and the flat fee is charged again.
+317	Same amount sent, only the dollar changes. That way you can see how much the exchange rate weighs.
+318	Same numbers as the chart, month by month
+319	Same numbers, in order
+320	My statement
+321	My statement — Saldo Explicado
+322	My yardstick in this demonstration, on the total cost: up to {0} is low, up to {1} is medium and above that is high; a leftover above {2} also needs attention. I only assess the cost and how well the money is used in this simulation. I do not know whether the investment will pay off, and this is not advice.
+323	Night mode
+324	We show where they come from and how we check every calculation.
+325	Showing the half-months of the {0} months until {1}.
+326	Showing the weeks of {0}. To see another month, change the month up top.
+327	Showing the days of {0}. To see another month, change the month up top.
+328	Showing the months of the year, and below them the math for the whole year.
+329	Showing all the months in the statement.
+330	Show the math
+331	Show this month's math
+332	Change the amount I send
+333	Switch to night mode (dark background)
+334	M{0}
+335	Medium
+336	Month
+337	Previous month: {0} · same
+338	Previous month: {0} · {1}
+339	A month is the usual snapshot: from day {0} to the last day. The chart shows every month in the statement.
+340	At the first price in this demonstration ({0}), {1} share was worth {2}. At the last one ({3}), it was worth {4}, about {5} with the dollar at {6}.
+341	In the simulated transfer (Simulate screen), {0} is charged on the amount sent in reais, before the exchange. The example statements for Ana, Bruno and Carla start with the money already converted; that is why they show only the flat fee and custody, without this fee.
+342	Nothing to do.
+343	No deposit this month
+344	No withdrawal this month
+345	No withdrawal in the period
+346	No system is {0} secure. This is a demonstration and does not handle real money. A real product would need a login, server-side controls and a legal review.
+347	In this simulation, {0} share costs {1}, about {2} at the applied exchange rate of {3}. The entry fee and the flat fee are charged separately.
+348	In this case:
+349	This month you neither deposited nor withdrew: no line in movimentos.csv.
+350	In this period you put nothing in and took nothing out: only the market moved.
+351	For the year, compare two months.
+352	At the reference dollar, these shares are worth {0}. The {1} difference is the flat fee and the exchange-rate margin on the way out. There is no entry fee on the way out.
+353	In the {0} statement
+354	At the end of {0} you have {1} ({2} shares).
+355	On the chart ↓
+356	In the marked period ({0} to {1}), the value went from {2} to {3}.
+357	In both scenarios you get the same number of shares.
+358	In a real version, the numbers are sent by the institution where you invest: the purchases, withdrawals, fees and prices. The statement only organizes and explains them, and shows which line each number came from.
+359	There was no leftover.
+360	It does not ask you for anything.
+361	Don't ask again
+362	No sign-up, CPF, e-mail or password. The site does not use cookies and does not track who visits.
+363	No. This site does not buy or sell shares, does not ask for an account and does not receive money. It is a demonstration with made-up data.
+364	Level
+365	The helper in the corner of the screen is asking whether you need help.
+366	The year puts everything together: from the start of the first month to the end of the last. The bars show each month within the year.
+367	The path of the money
+368	The "Reference exchange rate" field is not in a format I understand. Write a positive number, such as {0} (up to {1} decimal places).
+369	The "Reference exchange rate" field must be greater than zero.
+370	The "Exchange-rate margin" field is not in a format I understand. Write a positive number, such as {0} (up to {1} decimal places).
+371	The "Share price" field is not in a format I understand. Write a positive number, such as {0} (up to {1} decimal places).
+372	The "Share price" field must be greater than zero.
+373	The "How much you send" field is not in a format I understand. Write a positive number, such as {0} (up to {1} decimal places).
+374	The "How much you send" field must be greater than zero.
+375	The "Flat fee" field is not in a format I understand. Write a positive number, such as {0} (up to {1} decimal places).
+376	The "Entry fee" field is not in a format I understand. Write a positive number, such as {0} (up to {1} decimal places).
+377	The maximum cost you accept, as a % of the amount sent. You choose the number. If the simulation's total cost (fee, flat fee and exchange-rate margin) goes above it, a warning appears. It does not change the math; it only warns.
+378	The applied exchange rate is the reference rate plus a {0} margin on deposits and minus {1} on withdrawals. This margin (the spread) is a cost built into the exchange rate: the simulator shows it added to the total cost.
+379	The dollar moved
+380	The dollar moved: {0}
+381	The share effect was {0} and the dollar effect was {1}.
+382	The statement shows each part separately, so you know what came from the market and what came from your own moves.
+383	The statement shows amounts in reais and never a return percentage for your portfolio, to avoid misleading comparisons.
+384	The statement shows amounts in reais and never a return percentage, to avoid misleading comparisons.
+385	The statement separates everything that moved your balance in the month: the money you put in, what you took out, how much the share went up or down, how much the dollar went up or down and how much went to costs.
+386	The cost limit is not in a format I understand. Write a number such as {0}.
+387	The link carries only the simulation's numbers, nothing personal. Nothing is sent to any server.
+388	The highest value was in Week {0} of {1} (days {2} to {3}) ({4}) and the lowest in Week {5} of {6} (days {7} to {8}) ({9}).
+389	The highest value was in {0} ({1}) and the lowest in {2} ({3}).
+390	The highest value was in {0} of {1} ({2}) and the lowest in {3} of {4} ({5}).
+391	The highest value was in half {0} of {1} (days {2} to {3}) ({4}) and the lowest in half {5} of {6} (days {7} to {8}) ({9}).
+392	The best month was {0} ({1}) and the worst was {2} ({3}).
+393	The month came out even, not counting what you put in or took out. Share {0} · dollar {1} · costs {2}
+394	The month was negative, not counting what you put in or took out. Share {0} · dollar {1} · costs {2}
+395	The month was positive, not counting what you put in or took out. Share {0} · dollar {1} · costs {2}
+396	The name on the form is not the same as on the declaration. Fix the form and send it again.
+397	What the brokerage adds to the dollar to make the conversion. With a reference dollar of {0} and a margin of {1}, you pay {2}. This add-on is already built into the applied exchange rate; it does not appear as a separate charge. A bigger margin makes the dollar more expensive for you.
+398	What happens
+399	What moved: the share, the dollar and the quantity
+400	What to show
+401	What changed?
+402	What the month really gave, after costs. The share effect plus the dollar effect, minus the costs. It does not include deposits or withdrawals.
+403	What you put in
+404	What you put in each month
+405	What you put in each month, from {0} to {1}. Each column is a button: activate it to see that month. The exact values are in the table right below.
+406	What you put in each month.
+407	What you put in per year
+408	What you put in per year. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+409	What you put in per day
+410	What you put in per day. Choose the day in the list right above the chart. The exact values are in the panel right below.
+411	What you put in per month
+412	What you put in per month. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+413	What you put in per half-month
+414	What you put in per half-month. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+415	What you put in per week
+416	What you put in per week. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+417	What you took out
+418	What you took out each month
+419	What you took out each month, from {0} to {1}. Each column is a button: activate it to see that month. The exact values are in the table right below.

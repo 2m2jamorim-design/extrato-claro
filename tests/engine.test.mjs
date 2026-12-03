@@ -307,3 +307,10 @@ test("caminho inverso (resgate), conta à mão: 197 cotas a US$ 10, dólar a R$ 
   assert.equal(simularResgate({ cotas: 0, cambioRef: 500 }).ok, false);
   assert.equal(simularResgate({ cotas: 1.5, cambioRef: 500 }).ok, false);
 });
+
+test("taxa de entrada de 100%: mensagem clara, sem 'R$ ∞'", () => {
+  const r = simular({ valorBRL: 1020000, cambioRef: 500, descontoBp: 10000 });
+  assert.equal(r.ok, false);
+  assert.ok(!/∞|Infinity|NaN/.test(r.erro), r.erro);
+  assert.match(r.erro, /100%/);
+});

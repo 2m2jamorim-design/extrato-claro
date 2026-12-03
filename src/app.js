@@ -13,6 +13,10 @@ import { atualizarAjudante } from "./ajudante.js";
 import { iniciarCofre, paginaCofre, cofreAberto } from "./cofre.js";
 import { lerCotacoesDiarias, validarDiarias, criarSerie } from "./periodos.js";
 import { blocoAnalise, VISOES_VALIDAS } from "./analise.js";
+import { iniciarIdioma, idiomaAtual } from "./i18n.js";
+
+// Idioma antes da primeira tela: em inglês, o tradutor já está ligado quando as telas forem desenhadas.
+await iniciarIdioma();
 
 const NS = "http://www.w3.org/2000/svg";
 
@@ -608,6 +612,9 @@ function lerCampo(txt, casas) {
   // Aceita 1.000,50 (padrão brasileiro), 1000,50, 1000.50 e 1000. Um ponto seguido de 3 dígitos é separador de milhar;
   // um ponto seguido de 1 ou 2 dígitos, sem vírgula, é decimal (quem digita 10.50 quer dizer dez e cinquenta).
   let t = String(txt).trim().replace(/\s/g, "").replace(/^R\$/i, "").replace(/^US\$/i, "");
+  // Formato dos EUA (10,200.00): vírgula de milhar e ponto decimal no fim. Em inglês, 10,200 também é milhar.
+  if (t.includes(",") && t.includes(".") && t.lastIndexOf(".") > t.lastIndexOf(",")) t = t.replace(/,/g, "");
+  else if (idiomaAtual() === "en" && /^\d{1,3}(,\d{3})+$/.test(t)) t = t.replace(/,/g, "");
   if (t.includes(",")) t = t.replace(/\./g, "").replace(",", ".");
   else if (/^\d{1,3}(\.\d{3})+$/.test(t)) t = t.replace(/\./g, "");
   return decimalParaInteiro(t, casas);
@@ -799,12 +806,12 @@ function blocoResgate(r) {
     const n = lerCampo(campoCotas.value, 0);
     const x = Number.isInteger(n) ? simularResgate({ cotas: n, precoCota: e.precoCota, cambioRef: e.cambioRef, margemBp: e.margemBp, tarifaUsd: e.tarifaUsd }) : { ok: false, erro: "Escreva um número inteiro de cotas, como 10." };
     if (!x.ok) { area.replaceChildren(h("p", { class: "caixa-erro", role: "alert" }, x.erro)); return; }
-    area.replaceChildren(
+    area.replaceChildren(...[
       h("p", { class: "resultado-medio" }, `Você recebe ${brl(x.reais)}.`),
       h("ol", {}, x.passos.map((p) => h("li", {}, `${p.titulo}: ${p.conta} = ${p.resultado} (${p.regra})`))),
       h("p", {}, `No dólar de referência, ${x.entrada.cotas === 1 ? "essa cota vale" : "essas cotas valem"} ${brl(x.brutoRefBRL)}. A diferença de ${brl(x.custoBRL)} é a tarifa e a margem do câmbio na saída. Na saída não há taxa de entrada.`),
       x.entrada.cotas === r.cotas ? h("p", { class: "pequeno" }, `Ida e volta no mesmo dólar: você enviou ${brl(e.valorBRL)} e receberia ${brl(x.reais)}. A diferença de ${brl(e.valorBRL - x.reais)} são os custos das duas pontas${r.sobraBRL ? " e a sobra que não virou cota" : ""}.`) : null,
-      h("p", { class: "pequeno suave" }, "Lembrete: nesta demonstração, cotas só podem ser resgatadas 30 dias depois da compra (regra REG-7.2)."));
+      h("p", { class: "pequeno suave" }, "Lembrete: nesta demonstração, cotas só podem ser resgatadas 30 dias depois da compra (regra REG-7.2).")].filter(Boolean));
   };
   campoCotas.addEventListener("input", calc);
   calc();

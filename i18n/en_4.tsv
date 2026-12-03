@@ -1,0 +1,202 @@
+625	Table of the {0} months
+626	Text size
+627	I also teach, step by step, how to analyze your statement by day, by week, by half-month, by month and by year, and how to compare two periods.
+628	Flat fee
+629	Flat fee (US$)
+630	Flat fee ({0} at the applied exchange rate)
+631	Flat fee:
+632	Flat fee: {0} ({1})
+633	Flat fee: {0} {1} = {2}
+634	Flat fee: {0} {1} = {2} (TAX{3})
+635	Fees and charges for the month
+636	Entry fee
+637	Entry fee (%, like the IOF tax)
+638	Entry fee (like the IOF tax)
+639	Entry fee (simulated tax, like the IOF)
+640	Entry fee:
+641	Entry fee: {0} ({1})
+642	Entry fee: {0} × {1} = {2}
+643	Half-yearly fee for keeping the shares (custody)
+644	Half-yearly fee for keeping the shares (custody):
+645	Ask your questions
+646	All amounts in reais (R$). On small screens, each month appears as a card.
+647	Tap me and I teach you to analyze by year.
+648	Tap me and I teach you to analyze by day.
+649	Tap me and I teach you to analyze by month.
+650	Tap me and I teach you to analyze by half-month.
+651	Tap me and I teach you to analyze by week.
+652	Tap me and I teach you to compare.
+653	Tap me and I explain the numbers in this chart.
+654	Tap me: I tell you whether this simulation is good and explain why.
+655	Tap a question to see the answer.
+656	Tap “See on the chart” to follow any of these numbers month by month.
+657	Tap a day (or choose it in the list) to see its math: what you had, what you put in or took out, and what the market did.
+658	Tap a month: the whole statement up top switches to that month.
+659	Tap a column to see that month across the whole statement. The light band marks the period chosen up top.
+660	Tap a half-month to see its math.
+661	Tap a week and read its math.
+662	Total sent
+663	Swap A and B
+664	Change month
+665	Change period
+666	Changed the month or the chart? Tap me again and I explain with the new numbers.
+667	Changed the period or the chart? Tap me again and I explain with the new numbers.
+668	All delivered
+669	Everything you paid in fees and charges. Flat fees on deposits and withdrawals and one-off fees, such as the half-yearly fee for keeping the shares.
+670	US
+671	A single day swings a lot up and down. Don't draw conclusions from one day: to see the trend, use the week or the half-month.
+672	A day is a very close-up snapshot: it shows what happened on that day, and only on it.
+673	A negative month means that, in that month, the share or the dollar fell or the costs weighed more than the gain. It does not mean your deposits disappeared. For this profile:
+674	A percentage deducted from the amount you send. It comes out of the amount before it becomes dollars. It works like the IOF tax you see when buying dollars (here, with a made-up number). Rule TAX{0}
+675	A fixed amount, in dollars, charged on each deposit. It does not depend on the size of the amount sent: {0} weighs more on a small deposit than on a large one. It is deducted from the dollars before the shares are bought.
+676	A share is a small slice of the fund, priced in dollars. When the price goes up, your shares are worth more; when it goes down, they are worth less.
+677	A slice of the fund. You buy whole shares. Each one is priced in dollars.
+678	A small slice of the fund, priced in dollars. You only buy whole shares.
+679	A fee of {0} for keeping the shares (custody) is charged in {1} and {2}, recorded as a line of type fee.
+680	Amount above this demonstration's limit ({0}).
+681	Amount sent
+682	Amount sent: {0} = {1}
+683	Amount that goes to the exchange
+684	Amount that goes to the exchange: {0} {1} = {2}
+685	Amounts in reais (R$). Bars pointing down and the − sign show a negative result for the month. The table below has the same numbers.
+686	Amounts in reais (R$). Each bar is the balance on the last day of the month.
+687	Amounts in reais (R$): shares bought plus the entry fees and charges.
+688	Amounts in reais (R$): what came out of the shares minus the exit fee.
+689	Amounts in reais (R$): entry fees, flat fees and one-off charges.
+690	Change
+691	Changed by {0} since {1}. It includes what you put in: it is not a gain.
+692	Look at each month's bar and count how many went up.
+693	Look at the three bottom lines (share, dollar, costs): they add up exactly to the difference and show where it came from.
+694	See your statement by day, week, half-month, month or year and compare two periods to find out which was better.
+695	See which blocks went up and which went down.
+696	See, step by step, what happens to the money you send: fee, exchange rate, flat fee and how many shares you get.
+697	See the math for a day
+698	See the math for a month
+699	See the math for a half-month
+700	See the math for a week
+701	See how this shows up in my statement
+702	See how to read the chart
+703	See where each number comes from →
+704	See on the chart ↓
+705	See in my statement →
+706	See the example
+707	See Bruno's example, who just holds →
+708	See the costs in my statement →
+709	See the charts in my statement →
+710	See where each real went
+711	View by
+712	See how many shares I get →
+713	See an example with withdrawals (Carla) →
+714	See an example statement →
+715	See a negative month explained →
+716	You put in
+717	You put in {0} from your pocket ({1} invested in shares and {2} in costs paid separately).
+718	You put in: {0}
+719	You sent {0}. The statement shows {1} ({2} in shares and {3} in costs).
+720	You already had
+721	You already had: {0}
+722	You get {0} share.
+723	You get {0} shares.
+724	You don't have to take our word for it. Here are the reasons, in plain language, and what you can check yourself.
+725	You receive {0}.
+726	You received {0} from withdrawals ({1} in shares minus {2} in fees).
+727	You took out
+728	You took out: {0}
+729	You had more shares in A (on average {0} versus {1}); with more shares, the same market move yields more reais. That is why the comparison in reais favors whoever had more.
+730	You had more shares in B (on average {0} versus {1}); with more shares, the same market move yields more reais. That is why the comparison in reais favors whoever had more.
+731	opening
+732	Apr
+733	Aug
+734	to the cent
+735	deposit
+736	cents of real and of dollar; exchange rate with {0} decimal places
+737	cotacoes.csv
+738	shares
+739	costs
+740	exchange rate
+741	exchange rate and fee: half up; dollars and shares: down (whole shares only)
+742	from the share
+743	{0} fictional data
+744	date
+745	Dec
+746	from the dollar
+747	Feb
+748	id
+749	Jan
+750	Jul
+751	Jun
+752	May
+753	Mar
+754	movimentos.csv
+755	Nov
+756	null
+757	Oct
+758	price
+759	withdrawal
+760	Sep
+761	flat fee
+762	flat fee {0} × exchange rate {1}
+763	flat fee {0} × exchange rate {1} (deducted from the amount received)
+764	fee
+765	one-off fee {0} × {1}
+766	type
+767	version {0} (TAX{1}, CAM{2}, CAM{3}, TAX{4}, SIM{5})
+768	{0}
+769	{0} ({1})
+770	{0} share
+771	{0} shares
+772	{0} shares (purchase M{1}): ({2} {3}) × base exchange rate {4}
+773	{0} shares (purchase M{1}): {2} × ({3} {4})
+774	{0} shares (position at the start of the month): ({1} {2}) × base exchange rate {3}
+775	{0} shares (position at the start of the month): {1} × ({2} {3})
+776	{0} shares sold: ({1} {2}) × base exchange rate {3}
+777	{0} shares sold: {1} × ({2} {3})
+778	{0} shares × {1} = {2}, at {3} per dollar (end-of-month price)
+779	{0} shares × {1} × exchange rate {2}
+780	{0} of {1}
+781	{0} of {1} days were gains, {2} were losses and {3} had no result.
+782	{0} of {1} half-months were gains, {2} were losses.
+783	{0} of {1} half-months were gains, {2} was a loss and {3} had no result.
+784	{0} of {1}: {2}
+785	{0} document needs attention. This does not change any number in the simulation above.
+786	{0} in five answers
+787	{0} in shares {1} in costs
+788	{0} in shares {1} in fees
+789	{0} months until now
+790	{0} per US$
+791	{0} on the exchange rate
+792	{0} on the amount sent in reais
+793	{0} on the dollars, after the conversion
+794	{0} {1}
+795	{0} {1} × {2}
+796	{0} × {1}
+797	{0} ÷ {1}
+798	{0} ÷ {1} (whole shares only)
+799	{0}: {1}
+800	{0}: {1}. See the math for this period
+801	{0}: {1}. See this month
+804	Half {0} of {1} (days {2} to {3})
+805	Half {0} of {1} (days {2} to {3}): {4}
+806	Half {0} of {1} (days {2} to {3}): {4}. See the math for this period
+807	± Rounding adjustment
+808	± Net result
+809	± Net result for the month
+810	It is the money that left your pocket in the month to buy shares, together with the costs paid on the purchase.
+811	It is your balance on the last day of the month: how many shares you have, times the price of each share in dollars, times the value of the dollar on that day. The result is in reais.
+812	It is the value of the shares you sold, already net of the exit fee.
+813	“Savings from salary” · FICTIONAL
+814	← Previous day
+815	← Previous month
+816	← Previous half-month
+817	← Previous week
+818	− What you took out
+819	⏳ Pending
+820	⚠ Warning: the total cost ({0}) went above your limit of {1}.
+821	⚠ Needs review
+822	✓ The math adds up
+823	✓ The sum closes to the cent
+824	✓ It's good: low cost.
+825	✓ The total cost is within your limit of {0}.
+826	✓ The data passed the check. If a piece of data is missing or the math doesn't close, "could not be calculated" appears instead of a made-up number.
+827	✓ Received
+828	✓ {0} in the statement {1} of leftover = {2} sent

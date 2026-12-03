@@ -1,0 +1,210 @@
+0	(with a {0} rounding adjustment, shown above)
+1	({0}): does not become a share
+2	). This is only an example with made-up documents: nothing is sent and nobody is approved.
+3	+ What you put in
+4	. Nothing here is investment advice.
+5	: result {0}, because the share fell ({1}), there were costs of {2}.
+6	: result {0}, because the share fell ({1}), the dollar fell ({2}), there were costs of {3}.
+7	: result {0}, because the share fell ({1}), the dollar fell ({2}).
+8	: result {0}, because the share fell ({1}).
+9	: result {0}, because the dollar fell ({1}), there were costs of {2}.
+10	= Balance at the end
+11	= Balance at the end of the month
+12	= entry fee {0} + flat fee {1} + exchange-rate margin {2}.
+13	A
+14	A (dollar at {0})
+15	The math for Week {0} of {1} (days {2} to {3}) (in reais)
+16	The math for Week {0} of {1} (days {2} to {3}) of {4}
+17	The math for {0}
+18	The math for {0} (in reais)
+19	The math for {0} of {1}
+20	The math for {0} of {1} (in reais)
+21	The math for {0}, from start to finish
+22	The math for {0}, from start to finish (in reais)
+23	The math for half {0} of {1} (days {2} to {3}) (in reais)
+24	The math for half {0} of {1} (days {2} to {3}) of {4}
+25	Does the math add up?
+26	The math always adds up.
+27	The math, step by step
+28	The share moved
+29	The share moved: {0}
+30	A did better: it gave {0}, and B gave {1}. The difference is {2}.
+31	The line shows the price of one share, in dollars, at the end of each month. When the line goes up, your shares are worth more.
+32	The line shows how many reais one dollar was worth at the end of each month. When the dollar goes up, your balance in reais goes up, even if the share stays put.
+33	The exchange-rate margin (the spread) does not show up as a separate charge: it comes inside the more expensive dollar ({0} instead of {1}). That is why the share cost {2}; at the reference dollar it would be worth {3}. The difference, {4}, is the exchange-rate margin.
+34	The exchange-rate margin (the spread) does not show up as a separate charge: it comes inside the more expensive dollar ({0} instead of {1}). That is why the {2} shares cost {3}; at the reference dollar they would be worth {4}. The difference, {5}, is the exchange-rate margin.
+35	A has {0} days and B has {1}: a longer period gives the market more time to move.
+36	Half {0} always has {1} days; half {2} has {3} to {4} When that matters, the comparison warning says so.
+37	A − B
+38	A+
+39	Read-only API
+40	Not now
+41	Help
+42	Help: tap to see how the helper can help
+43	Helper
+44	Rounding adjustment
+45	Rounding adjustment: {0}
+46	Besides the share price, the purchase pays the entry fee and the flat fee. And only whole shares are bought.
+47	Ana
+48	Ana (fictional person): Invests every month ({0} shares; in {1}, {2} at once).
+49	Year
+50	Before you conclude:
+51	Before you send money, the brokerage checks who you are (the
+52	Before any chart, we check that the opening balance, what came in, what went out and the result lead exactly to the closing balance.
+53	Analysis by period
+54	Appearance
+55	Deposit:
+56	Learn to analyze by day, week, half-month, month or year
+57	Learn to compare two periods
+58	Here the data is fictional and fixed: nobody updates it, and nothing of yours is sent.
+59	Here, a week is a block of {0} days of the month: days {1} to {2}, {3} to {4}, {5} to {6}, {7} to {8} and, when the month has more days, {9} to the end.
+60	Rounding
+61	Rounding
+62	The math happens in your browser. None of your data is sent anywhere.
+63	The math is done in whole numbers, in cents, and every rounding rule is written down. No small differences that nobody can explain.
+64	The shares you already had at the start of the statement do not have this wait.
+65	The statement's sentences point to the data line they came from. Checked just now: ✓ {0} of {1} sentences come from the data. This shows the source exists; it does not replace your own look.
+66	Note: the statement values the balance at the demonstration's end-of-{0} prices (share at {1} and dollar at {2}). You simulated with the share at {3} and an applied rate of {4}. The difference between the two shows up as the month's “result”, but it is not a real gain or loss: it is just the effect of using numbers different from the demonstration's.
+67	Make text larger
+68	Warn me if the total cost goes above (%)
+69	A−
+70	B
+71	B (dollar at {0})
+72	B did better: it gave {0}, and A gave {1}. The difference is {2}.
+73	BR
+74	Download this statement as CSV
+75	Question buddy
+76	Question buddy.
+77	Question buddy:
+78	Question buddy: I answer your questions: I explain each word and teach you to analyze the statement by day, week, half-month, month and year.
+79	Question buddy: tap to learn to analyze by year
+80	Question buddy: tap to learn to analyze by day
+81	Question buddy: tap to learn to analyze by month
+82	Question buddy: tap to learn to analyze by half-month
+83	Question buddy: tap to learn to analyze by week
+84	Question buddy: tap to learn to compare two periods
+85	Money buddy
+86	Money buddy.
+87	Money buddy:
+88	Money buddy: I tell you whether your simulation is good or not and explain why: how much goes to costs and how much is left over.
+89	Money buddy: tap to find out whether this simulation is good
+90	Chart buddy
+91	Chart buddy.
+92	Chart buddy:
+93	Chart buddy: I explain the chart's numbers: the highest, the lowest, the total and what each bar means.
+94	Chart buddy: tap to hear the explanation of the chart's numbers
+95	Chart buddy: tap to hear the explanation of the period chart's numbers
+96	Bruno
+97	Bruno (fictional person): Just holds; pays only the half-yearly fee for keeping the shares.
+98	CAM{0}
+99	Each deposit and each withdrawal pays a flat fee of {0}.
+100	Each bar is the money that left your pocket that month to buy shares, with the costs paid along with it. Month without a bar: you put nothing in.
+101	Each bar is what that period gave after costs. Bar up: gain. Bar down: loss. The money you put in or took out is not included here.
+102	Each bar is what the month gave after costs. Bar up: gain. Bar down: loss. The money you put in or took out is not included here.
+103	Each bar is what you paid in fees and charges that month. Month without a bar: no costs.
+104	Each bar is what you paid in fees and charges in that period. No bar: no costs.
+105	Each bar is what you took out that month, already net of the exit fee. Month without a bar: no withdrawal.
+106	Each bar is how much you had on the last day of the month. It goes up when you put money in or when the share and the dollar go up, and goes down when you take money out or when they go down.
+107	Each share bought must wait {0} days before it can be withdrawn. The count applies to each purchase and still applies if the withdrawal falls in another month.
+108	Each line shows the multiplication done. The cents of each part are rounded only when shown.
+109	Every number has a source.
+110	Each percentage has a different base (exchange rate, amount in reais, dollars). That is why they do not add up: the total cost is added up in reais.
+111	It calculates everything on your device.
+112	Carla
+113	Carla (fictional person): Invests once and makes two partial withdrawals.
+114	Waiting period
+115	Scenario
+116	Scenario A: dollar at {0}
+117	Scenario B: dollar at {0}
+118	About {0} for every {1} put in
+119	Separate charges (entry fee and flat fee)
+120	Putting money in raises the balance, but it is not a gain: you already had that money.
+121	Put in
+122	With a margin of {0} or more, nothing is left on withdrawal.
+123	With the exchange rate at {0} it cannot be compared: The amount does not cover the flat fee and at least one share. With these numbers, the minimum to get {1} share is about {2}.
+124	With the dollar at {0} instead of {1}, you get {2} more shares: the cheaper dollar buys more shares with the same money.
+125	With the dollar at {0} instead of {1}, you get {2} fewer shares: the more expensive dollar buys fewer shares with the same money.
+126	What can I help you with?
+127	How to analyze by year.
+128	How to analyze by day.
+129	How to analyze by month.
+130	How to analyze by half-month.
+131	How to analyze by week.
+132	How to compare two periods.
+133	How {0}'s balance was formed between {1} and {2}. The exact values are in the list below.
+134	We compare only in reais. I do not say one period is “worth it” more than the other: I only show what happened.
+135	Compare the best with the worst
+136	Compare two periods
+137	Comparison in reais: A, B and the difference (A minus B)
+138	Comparison for {0} sent
+139	Compare two months in the panel further down.
+140	Compare the balance at the start with the one at the end.
+141	Proof of address (simulated)
+142	Checked independently.
+143	Check whether the math adds up
+144	Identity check. Process in which the institution confirms who you are, with documents. In this project the documents are made up and nothing is sent. A missing document is not a discount.
+145	Check: {0} (share) {1} (dollar) {2} (costs) = {3}.
+146	Trust — Saldo Explicado
+147	Math
+148	Count how many months went up and how many went down.
+149	Conversion to dollars
+150	Conversion to dollars: {0} ÷ {1} = {2}
+151	Conversion to reais: {0} × {1} = {2} (CAM{3})
+152	Copy the link to this simulation
+153	Share
+154	Share at the end
+155	Share {0} · dollar {1} · costs {2}
+156	Share:
+157	Shares (at the reference dollar): {0} ({1})
+158	Shares bought
+159	Shares bought: {0} ÷ {1} (whole shares only) = {2} share
+160	Shares bought: {0} ÷ {1} (whole shares only) = {2} shares
+161	Whole shares
+162	Shares you get
+163	Shares you have
+164	Shares withdrawn: {0} shares × {1} = {2} (SIM{3})
+165	Shares can only be withdrawn {0} days after purchase. The count uses the purchase date of each lot and also applies when the withdrawal happens in another month. The opening position has no waiting period.
+166	Prices used: C{0}{1} and C{2}{3} ({4} to {5}; exchange rate {6} to {7}).
+167	Careful:
+168	Total cost (with the exchange-rate margin)
+169	Total cost of the operation: {0} ({1} of what you sent)
+170	Total cost:
+171	Costs
+172	Costs each month
+173	Costs each month, from {0} to {1}. Each column is a button: activate it to see that month. The exact values are in the table right below.
+174	Costs each month.
+175	Costs in the period
+176	Costs paid
+177	Costs paid per year
+178	Costs paid per year.
+179	Costs paid per year. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+180	Costs paid per day
+181	Costs paid per day.
+182	Costs paid per day. Choose the day in the list right above the chart. The exact values are in the panel right below.
+183	Costs paid per month
+184	Costs paid per month.
+185	Costs paid per month. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+186	Costs paid per half-month
+187	Costs paid per half-month.
+188	Costs paid per half-month. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+189	Costs paid per week
+190	Costs paid per week.
+191	Costs paid per week. Each column is a button: activate it to see the math for that period. The exact values are in the panel right below.
+192	Costs:
+193	Costs: {0}
+194	C{0}{1}
+195	Applied exchange rate
+196	Applied exchange rate (with margin)
+197	Applied exchange rate (with margin): {0} × {1} = {2}
+198	Applied exchange rate:
+199	Reference exchange rate
+200	Reference exchange rate (R$ per US$)
+201	Reference exchange rate:
+202	Selling exchange rate (with margin): {0} × {1} = {2} (CAM{3})
+203	Exchange rate and fee round half up; the conversion to dollars and the number of shares round down. The leftover does not become a share.
+204	SHA{0} code of the data files. If someone changes a comma, the code changes. It only proves the file has not changed compared with a code you already got through another trusted channel (for example, the official repository).
+205	Data that doesn't match
+206	{0} made-up data.
+207	Where your balance comes from
+208	Where does your balance come from?
+209	Of {0} sent, {1} become shares and {2} are separate charges (entry fee and flat fee). Nothing is left over.

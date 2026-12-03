@@ -22,11 +22,11 @@ with sync_playwright() as p:
     # ---------- modo dia / noite ----------
     c, pg = novo(color_scheme="light")
     pg.goto(B + "#/inicio"); pg.wait_for_selector("#btn-tema")
-    ok(pg.evaluate("document.documentElement.dataset.tema") == "claro" and "Modo noite" in pg.inner_text("#btn-tema"), "aparelho claro: começa no modo dia e o botão oferece 'Modo noite'")
+    ok(pg.evaluate("document.documentElement.dataset.tema") == "claro" and "Modo noite" in pg.text_content("#btn-tema"), "aparelho claro: começa no modo dia e o botão oferece 'Modo noite'")
     bg_claro = pg.evaluate("getComputedStyle(document.body).backgroundColor")
     pg.click("#btn-tema"); pg.wait_for_timeout(150)
     bg_escuro = pg.evaluate("getComputedStyle(document.body).backgroundColor")
-    ok(pg.evaluate("document.documentElement.dataset.tema") == "escuro" and bg_claro != bg_escuro and "Modo dia" in pg.inner_text("#btn-tema"), f"clicar liga o modo noite: fundo {bg_claro} → {bg_escuro}, e o botão passa a oferecer 'Modo dia'")
+    ok(pg.evaluate("document.documentElement.dataset.tema") == "escuro" and bg_claro != bg_escuro and "Modo dia" in pg.text_content("#btn-tema"), f"clicar liga o modo noite: fundo {bg_claro} → {bg_escuro}, e o botão passa a oferecer 'Modo dia'")
     ok(pg.evaluate("localStorage.getItem('saldo_tema')") == "escuro", "a escolha fica guardada neste aparelho")
     pg.reload(); pg.wait_for_selector("#btn-tema")
     ok(pg.evaluate("document.documentElement.dataset.tema") == "escuro", "ao recarregar, continua no modo noite")
