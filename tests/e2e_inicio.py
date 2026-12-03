@@ -102,8 +102,10 @@ with sync_playwright() as p:
     ok(pg.evaluate("document.querySelector('.fala-linha .boneco').classList.contains('humor-feliz')") and pg.evaluate("+getComputedStyle(document.querySelector('.fala-linha .olhos-cifrao')).opacity") == 1, "custo baixo: o boneco fica feliz (olhos de cifrão)")
     # entrada com 'pop' e some/aparece (puff) ao estilo dos emoticons do MSN
     pg.goto(B + "#/inicio"); pg.goto(B + "#/simule"); pg.wait_for_selector(".fala-linha .boneco"); pg.locator(".fala-linha").first.evaluate("e => e.scrollIntoView({block:'center'})"); 
-    try: pg.wait_for_function("document.querySelector('.fala-linha .boneco').getAnimations({subtree:true}).length > 0 || document.querySelector(".fala-linha .boneco").style.opacity === """, timeout=6000); pop = True
-    except Exception: pop = False
+    pop = False
+    for _ in range(24):  # até ~6 s: os bonecos entram em sequência
+        if pg.evaluate("(() => { const s = document.querySelector('.fala-linha .boneco'); return s.getAnimations({ subtree: true }).length > 0 || s.style.opacity === ''; })()"): pop = True; break
+        pg.wait_for_timeout(250)
     ok(pop, "ao entrar na tela, o boneco aparece (com 'pop' animado; entram em sequência) e não fica invisível")
     pg.wait_for_timeout(1500)
     pg.evaluate("import('./src/bonecos.js').then(m => { window.__p = m.tocar(document.querySelector('.fala-linha .boneco'), 'puff'); })")
