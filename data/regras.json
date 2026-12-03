@@ -1,11 +1,11 @@
 {
-  "versao": "3",
+  "versao": "4",
   "aviso": "Todos os dados e regras deste projeto são fictícios, criados para o Hacklab Glina 2026. Nada aqui é recomendação de investimento.",
   "regras": [
     {
       "id": "TAX-1.1",
       "titulo": "Taxa de entrada",
-      "texto": "Cobra-se 1% sobre o valor em reais enviado, antes do câmbio.",
+      "texto": "Na remessa simulada (tela Simule), cobra-se 1% sobre o valor em reais enviado, antes do câmbio. Os extratos de exemplo de Ana, Bruno e Carla começam com o dinheiro já convertido; por isso mostram só tarifa e custódia, sem essa taxa.",
       "parametro": {
         "descontoBp": 100
       }
@@ -13,7 +13,7 @@
     {
       "id": "CAM-1",
       "titulo": "Câmbio aplicado",
-      "texto": "O câmbio aplicado é o câmbio de referência mais uma margem de 2% nos aportes e menos 2% nos resgates.",
+      "texto": "O câmbio aplicado é o câmbio de referência mais uma margem de 2% nos aportes e menos 2% nos resgates. Essa margem (o spread) é um custo embutido no câmbio: o simulador a mostra somada no custo total.",
       "parametro": {
         "margemBp": 200
       }

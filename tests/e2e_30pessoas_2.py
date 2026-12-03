@@ -104,7 +104,7 @@ with sync_playwright() as p:
     def t6(pg):
         ir(pg, "#/simule"); nivel(pg, "dificil")
         info = pg.evaluate("""[...document.querySelectorAll('.campo .ajuda-btn')].map(b=>({l:b.getAttribute('aria-label'),e:b.getAttribute('aria-expanded'),c:!!document.getElementById(b.getAttribute('aria-controls'))}))""")
-        ok(len(info) == 6, f"os 6 campos têm bonequinho ({len(info)})")
+        ok(len(info) == 7, f"os 7 campos (6 da conta + limite de custo) têm bonequinho ({len(info)})")
         ok(all(i["l"] and i["e"] == "false" and i["c"] for i in info), "todos têm nome falado (aria-label), estado fechado e ligação com o painel")
         ok(all(re.search(r"O que é", i["l"]) for i in info), "o nome falado diz 'O que é …?'")
     pessoa(6, "Leitor de tela: nomes e estados dos bonequinhos", t6)
@@ -227,7 +227,7 @@ with sync_playwright() as p:
             nivel(pg, ["facil", "medio", "dificil"][i % 3])
         ids = pg.evaluate("(()=>{const a=[...document.querySelectorAll('[id]')].map(e=>e.id); return a.length-new Set(a).size})()")
         ok(ids == 0, f"depois de trocar de nível 20 vezes não há id repetido ({ids})")
-        ok(pg.locator(".campo .ajuda-btn").count() == 6, "continuam 6 bonequinhos de campo")
+        ok(pg.locator(".grade-campos .campo .ajuda-btn").count() == 7, "continuam 7 bonequinhos de campo")
     pessoa(20, "Troca Fácil/Médio/Difícil sem parar", t20)
 
     # 21

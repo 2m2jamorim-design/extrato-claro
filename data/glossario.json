@@ -77,14 +77,14 @@
       "longo": "Sai do valor antes de ele virar dólar. Funciona como o IOF que você vê ao comprar dólar (aqui, com número inventado). Regra TAX-1.1."
     },
     "vet": {
-      "titulo": "Custo total (VET)",
+      "titulo": "Custo total",
       "curto": "Quanto custou, no total, para entrar.",
-      "longo": "Soma do que a operação cobra: taxa de entrada (como o IOF), tarifa e a margem do câmbio, também chamada de spread (já embutida no câmbio aplicado). A sobra que não completa uma cota não é custo: é dinheiro seu que fica fora das cotas."
+      "longo": "Soma da taxa de entrada (como o IOF), da tarifa e da margem do câmbio, também chamada de spread (vem embutida no dólar mais caro). Nas corretoras ele aparece como valor efetivo total. A sobra que não completa uma cota não é custo: é dinheiro seu que fica fora das cotas."
     },
     "kyc": {
       "titulo": "KYC",
       "curto": "Conferência de identidade.",
-      "longo": "Processo em que a instituição confirma quem você é. Neste projeto não há cadastro real."
+      "longo": "Processo em que a instituição confirma quem você é, com documentos. Neste projeto os documentos são inventados e nada é enviado. Pendência de documento não é desconto."
     },
     "risco": {
       "titulo": "Risco",
@@ -115,6 +115,11 @@
       "titulo": "Preço da cota",
       "curto": "Quanto custa 1 cota, em dólar.",
       "longo": "Só se compram cotas inteiras. Divide-se o dólar disponível por este preço e ignora-se a parte quebrada. Se o preço da cota muda, mudam o número de cotas e a sobra."
+    },
+    "limite_custo": {
+      "titulo": "Limite de custo",
+      "curto": "O custo máximo que você aceita, em % do valor enviado.",
+      "longo": "Você escolhe o número. Se o custo total da simulação (taxa, tarifa e margem do câmbio) passar dele, aparece um aviso. Ele não muda a conta; só avisa."
     }
   }
 }

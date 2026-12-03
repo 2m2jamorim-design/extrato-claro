@@ -25,7 +25,9 @@ test("simulador: R$ 1.020,00 -> 18 cotas; a sobra de US$ 8,00 aparece separada d
   assert.equal(s.tarifaBRL, 5100);
   assert.equal(s.valorCotasBRL, 91800);
   assert.equal(s.custoEfetivoBRL, 6120, "custo = taxa de entrada + tarifa; sem a sobra");
-  assert.equal(s.custoTotalBRL, 6120);
+  // custo total (como o VET), conta à mão: taxa R$ 10,20 + tarifa R$ 51,00 + margem das 18 cotas (R$ 918,00 − R$ 900,00 = R$ 18,00) = R$ 79,20
+  assert.equal(s.custoTotalBRL, 7920, "custo total inclui a margem do câmbio (spread)");
+  assert.equal(s.margemBRL, 1800);
   assert.equal(s.sobraBRL, 4080, "US$ 8,00 a R$ 5,10");
   assert.equal(s.custoEfetivoBRL + s.valorCotasBRL + s.sobraBRL, 102000, "tudo o que foi enviado está explicado");
   assert.ok(s.passos.some((p) => /Sobra/.test(p.titulo)), "a sobra tem um passo próprio na conta");

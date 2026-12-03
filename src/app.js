@@ -3,7 +3,7 @@
 import {
   lerCotacoes, lerMovimentos, validarLivro, calcularExtrato, gerarFrases, verificarRastro, idsConhecidosDe,
   simular, reciboParaLinhas, reciboReconciliacao, composicaoSaldo, frasesComposicao, PARAMETROS_PADRAO, decimalParaInteiro,
-  fmtCentavosBRL, fmtUSD, fmtCambio, nomeMes, exportarCSV, COLUNAS_MOVIMENTOS, variacaoDecimos, fmtDecimosPct, nCotas, avaliarSimulacao, REGUA,
+  fmtCentavosBRL, fmtUSD, fmtCambio, nomeMes, exportarCSV, COLUNAS_MOVIMENTOS, variacaoDecimos, fmtDecimosPct, nCotas, avaliarSimulacao, REGUA, simularResgate,
 } from "./engine.js";
 
 import { h } from "./dom.js";
@@ -602,14 +602,14 @@ function lerCampo(txt, casas) {
 
 function paginaSimule() {
   const niveis = [["facil", "Fácil"], ["medio", "Médio"], ["dificil", "Difícil"]];
+  const ini = { valor: "10.200,00", cambio: "5,00", desc: "1,00", margem: "2,00", tarifa: "10,00", cota: "10,00", limite: "5,00", ...(estado.simParams || {}) };
+  const entrada = (id, k) => h("input", { type: "text", id, inputmode: "decimal", value: ini[k], autocomplete: "off" });
   const campos = {
-    valor: h("input", { type: "text", id: "c-valor", inputmode: "decimal", value: "10.200,00", autocomplete: "off" }),
-    cambio: h("input", { type: "text", id: "c-cambio", inputmode: "decimal", value: "5,00", autocomplete: "off" }),
-    desc: h("input", { type: "text", id: "c-desc", inputmode: "decimal", value: "1,00", autocomplete: "off" }),
-    margem: h("input", { type: "text", id: "c-margem", inputmode: "decimal", value: "2,00", autocomplete: "off" }),
-    tarifa: h("input", { type: "text", id: "c-tarifa", inputmode: "decimal", value: "10,00", autocomplete: "off" }),
-    cota: h("input", { type: "text", id: "c-cota", inputmode: "decimal", value: "10,00", autocomplete: "off" }),
+    valor: entrada("c-valor", "valor"), cambio: entrada("c-cambio", "cambio"), desc: entrada("c-desc", "desc"),
+    margem: entrada("c-margem", "margem"), tarifa: entrada("c-tarifa", "tarifa"), cota: entrada("c-cota", "cota"),
   };
+  // Fica fora de "campos" porque não entra na conta: só decide quando avisar (Desafio 2, nível Difícil: alerta de custo).
+  const campoLimite = entrada("c-limite", "limite");
   const saida = h("div", { "aria-live": "polite" });
   const valorDaCota = h("span", {});
   const caixaCota = h("div", { class: "dica-cota", id: "dica-cota", tabindex: "-1" },
@@ -622,7 +622,8 @@ function paginaSimule() {
     campo("Taxa de entrada (%, como o IOF)", "c-desc", campos.desc, "taxa_entrada"),
     campo("Margem do câmbio (%, o spread)", "c-margem", campos.margem, "margem_cambio"),
     campo("Tarifa fixa (US$)", "c-tarifa", campos.tarifa, "tarifa_fixa"),
-    campo("Preço da cota (US$)", "c-cota", campos.cota, "preco_cota"));
+    campo("Preço da cota (US$)", "c-cota", campos.cota, "preco_cota"),
+    campo("Avise se o custo total passar de (%)", "c-limite", campoLimite, "limite_custo"));
   const fieldset = h("fieldset", { class: "segmentos" }, h("legend", {}, "Nível"),
     niveis.map(([v, rot]) => h("label", {}, h("input", { type: "radio", name: "nivel", value: v, checked: v === estado.nivel }), h("span", {}, rot))));
   const botaoB = h("button", { type: "button", class: "botao claro" }, "E se o câmbio fosse R$ 5,50?");
@@ -654,10 +655,11 @@ function paginaSimule() {
     });
     const r = problemas.length ? { ok: false, erro: problemas.slice(0, 2).join(" ") } : simular(v);
     if (!r.ok) { saida.replaceChildren(h("div", { class: "caixa-erro", role: "alert" }, r.erro)); return; }
-    saida.replaceChildren(resultadoSimulacao(r, v));
+    const limBp = estado.nivel === "dificil" ? lerCampo(campoLimite.value, 2) : null;
+    saida.replaceChildren(resultadoSimulacao(r, v, { limiteBp: limBp, bruto: { valor: campos.valor.value, cambio: campos.cambio.value, desc: campos.desc.value, margem: campos.margem.value, tarifa: campos.tarifa.value, cota: campos.cota.value, limite: campoLimite.value } }));
   };
   fieldset.addEventListener("change", calcular);
-  for (const c of Object.values(campos)) c.addEventListener("input", calcular);
+  for (const c of [...Object.values(campos), campoLimite]) c.addEventListener("input", calcular);
   setTimeout(calcular, 0);
   return h("div", {},
     h("h1", {}, "Simule antes de enviar"),
@@ -667,7 +669,136 @@ function paginaSimule() {
     h("div", { class: "grade-campos" },
       campo("Quanto você envia (R$)", "c-valor", campos.valor, "valor_enviado"),
       campo("Câmbio de referência (R$ por US$)", "c-cambio", campos.cambio, "cambio_referencia")),
-    avancados, h("div", { class: "acoes" }, botaoB), saida);
+    avancados, h("div", { class: "acoes" }, botaoB), saida, blocoKYC());
+}
+
+/** Documentos fictícios e checklist (Desafio 2). Fica SEPARADO da conta: pendência de documento não é desconto e não é aprovação. */
+function blocoKYC() {
+  const DOCS = [
+    { id: "ficha", nome: "Ficha cadastral", detalhe: "Identificador TESTE-001 · Pessoa Fictícia da Silva · FICTÍCIO" },
+    { id: "endereco", nome: "Comprovante de endereço (simulado)", detalhe: "Rua Inventada, 123, Cidade Exemplo · FICTÍCIO" },
+    { id: "origem", nome: "Declaração de origem dos recursos", detalhe: "“Economias do salário” · FICTÍCIO" },
+  ];
+  const CASOS = {
+    completo: { rot: "Tudo entregue", st: { ficha: "ok", endereco: "ok", origem: "ok" } },
+    falta: { rot: "Falta o comprovante", st: { ficha: "ok", endereco: "pendente", origem: "ok" } },
+    inconsistente: { rot: "Dados que não batem", st: { ficha: "revisar", endereco: "ok", origem: "ok" } },
+  };
+  const STATUS = {
+    ok: ["✓ Recebido", "Nada a fazer."],
+    pendente: ["⏳ Pendente", "Envie o comprovante de endereço. Até chegar, o envio fica parado; nenhum valor é descontado por isso."],
+    revisar: ["⚠ Precisa de revisão", "O nome na ficha não é o mesmo da declaração. Corrija a ficha e envie de novo."],
+  };
+  const lista = h("ul", { class: "kyc-lista", "aria-live": "polite" });
+  const resumo = h("p", { class: "kyc-resumo", role: "status" });
+  const desenhar = (caso) => {
+    const st = CASOS[caso].st;
+    lista.replaceChildren(...DOCS.map((d) => h("li", { class: "kyc-item kyc-" + st[d.id] },
+      h("strong", {}, d.nome), h("span", { class: "kyc-status" }, STATUS[st[d.id]][0]),
+      h("span", { class: "pequeno suave" }, d.detalhe), h("span", { class: "pequeno" }, STATUS[st[d.id]][1]))));
+    const n = Object.values(st).filter((x) => x !== "ok").length;
+    resumo.textContent = n ? `${n} documento ${n === 1 ? "precisa" : "precisam"} de atenção. Isso não muda nenhum número da simulação acima.` : "Os 3 documentos foram recebidos. Isso não muda nenhum número da simulação acima.";
+  };
+  const opcoes = h("fieldset", { class: "segmentos" }, h("legend", {}, "Ver o exemplo"),
+    Object.entries(CASOS).map(([k, c]) => h("label", {}, h("input", { type: "radio", name: "kyc", value: k, checked: k === "completo" }), h("span", {}, c.rot))));
+  opcoes.addEventListener("change", () => desenhar(opcoes.querySelector("input:checked").value));
+  desenhar("completo");
+  return h("section", { "aria-labelledby": "h-kyc" },
+    h("h2", { id: "h-kyc" }, "Documentos (exemplo fictício)"),
+    h("p", {}, "Antes de enviar dinheiro, a corretora confere quem você é (o ", termoComAjuda("KYC", "kyc"), "). Aqui é só um exemplo com documentos inventados: nada é enviado e ninguém é aprovado."),
+    opcoes, resumo, lista,
+    h("p", { class: "pequeno suave" }, "Pendência de documento não é desconto e não é aprovação de identidade: é uma lista separada da conta do dinheiro."));
+}
+
+/** Alerta quando o custo total passa do limite escolhido pela pessoa (nível Difícil). */
+function alertaLimite(r, limiteBp) {
+  if (limiteBp === null || limiteBp === undefined) return null;
+  if (!Number.isInteger(limiteBp) || limiteBp < 0) return h("p", { class: "caixa-erro", role: "alert" }, "O limite de custo não está num formato que eu entenda. Escreva um número como 5,00.");
+  const custoBp = Math.round((r.custoTotalBRL * 10000) / r.entrada.valorBRL);
+  const lim = fmtDecimosPct(Math.round(limiteBp / 10), { sinal: false });
+  return custoBp > limiteBp
+    ? h("p", { class: "caixa-erro", role: "alert", id: "alerta-limite" }, `⚠ Atenção: o custo total (${fmtDecimosPct(avaliarSimulacao(r).custoDecimos, { sinal: false })}) passou do seu limite de ${lim}.`)
+    : h("p", { class: "selo-ok", id: "alerta-limite" }, `✓ O custo total está dentro do seu limite de ${lim}.`);
+}
+
+/** Gráfico do caminho do dinheiro: uma barra só, dividida em cotas, sobra e cada custo. A tabela abaixo traz os mesmos números. */
+function caminhoDoDinheiro(r) {
+  const partes = [
+    ["cotas", `Cotas (no dólar de referência)`, r.cotasRefBRL], ["sobra", "Sobra", r.sobraBRL], ["margem", "Margem do câmbio", r.margemBRL],
+    ["taxa", "Taxa de entrada", r.taxaEntrada], ["tarifa", "Tarifa fixa", r.tarifaBRL],
+  ].filter((p) => p[2] > 0);
+  const total = r.entrada.valorBRL;
+  const pc = (v) => fmtDecimosPct(Math.round((v * 1000) / total), { sinal: false });
+  const desc = partes.map(([, n, v]) => `${n}: ${brl(v)} (${pc(v)})`).join("; ");
+  return h("figure", { class: "caminho" },
+    h("figcaption", {}, "O caminho do dinheiro"),
+    h("div", { class: "caminho-barra", role: "img", "aria-label": `De ${brl(total)} enviados: ${desc}.` },
+      partes.map(([k, , v]) => { const s = h("span", { class: "seg seg-" + k }); s.style.flexGrow = String(v); return s; })),
+    h("ul", { class: "caminho-legenda" }, partes.map(([k, n, v]) => h("li", {}, h("span", { class: "seg seg-" + k, "aria-hidden": "true" }), `${n}: ${brl(v)} (${pc(v)})`))));
+}
+
+/** Tabela de parâmetros publicada junto com o resultado (Desafio 2). */
+function tabelaParametros(r) {
+  const e = r.entrada;
+  const pctBp = (bp) => `${(bp / 100).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}%`;
+  const ehA = e.cambioRef === 500 && e.descontoBp === PARAMETROS_PADRAO.descontoBp && e.margemBp === PARAMETROS_PADRAO.margemBp && e.tarifaUsd === PARAMETROS_PADRAO.tarifaUsd && e.precoCota === PARAMETROS_PADRAO.precoCota;
+  const ehB = e.cambioRef === 550 && e.descontoBp === PARAMETROS_PADRAO.descontoBp && e.margemBp === PARAMETROS_PADRAO.margemBp && e.tarifaUsd === PARAMETROS_PADRAO.tarifaUsd && e.precoCota === PARAMETROS_PADRAO.precoCota;
+  const linhas = [
+    ["Cenário", ehA ? "A (dólar a R$ 5,00)" : ehB ? "B (dólar a R$ 5,50)" : "Personalizado"],
+    ["Câmbio de referência", `R$ ${fmtCambio(e.cambioRef)} por US$`],
+    ["Margem do câmbio (spread)", `${pctBp(e.margemBp)} sobre a cotação`],
+    ["Taxa de entrada (tributo simulado, como o IOF)", `${pctBp(e.descontoBp)} sobre o valor em reais enviado`],
+    ["Tarifa fixa", `${fmtUSD(e.tarifaUsd)} sobre os dólares, depois da conversão`],
+    ["Preço da cota", fmtUSD(e.precoCota)],
+    ["Precisão", "centavos de real e de dólar; câmbio com 2 casas"],
+    ["Arredondamento", "câmbio e taxa: meio acima; dólares e cotas: para baixo (só cotas inteiras)"],
+    ["Regras", `versão ${D.regras.versao} (TAX-1.1, CAM-1, CAM-2, TAX-2.1, SIM-2)`],
+  ];
+  return h("details", { class: "parametros" }, h("summary", {}, "Tabela de parâmetros desta simulação"),
+    h("div", { class: "rolagem" }, h("table", { class: "passos" }, h("caption", {}, "Parâmetros (números inventados para a demonstração)"),
+      h("tbody", {}, linhas.map(([a, b]) => h("tr", {}, h("th", { scope: "row" }, a), h("td", {}, b)))))),
+    h("p", { class: "pequeno suave" }, "Cada percentual tem uma base diferente (cotação, valor em reais, dólares). Por isso eles não se somam: o custo total é somado em reais."));
+}
+
+/** Botão que copia um link com os números desta simulação (Desafio 2, nível Médio: recibo compartilhável por link). */
+function linkDaSimulacao(bruto) {
+  if (!bruto) return null;
+  const q = new URLSearchParams({ nivel: estado.nivel, valor: bruto.valor, cambio: bruto.cambio });
+  if (estado.nivel === "dificil") for (const k of ["desc", "margem", "tarifa", "cota", "limite"]) q.set(k, bruto[k]);
+  const url = `${location.origin}${location.pathname}#/simule?${q.toString()}`;
+  const aviso = h("span", { class: "pequeno", role: "status" });
+  const caixa = h("input", { type: "text", readonly: true, value: url, class: "link-sim", "aria-label": "Link desta simulação", hidden: true });
+  const botao = h("button", { type: "button", class: "botao claro", id: "copiar-link-sim" }, "Copiar o link desta simulação");
+  botao.addEventListener("click", async () => {
+    try { await navigator.clipboard.writeText(url); aviso.textContent = " Link copiado. Quem abrir vê esta mesma simulação."; }
+    catch { caixa.hidden = false; caixa.select(); aviso.textContent = " Copie o link na caixa abaixo."; }
+  });
+  return h("div", { class: "acoes" }, botao, aviso, caixa,
+    h("p", { class: "pequeno suave" }, "O link leva só os números da simulação, nada pessoal. Nada é enviado para nenhum servidor."));
+}
+
+/** Caminho inverso: de cotas para reais (Desafio 2, nível Difícil). */
+function blocoResgate(r) {
+  const e = r.entrada;
+  const campoCotas = h("input", { type: "text", id: "c-resgate", inputmode: "numeric", value: String(r.cotas || 1), autocomplete: "off" });
+  const area = h("div", { "aria-live": "polite" });
+  const calc = () => {
+    const n = lerCampo(campoCotas.value, 0);
+    const x = Number.isInteger(n) ? simularResgate({ cotas: n, precoCota: e.precoCota, cambioRef: e.cambioRef, margemBp: e.margemBp, tarifaUsd: e.tarifaUsd }) : { ok: false, erro: "Escreva um número inteiro de cotas, como 10." };
+    if (!x.ok) { area.replaceChildren(h("p", { class: "caixa-erro", role: "alert" }, x.erro)); return; }
+    area.replaceChildren(
+      h("p", { class: "resultado-medio" }, `Você recebe ${brl(x.reais)}.`),
+      h("ol", {}, x.passos.map((p) => h("li", {}, `${p.titulo}: ${p.conta} = ${p.resultado} (${p.regra})`))),
+      h("p", {}, `No dólar de referência, ${x.entrada.cotas === 1 ? "essa cota vale" : "essas cotas valem"} ${brl(x.brutoRefBRL)}. A diferença de ${brl(x.custoBRL)} é a tarifa e a margem do câmbio na saída. Na saída não há taxa de entrada.`),
+      x.entrada.cotas === r.cotas ? h("p", { class: "pequeno" }, `Ida e volta no mesmo dólar: você enviou ${brl(e.valorBRL)} e receberia ${brl(x.reais)}. A diferença de ${brl(e.valorBRL - x.reais)} são os custos das duas pontas${r.sobraBRL ? " e a sobra que não virou cota" : ""}.`) : null,
+      h("p", { class: "pequeno suave" }, "Lembrete: nesta demonstração, cotas só podem ser resgatadas 30 dias depois da compra (regra REG-7.2)."));
+  };
+  campoCotas.addEventListener("input", calc);
+  calc();
+  return h("section", { "aria-labelledby": "h-resgate" },
+    h("h2", { id: "h-resgate" }, "E na volta? De cotas para reais"),
+    h("p", { class: "pequeno suave" }, `Mesmas regras, ao contrário: o dólar de venda é R$ ${fmtCambio(e.cambioRef)} menos a margem, e a tarifa fixa é cobrada de novo.`),
+    h("div", { class: "campo" }, h("label", { for: "c-resgate" }, "Quantas cotas resgatar"), campoCotas), area);
 }
 
 /** Dois cenários de câmbio lado a lado (Desafio 2: comparar pelo menos dois cenários). O B é o dólar a R$ 5,50 (ou R$ 5,00 se o A já for 5,50). */
@@ -688,29 +819,36 @@ function comparacaoCenarios(v, rA) {
       h("tbody", {},
         linha("Câmbio aplicado (com margem)", `R$ ${fmtCambio(rA.cambioAplicado)}`, `R$ ${fmtCambio(rB.cambioAplicado)}`),
         linha("Cotas que você leva", nCotas(rA.cotas), nCotas(rB.cotas)),
-        linha("Custos (taxa de entrada e tarifa)", brl(rA.custoEfetivoBRL), brl(rB.custoEfetivoBRL)),
+        linha("Cobranças à parte (taxa de entrada e tarifa)", brl(rA.custoEfetivoBRL), brl(rB.custoEfetivoBRL)),
+        linha("Custo total (com a margem do câmbio)", brl(rA.custoTotalBRL), brl(rB.custoTotalBRL)),
         linha("Sobra (não vira cota)", brl(rA.sobraBRL), brl(rB.sobraBRL))))),
     h("p", {}, frase));
 }
 
-function resultadoSimulacao(r, v) {
+function resultadoSimulacao(r, v, extra = {}) {
   const brl_ = (c) => brl(c);
+  const ajudaVet = ajuda("vet");
   const linhaP = (rot, v, classe = "") => h("tr", { class: classe }, h("th", { scope: "row" }, rot), h("td", {}, v));
   const partes = [
     h("p", { class: "resultado-grande", role: "status" }, `Você leva ${nCotas(r.cotas)}.`),
     linhaDoBoneco({ tipo: "dinheiro", rotulo: "Boneco do dinheiro: toque para saber se esta simulação está boa", convite: "Toque em mim: eu digo se esta simulação está boa e explico por quê.", conteudo: () => falaDoDinheiro(r), humor: () => ({ bom: "feliz", medio: "medio", alto: "triste" })[avaliarSimulacao(r).nivel] }),
     h("p", {}, r.sobraBRL > 0
-      ? `De ${brl_(r.entrada.valorBRL)} enviados, ${brl_(r.valorCotasBRL)} viram cotas, ${brl_(r.custoEfetivoBRL)} são custos (taxa de entrada e tarifa) e ${brl_(r.sobraBRL)} ficam de sobra: não viram cota, mas também não são custo.`
-      : `De ${brl_(r.entrada.valorBRL)} enviados, ${brl_(r.valorCotasBRL)} viram cotas e ${brl_(r.custoEfetivoBRL)} são custos (taxa de entrada e tarifa). Não sobra nada.`),
+      ? `De ${brl_(r.entrada.valorBRL)} enviados, ${brl_(r.valorCotasBRL)} viram cotas, ${brl_(r.custoEfetivoBRL)} são cobranças à parte (taxa de entrada e tarifa) e ${brl_(r.sobraBRL)} ficam de sobra: não viram cota, mas também não são custo.`
+      : `De ${brl_(r.entrada.valorBRL)} enviados, ${brl_(r.valorCotasBRL)} viram cotas e ${brl_(r.custoEfetivoBRL)} são cobranças à parte (taxa de entrada e tarifa). Não sobra nada.`),
+    h("p", { class: "custo-total", id: "custo-total" }, h("strong", {}, `Custo total da operação: ${brl_(r.custoTotalBRL)} (${fmtDecimosPct(avaliarSimulacao(r).custoDecimos, { sinal: false })} do que você enviou)`),
+      ` = taxa de entrada ${brl_(r.taxaEntrada)} + tarifa ${brl_(r.tarifaBRL)} + margem do câmbio ${brl_(r.margemBRL)}. `, ajudaVet.btn, ajudaVet.painel),
+    alertaLimite(r, extra.limiteBp),
+    caminhoDoDinheiro(r),
     h("div", { class: "rolagem" }, h("table", { class: "passos" },
       h("caption", {}, "Para onde foi cada real enviado"),
       h("tbody", {},
-        linhaP(`${nCotas(r.cotas)}`, brl_(r.valorCotasBRL)),
-        linhaP("Taxa de entrada (como o IOF)", brl_(r.taxaEntrada)),
-        linhaP(`Tarifa fixa (${fmtUSD(r.entrada.tarifaUsd)} no câmbio aplicado)`, brl_(r.tarifaBRL)),
+        linhaP(termoComAjuda(`${nCotas(r.cotas)}`, "cota"), brl_(r.valorCotasBRL)),
+        linhaP(termoComAjuda("Taxa de entrada (como o IOF)", "taxa_entrada"), brl_(r.taxaEntrada)),
+        linhaP(termoComAjuda(`Tarifa fixa (${fmtUSD(r.entrada.tarifaUsd)} no câmbio aplicado)`, "tarifa_fixa"), brl_(r.tarifaBRL)),
         h("tr", {}, h("th", { scope: "row" }, termoComAjuda("Sobra", "sobra"), ` (${fmtUSD(r.sobraUsd)}): não vira cota`), h("td", {}, brl_(r.sobraBRL))),
-        linhaP("Total enviado", brl_(r.entrada.valorBRL), "total")))),
-    h("p", { class: "pequeno suave" }, `A margem do câmbio (o spread) já está dentro dos valores acima: o câmbio aplicado foi R$ ${fmtCambio(r.cambioAplicado)} e não R$ ${fmtCambio(r.entrada.cambioRef)}, o que custou cerca de ${brl_(r.margemBRL)} na conversão.`),
+        linhaP(termoComAjuda("Total enviado", "valor_enviado"), brl_(r.entrada.valorBRL), "total")))),
+    h("p", { class: "pequeno suave" }, `A margem do câmbio (o spread) não aparece como cobrança separada: ela vem dentro do dólar mais caro (R$ ${fmtCambio(r.cambioAplicado)} em vez de R$ ${fmtCambio(r.entrada.cambioRef)}). Por isso ${r.cotas === 1 ? "a cota custou" : `as ${nCotas(r.cotas)} custaram`} ${brl_(r.valorCotasBRL)}; no dólar de referência ${r.cotas === 1 ? "ela valeria" : "elas valeriam"} ${brl_(r.cotasRefBRL)}. A diferença, ${brl_(r.margemBRL)}, é a margem do câmbio.`),
+    tabelaParametros(r),
   ];
   if (estado.nivel !== "facil") {
     partes.push(h("div", { class: "rolagem" }, h("table", { class: "passos" },
@@ -722,6 +860,8 @@ function resultadoSimulacao(r, v) {
   }
   partes.push(h("p", { class: "pequeno suave" }, "Simulação com regras fictícias da demonstração (veja a lista em Confiança). Não é uma oferta nem recomendação."));
   if (v) partes.push(comparacaoCenarios(v, r));
+  if (estado.nivel === "dificil") partes.push(blocoResgate(r));
+  partes.push(linkDaSimulacao(extra.bruto));
   partes.push(verNoExtrato(r));
   return h("div", {}, partes);
 }
@@ -732,7 +872,7 @@ function falaDoDinheiro(r) {
   const pct = (d) => fmtDecimosPct(d, { sinal: false });
   const titulos = { bom: ["✓ Está boa: custo baixo.", "veredito bom"], medio: ["⚠ Dá para melhorar: custo médio.", "veredito medio"], alto: ["✗ Não está boa: custo alto.", "veredito alto"] }[a.nivel];
   const partes = [h("p", { class: titulos[1] }, titulos[0]),
-    h("p", {}, `De ${brl(r.entrada.valorBRL)} enviados, ${brl(r.custoEfetivoBRL)} vão para custos (${pct(a.custoDecimos)}): a taxa de entrada e a tarifa fixa.`)];
+    h("p", {}, `De ${brl(r.entrada.valorBRL)} enviados, ${brl(r.custoTotalBRL)} vão para custos (${pct(a.custoDecimos)}): a taxa de entrada (${brl(r.taxaEntrada)}), a tarifa fixa (${brl(r.tarifaBRL)}) e a margem do câmbio (${brl(r.margemBRL)}), que vem embutida no dólar mais caro.`)];
   if (r.sobraBRL > 0) partes.push(h("p", {}, a.sobraGrande
     ? `Sobram ${brl(r.sobraBRL)} (${pct(a.sobraDecimos)}) que não completam uma cota e ficam de fora. É uma parte grande do que você enviou.`
     : `Sobram ${brl(r.sobraBRL)} (${pct(a.sobraDecimos)}), que não completam uma cota. É pouco.`));
@@ -740,7 +880,7 @@ function falaDoDinheiro(r) {
     partes.push(h("p", {}, "A tarifa fixa é a mesma para qualquer valor, por isso pesa mais quando o valor enviado é pequeno."));
     if (a.comDobro) partes.push(h("p", {}, `Com o dobro (${brl(a.comDobro.valorBRL)}), o custo cairia para ${pct(a.comDobro.custoDecimos)} e você levaria ${nCotas(a.comDobro.cotas)}.`));
   }
-  partes.push(h("p", { class: "pequeno suave" }, `Minha régua nesta demonstração: custo até ${pct(REGUA.custoBomAte)} é baixo, até ${pct(REGUA.custoMedioAte)} é médio e acima disso é alto; sobra acima de ${pct(REGUA.sobraGrandeAcima)} também pede atenção. Eu avalio só o custo e o aproveitamento do dinheiro desta simulação. Não sei se o investimento vai render, e isto não é recomendação.`));
+  partes.push(h("p", { class: "pequeno suave" }, `Minha régua nesta demonstração, sobre o custo total: até ${pct(REGUA.custoBomAte)} é baixo, até ${pct(REGUA.custoMedioAte)} é médio e acima disso é alto; sobra acima de ${pct(REGUA.sobraGrandeAcima)} também pede atenção. Eu avalio só o custo e o aproveitamento do dinheiro desta simulação. Não sei se o investimento vai render, e isto não é recomendação.`));
   return partes;
 }
 
@@ -911,6 +1051,12 @@ function rota() {
   if (q.get("serie") && Object.hasOwn(SERIES, q.get("serie"))) estado.serie = q.get("serie");
   if (["mes", "tri", "ano"].includes(q.get("periodo"))) estado.periodo = q.get("periodo");
   if (VISOES_VALIDAS.includes(q.get("visao"))) estado.visao = q.get("visao");
+  if (nome === "simule") {
+    const p = {};
+    for (const k of ["valor", "cambio", "desc", "margem", "tarifa", "cota", "limite"]) if (/^[0-9.,]{1,20}$/.test(q.get(k) || "")) p[k] = q.get(k);
+    estado.simParams = Object.keys(p).length ? p : null;
+    if (["facil", "medio", "dificil"].includes(q.get("nivel"))) estado.nivel = q.get("nivel");
+  }
   for (const [par, chave] of [["sel", "pSel"], ["a", "cmpA"], ["b", "cmpB"]]) if (/^\d{4}-\d{2}(-[0-9A-Z]{1,2})?$/.test(q.get(par) || "")) estado[chave] = q.get(par);
   return nome || "inicio";
 }

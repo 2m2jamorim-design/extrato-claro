@@ -150,7 +150,24 @@ test("simulador, cenário A do desafio 2: R$ 10.200 -> 197 cotas", () => {
   assert.equal(s.usdInvestivel, 197000);
   assert.equal(s.cotas, 197);
   assert.equal(s.sobraUsd, 0);
-  assert.equal(s.custoTotalBRL, 15300);
+  // custo total, conta à mão: taxa R$ 102 + tarifa R$ 51 + margem US$ 1.970 × (5,10 − 5,00) = R$ 197 → R$ 350
+  assert.equal(s.custoTotalBRL, 35000);
+  assert.equal(s.margemBRL, 19700);
+});
+
+test("custo total: cotas no dólar de referência + margem + taxa + tarifa + sobra = valor enviado, para 2.000 valores", () => {
+  for (let v = 10300; v < 10300 + 2000 * 997; v += 997) {
+    for (const ref of [500, 523, 550]) {
+      const s = simular({ valorBRL: v, cambioRef: ref });
+      if (!s.ok) continue;
+      // conta independente: cotas no dólar de referência + margem + taxa + tarifa + sobra = valor enviado, ao centavo
+      const cotasRef = Math.floor(s.cotas * s.entrada.precoCota * ref / 100);
+      assert.equal(cotasRef + s.margemBRL + s.taxaEntrada + s.tarifaBRL + s.sobraBRL, v);
+      assert.equal(s.margemBRL, s.valorCotasBRL - cotasRef);
+      assert.ok(s.custoTotalBRL >= s.custoEfetivoBRL && s.margemBRL >= 0, `v=${v} ref=${ref}`);
+      assert.equal(s.custoEfetivoBRL + s.margemBRL, s.custoTotalBRL);
+    }
+  }
 });
 
 test("simulador, cenário B do desafio 2: câmbio 5,50 -> 179 cotas", () => {
@@ -260,7 +277,7 @@ test("avaliarSimulacao: régua só de custo e sobra, e o dobro melhora o custo",
   const grande = avaliarSimulacao(simular({ valorBRL: 1020000, cambioRef: 500 }));
   assert.equal(grande.nivel, "bom"); assert.equal(grande.comDobro, null);
   const pequeno = avaliarSimulacao(simular({ valorBRL: 30000, cambioRef: 500 }));
-  assert.equal(pequeno.nivel, "alto"); assert.equal(pequeno.custoDecimos, 180); assert.ok(pequeno.sobraGrande);
+  assert.equal(pequeno.nivel, "alto"); assert.equal(pequeno.custoDecimos, 193); // R$ 3 + R$ 51 + margem sobre 4 cotas (R$ 204 − R$ 200) = R$ 58 de R$ 300 assert.ok(pequeno.sobraGrande);
   assert.ok(pequeno.comDobro.custoDecimos < pequeno.custoDecimos, "com o dobro o custo percentual cai (tarifa fixa)");
   assert.equal(avaliarSimulacao({ ok: false }), null);
 });
@@ -274,4 +291,19 @@ test("texto concorda com o número: 1 cota, 2 cotas (achado das 30 simulações)
   assert.equal(uma.passos[6].resultado, "1 cota");
   const varias = simular({ valorBRL: 1020000, cambioRef: 500 });
   assert.equal(varias.passos[6].resultado, "197 cotas");
+});
+
+test("caminho inverso (resgate), conta à mão: 197 cotas a US$ 10, dólar a R$ 5,00, margem 2%, tarifa US$ 10", async () => {
+  const { simularResgate } = await import("../src/engine.js");
+  const r = simularResgate({ cotas: 197, cambioRef: 500 });
+  assert.equal(r.ok, true);
+  assert.equal(r.brutoUsd, 197000);       // US$ 1.970,00
+  assert.equal(r.usd, 196000);            // − US$ 10 = US$ 1.960,00
+  assert.equal(r.cambioVenda, 490);       // 5,00 × 0,98 = 4,90
+  assert.equal(r.reais, 960400);          // 1.960 × 4,90 = R$ 9.604,00
+  assert.equal(r.brutoRefBRL, 985000);    // no dólar de referência as cotas valem R$ 9.850,00
+  assert.equal(r.custoBRL, 24600);        // R$ 246,00 = tarifa US$ 10 × R$ 5,00 (R$ 50) + margem US$ 1.960 × R$ 0,10 (R$ 196)
+  assert.equal(simularResgate({ cotas: 1, cambioRef: 500, precoCota: 500 }).ok, false, "US$ 5 não cobre a tarifa de US$ 10");
+  assert.equal(simularResgate({ cotas: 0, cambioRef: 500 }).ok, false);
+  assert.equal(simularResgate({ cotas: 1.5, cambioRef: 500 }).ok, false);
 });

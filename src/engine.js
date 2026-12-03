@@ -272,12 +272,13 @@ export function fmtDecimosPct(d, { sinal = true } = {}) {
  * Régua desta demonstração para dizer se uma simulação está "boa": olha só o CUSTO (taxa de entrada + tarifa) e a SOBRA em relação ao valor enviado.
  * Não diz se o investimento vai render e não é recomendação. Limites em décimos de ponto percentual (30 = 3,0%).
  */
-export const REGUA = { custoBomAte: 30, custoMedioAte: 80, sobraGrandeAcima: 50 };
+// Régua do boneco do dinheiro, em décimos de %, sobre o CUSTO TOTAL (taxa + tarifa + margem do câmbio). Inventada para a demonstração.
+export const REGUA = { custoBomAte: 40, custoMedioAte: 80, sobraGrandeAcima: 50 };
 const pctDecimos = (parte, todo) => Math.floor((parte * 1000 + Math.floor(todo / 2)) / todo);
 export function avaliarSimulacao(r) {
   if (!r || !r.ok) return null;
   const valor = r.entrada.valorBRL;
-  const custoDecimos = pctDecimos(r.custoEfetivoBRL, valor);
+  const custoDecimos = pctDecimos(r.custoTotalBRL, valor);
   const sobraDecimos = pctDecimos(r.sobraBRL, valor);
   const sobraGrande = sobraDecimos > REGUA.sobraGrandeAcima;
   let nivel = custoDecimos <= REGUA.custoBomAte ? "bom" : custoDecimos <= REGUA.custoMedioAte ? "medio" : "alto";
@@ -285,7 +286,7 @@ export function avaliarSimulacao(r) {
   let comDobro = null;
   if (nivel !== "bom" && valor * 2 <= 1000000000) {
     const r2 = simular({ ...r.entrada, valorBRL: valor * 2 });
-    if (r2.ok) comDobro = { valorBRL: valor * 2, cotas: r2.cotas, custoDecimos: pctDecimos(r2.custoEfetivoBRL, valor * 2) };
+    if (r2.ok) comDobro = { valorBRL: valor * 2, cotas: r2.cotas, custoDecimos: pctDecimos(r2.custoTotalBRL, valor * 2) };
   }
   return { nivel, custoDecimos, sobraDecimos, sobraGrande, comDobro };
 }
@@ -549,9 +550,15 @@ export function simular({ valorBRL, cambioRef, descontoBp = 100, margemBp = 200,
   const tarifaBRL = Math.floor(tarifaU / 100);
   const valorCotasBRL = Math.floor(cotasU / 100);
   const sobraBRL = valorBRL - taxaEntrada - tarifaBRL - valorCotasBRL;
+  // Cobranças à parte (aparecem como "custos" no extrato): taxa de entrada + tarifa fixa.
   const custoEfetivoBRL = taxaEntrada + tarifaBRL;
-  // Quanto da conversão ficou com a margem do câmbio (já está dentro dos valores acima; é só uma explicação).
-  const margemBRL = Math.floor((usd * (cambioAplicado - cambioRef)) / 100);
+  // Custo TOTAL da operação (como o VET): taxa de entrada + tarifa + margem do câmbio (spread) que vem embutida no preço das cotas.
+  // Margem = o que as cotas custaram no câmbio aplicado − o que valem no câmbio de referência. A sobra fica pelo valor que você pagou
+  // (é dinheiro seu, em dólar), igual à tabela "Para onde foi cada real". Partição exata, em centavos:
+  //   valor enviado = cotas no câmbio de referência + margem + taxa de entrada + tarifa + sobra.
+  const cotasRefBRL = Math.floor((cotas * precoCota * cambioRef) / 100);
+  const margemBRL = valorCotasBRL - cotasRefBRL;
+  const custoTotalBRL = custoEfetivoBRL + margemBRL;
   const passos = [
     { n: 1, titulo: "Valor enviado", conta: fmtCentavosBRL(valorBRL), resultado: fmtCentavosBRL(valorBRL), regra: "SIM-1" },
     { n: 2, titulo: "Taxa de entrada", conta: `${fmtCentavosBRL(valorBRL)} × ${(descontoBp / 100).toString().replace(".", ",")}%`, resultado: fmtCentavosBRL(taxaEntrada), regra: "TAX-1.1" },
@@ -563,8 +570,36 @@ export function simular({ valorBRL, cambioRef, descontoBp = 100, margemBp = 200,
     { n: 8, titulo: "Sobra (não vira cota, não é custo)", conta: `${fmtUSD(usdInvestivel)} − ${cotas} × ${fmtUSD(precoCota)}`, resultado: `${fmtUSD(sobraUsd)} (${fmtCentavosBRL(sobraBRL)})`, regra: "SIM-2" },
   ];
   return { ok: true, entrada: { valorBRL, cambioRef, descontoBp, margemBp, tarifaUsd, precoCota }, taxaEntrada, liquido, cambioAplicado, usd, usdInvestivel, cotas, sobraUsd, passos,
-    tarifaBRL, valorCotasBRL, sobraBRL, margemBRL, custoEfetivoBRL, custoTotalBRL: custoEfetivoBRL,
+    tarifaBRL, valorCotasBRL, cotasRefBRL, sobraBRL, margemBRL, custoEfetivoBRL, custoTotalBRL,
     particaoU: { valor: valorU, taxa: taxaU, tarifa: tarifaU, cotas: cotasU, sobra: sobraU } };
+}
+
+/**
+ * Caminho inverso (resgate): de cotas para reais, com as mesmas regras fictícias.
+ * Dólares = cotas × preço da cota − tarifa fixa (TAX-2.1). Câmbio de venda = referência × (1 − margem), meio acima (CAM-1).
+ * Reais = dólares × câmbio de venda, para baixo (CAM-2). A taxa de entrada (TAX-1.1) não existe na saída.
+ * Custos do resgate = tarifa no câmbio de venda + margem (dólares × (referência − câmbio de venda)).
+ */
+export function simularResgate({ cotas, precoCota = PARAMETROS_PADRAO.precoCota, cambioRef, margemBp = PARAMETROS_PADRAO.margemBp, tarifaUsd = PARAMETROS_PADRAO.tarifaUsd }) {
+  for (const [k, x] of Object.entries({ cotas, precoCota, cambioRef, margemBp, tarifaUsd })) if (!Number.isInteger(x) || x < 0) return { ok: false, erro: `Valor inválido em ${k}.` };
+  if (cotas === 0) return { ok: false, erro: "Escreva quantas cotas quer resgatar (pelo menos 1)." };
+  if (cotas > LIMITES.cotas) return { ok: false, erro: `Quantidade acima do limite desta demonstração (${LIMITES.cotas.toLocaleString("pt-BR")} cotas).` };
+  if (precoCota === 0 || cambioRef === 0) return { ok: false, erro: "Preço da cota e câmbio precisam ser maiores que zero." };
+  if (margemBp >= 10000) return { ok: false, erro: "Com margem de 100% ou mais não sobra nada no resgate." };
+  const brutoUsd = cotas * precoCota;
+  const usd = brutoUsd - tarifaUsd;
+  if (usd <= 0) return { ok: false, erro: `O valor das cotas (${fmtUSD(brutoUsd)}) não cobre a tarifa fixa de ${fmtUSD(tarifaUsd)}.` };
+  const cambioVenda = Math.floor((cambioRef * (10000 - margemBp) + 5000) / 10000);
+  const reais = Math.floor((usd * cambioVenda) / 100);
+  const brutoRefBRL = Math.floor((brutoUsd * cambioRef) / 100);
+  const custoBRL = brutoRefBRL - reais;
+  const passos = [
+    { n: 1, titulo: "Cotas resgatadas", conta: `${nCotas(cotas)} × ${fmtUSD(precoCota)}`, resultado: fmtUSD(brutoUsd), regra: "SIM-2" },
+    { n: 2, titulo: "Tarifa fixa", conta: `${fmtUSD(brutoUsd)} − ${fmtUSD(tarifaUsd)}`, resultado: fmtUSD(usd), regra: "TAX-2.1" },
+    { n: 3, titulo: "Câmbio de venda (com margem)", conta: `${fmtCambio(cambioRef)} × ${(10000 - margemBp) / 10000}`.replace(".", ","), resultado: fmtCambio(cambioVenda), regra: "CAM-1" },
+    { n: 4, titulo: "Conversão para reais", conta: `${fmtUSD(usd)} × ${fmtCambio(cambioVenda)}`, resultado: fmtCentavosBRL(reais), regra: "CAM-2" },
+  ];
+  return { ok: true, entrada: { cotas, precoCota, cambioRef, margemBp, tarifaUsd }, brutoUsd, usd, cambioVenda, reais, brutoRefBRL, custoBRL, passos };
 }
 
 /** Linhas de livro-razão equivalentes a um recibo do simulador (para ver no extrato do visitante). */
