@@ -8,6 +8,8 @@ from playwright.sync_api import sync_playwright
 B = "http://localhost:8000/"
 falhas, achados = [], []
 RUIM = re.compile(r"NaN|undefined|Infinity|\[object|\bnull\b|\$\{")
+# nome do titular lido da LICENSE (assim o nome não fica escrito no teste)
+TITULAR = [w for w in re.sub(r".*Copyright \(c\) \d{4} ", "", open("LICENSE", encoding="utf-8").read().split("\n")[2]).split() if len(w) > 3]
 JARGAO = ["FIFO", "lote", "reconciliação", "alíquota", "carência", "rentabilidade", "custódia", "VET", "SHA-256", "u =", "idempot"]
 
 
@@ -280,7 +282,7 @@ with sync_playwright() as p:
         achou = []
         for rota in ["#/", "#/extrato", "#/simule", "#/confianca", "#/privacidade", "#/api", "#/cofre"]:
             t = ir(pg, rota, 250)
-            for pad in [r"Marcos", r"Amorim", r"@[A-Za-z0-9.-]+\.[a-z]{2,}", r"\(?\d{2}\)?\s?9?\d{4}-?\d{4}", r"\d{3}\.\d{3}\.\d{3}-\d{2}"]:
+            for pad in [re.escape(n) for n in TITULAR] + [r"@[A-Za-z0-9.-]+\.[a-z]{2,}", r"\(?\d{2}\)?\s?9?\d{4}-?\d{4}", r"\d{3}\.\d{3}\.\d{3}-\d{2}"]:
                 if re.search(pad, t): achou.append((rota, pad))
         ok(not achou, f"nenhuma tela mostra nome, e-mail, telefone ou CPF do autor ({achou})")
         corpo = ""
@@ -288,7 +290,7 @@ with sync_playwright() as p:
             r = pg.request.get(B + u)
             if r.ok: corpo += r.text()
         ok(not re.search(r"@[A-Za-z0-9.-]+\.[a-z]{2,}", corpo.replace("users.noreply.github.com", "")), "arquivos públicos de texto sem e-mail")
-        if re.search(r"Marcos|Amorim", corpo): achado("O nome completo aparece em arquivo público de texto (README/AI_USE/etc.)")
+        if any(n in corpo for n in TITULAR): achado("O nome do titular aparece em arquivo público de texto (README/AI_USE/etc.)")
     pessoa(23, "Avaliador curioso procura dados pessoais do autor", t23)
 
     # 24 — aba anônima / armazenamento bloqueado

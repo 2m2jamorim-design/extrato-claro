@@ -1079,7 +1079,9 @@ function irPara(seletor, boneca) {
   const alvo = document.querySelector(seletor);
   if (!alvo) return;
   alvo.scrollIntoView({ block: "start", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
-  if (alvo.matches("h1,h2,h3,input,select,button")) alvo.focus({ preventScroll: true });
+  // O foco vai junto (leitor de tela acompanha). Tabela, caixa ou seção sem foco próprio ganha tabindex=-1 só para isso.
+  if (!alvo.matches("input,select,textarea,button,a[href],[tabindex]")) alvo.setAttribute("tabindex", "-1");
+  alvo.focus({ preventScroll: true });
   const b = boneca ? (typeof boneca === "function" ? boneca() : document.querySelector(boneca)) : null;
   if (b && b.getAttribute("aria-expanded") !== "true") b.click();
 }
