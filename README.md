@@ -1,6 +1,6 @@
 # Saldo Explicado
 
-Demonstração do **Hacklab Glina 2026, Desafio 3 ("Extrato que qualquer um entende")**, com o simulador do Desafio 2 integrado. Todos os dados são **fictícios**.
+Projeto **Saldo Explicado · Radar M-GBI** (nome do projeto: Saldo Explicado; time: Radar M-GBI). Demonstração do **Hacklab Glina 2026, Desafio 3 ("Extrato que qualquer um entende")**, com o simulador do Desafio 2 integrado. Todos os dados são **fictícios**.
 
 Um extrato de investimento internacional (cotas em dólar, aportes em reais) que responde, na primeira tela, a cinco perguntas: quanto eu tenho, quanto coloquei, quanto retirei, o que mudou e quanto custou. A conta sempre fecha ao centavo; se não fechar ou faltar dado, o site diz "não foi possível calcular".
 
