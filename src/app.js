@@ -740,7 +740,7 @@ function verNoExtrato(r) {
     area.replaceChildren(
       h("h2", {}, "No extrato de janeiro de 2025"),
       h("p", { class: "suave" }, "Se você tivesse enviado esse valor no início de janeiro, o extrato do mês ficaria assim:"),
-      h("p", { class: "pequeno suave", id: "aviso-cotacao-jan" }, `Atenção: o extrato marca o saldo pela cotação do fim de janeiro da demonstração (cota a ${fmtUSD(D.cotacoes.find((c) => c.mes === m.mes).preco)} e dólar a R$ ${fmtCambio(D.cotacoes.find((c) => c.mes === m.mes).cambio)}). Você simulou com cota a ${fmtUSD(r.entrada.precoCota)} e câmbio de referência de R$ ${fmtCambio(r.entrada.cambioRef)}. A diferença entre as duas coisas aparece como “resultado” do mês, mas não é ganho nem perda de verdade: é só efeito de usar números diferentes dos da demonstração.`),
+      h("p", { class: "pequeno suave", id: "aviso-cotacao-jan" }, `Atenção: o extrato marca o saldo pela cotação do fim de janeiro da demonstração (cota a ${fmtUSD(D.cotacoes.find((c) => c.mes === m.mes).preco)} e dólar a R$ ${fmtCambio(D.cotacoes.find((c) => c.mes === m.mes).cambio)}). Você simulou com cota a ${fmtUSD(r.entrada.precoCota)} e câmbio aplicado de R$ ${fmtCambio(r.cambioAplicado)}. A diferença entre as duas coisas aparece como “resultado” do mês, mas não é ganho nem perda de verdade: é só efeito de usar números diferentes dos da demonstração.`),
       blocoCinco(m), blocoReconciliacao(m), blocoPonteRecibo(r));
     area.querySelector("h2").setAttribute("tabindex", "-1");
     area.querySelector("h2").focus();
