@@ -55,7 +55,7 @@ with sync_playwright() as p:
         for (const t of lista) { const v = volta.get((t.nodeValue || '').trim()); if (v) { window.__briga++; setTimeout(() => { t.nodeValue = v; }, 0); } } } })
       .observe(document.documentElement, { subtree: true, childList: true, characterData: true });
       if (document.documentElement) ligar(); else document.addEventListener('readystatechange', ligar, { once: true }); })();"""
-    c2 = br.new_context(viewport={"width": 1280, "height": 800}); c2.add_init_script("localStorage.setItem('saldo_idioma','en')"); c2.add_init_script(ADV)
+    c2 = br.new_context(viewport={"width": 1280, "height": 800}); c2.add_init_script("sessionStorage.setItem('saldo_idioma','en')"); c2.add_init_script(ADV)
     p2 = c2.new_page(); p2.goto(B + "#/extrato?perfil=ana&mes=2025-04"); p2.wait_for_timeout(3000)
     b1 = p2.evaluate("window.__briga"); p2.wait_for_timeout(2500); b2 = p2.evaluate("window.__briga")
     ok(0 < b1 == b2 and b1 < 100, f"com um tradutor automático brigando, a troca para sozinha e a página não trava ({b1} → {b2})")

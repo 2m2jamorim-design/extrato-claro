@@ -29,7 +29,7 @@ modelos = {}
 with sync_playwright() as p:
     br = p.chromium.launch(executable_path="/usr/bin/google-chrome", args=["--no-sandbox"])
     ctx = br.new_context(viewport={"width": 1280, "height": 900}, locale="pt-BR")
-    ctx.add_init_script(f"try {{ localStorage.setItem('saldo_idioma', '{LANG}'); }} catch (e) {{}}")
+    ctx.add_init_script(f"try {{ sessionStorage.setItem('saldo_idioma', '{LANG}'); }} catch (e) {{}}")
     pg = ctx.new_page()
     pg.clock.install()
     erros = []

@@ -8,11 +8,13 @@
 const CHAVE = "saldo_idioma";
 export const IDIOMAS = { pt: "BR", en: "US" };
 
+// A escolha vale só para a aba aberta (sessionStorage): quem abre o site de novo sempre começa em português (BR).
 export function idiomaAtual() {
-  try { return localStorage.getItem(CHAVE) === "en" ? "en" : "pt"; } catch { return "pt"; }
+  try { return sessionStorage.getItem(CHAVE) === "en" ? "en" : "pt"; } catch { return "pt"; }
 }
 export function definirIdioma(l) {
-  try { localStorage.setItem(CHAVE, l === "en" ? "en" : "pt"); } catch { /* sem armazenamento: não dá para lembrar a escolha */ }
+  try { sessionStorage.setItem(CHAVE, l === "en" ? "en" : "pt"); } catch { /* sem armazenamento: não dá para lembrar a escolha */ }
+  try { localStorage.removeItem(CHAVE); } catch { /* versão antiga guardava aqui */ }
   location.reload();
 }
 
