@@ -36,7 +36,7 @@ with sync_playwright() as p:
     pg.click("#ajudante-btn-2"); pg.wait_for_timeout(300)
     ok(pg.locator(".ajudantes-bloco .balao:visible a").get_attribute("href") == "#/simule", "a fala do boneco do dinheiro leva ao Simule")
     pg.keyboard.press("Escape"); pg.wait_for_timeout(100); ok(pg.locator(".ajudantes-bloco .balao:visible").count() == 0, "Esc fecha a fala")
-    ok(pg.locator(".pergunta").count() == 9, "9 perguntas")
+    ok(pg.locator(".pergunta").count() == 12, "12 perguntas (3 vieram de quem olhou o site: investir, quem atualiza, ganhar dinheiro)")
     ok(pg.locator(".resposta:visible").count() == 0, "todas as respostas começam fechadas")
     pg.click("text=Quanto custa uma cota?"); pg.wait_for_timeout(100)
     r = pg.locator(".resposta:visible"); ok(r.count() == 1 and "US$ 10,00" in r.inner_text() and "US$ 11,20" in r.inner_text(), "clicar em 'Quanto custa uma cota?' abre a resposta com os valores dos dados")

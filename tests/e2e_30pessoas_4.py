@@ -276,7 +276,7 @@ with sync_playwright() as p:
     pessoal = re.compile(r"[\w.+-]+@(?!users\.noreply\.github\.com|anthropic\.com)[\w-]+\.[\w.]+|\b\d{3}\.\d{3}\.\d{3}-\d{2}\b|" + "|".join(r"\b" + re.escape(w) + r"\b" for w in titular if len(w) > 3))
     achou = []
     for a in arqs:
-        if a.endswith((".png", ".ico", ".svg")) or not os.path.exists(a): continue
+        if a.endswith((".png", ".ico", ".svg", ".pdf")) or not os.path.exists(a): continue
         t = open(a, encoding="utf-8", errors="ignore").read()
         if a != "tests/e2e_30pessoas_4.py" and rx.search(t): achou.append((a, rx.search(t).group(0)))
         if a != "LICENSE" and pessoal.search(t): achou.append((a, pessoal.search(t).group(0)))

@@ -6,6 +6,7 @@ Um extrato de investimento internacional (cotas em dólar, aportes em reais) que
 
 ## Para quem avalia (resumo do edital, item 9.2)
 - **Demo, sem cadastro nem instalação:** https://2m2jamorim-design.github.io/saldo-explicado/
+- **Apresentação (slides, no lugar do vídeo):** https://2m2jamorim-design.github.io/saldo-explicado/apresentacao/ · PDF: https://2m2jamorim-design.github.io/saldo-explicado/apresentacao/Saldo-Explicado-apresentacao.pdf
 - **Como testar em 3 minutos:** (1) *Meu extrato*: escolha o investidor e o mês; leia as cinco respostas e toque num bonequinho “?”. (2) Role até “De onde vem o seu saldo?” e veja um mês negativo explicado. (3) *Simule*: o valor de exemplo (R$ 10.200) dá 197 cotas; troque o dólar para 5,50 e veja 179; abra “Ver como isso aparece no meu extrato”.
 - **O que faz:** Desafio 3 (extrato de 12 meses para 3 investidores fictícios: aporta todo mês, só mantém, resgate parcial) com o simulador do Desafio 2 integrado.
 - **Tecnologias:** HTML, CSS e JavaScript puros (módulos ES), sem dependências em execução, sem servidor; contas em números inteiros; GitHub Pages; testes em Node (`node:test`) e no Chrome (Playwright).
@@ -30,7 +31,17 @@ Um extrato de investimento internacional (cotas em dólar, aportes em reais) que
 | D2: parâmetros e memória de cálculo publicados; link do recibo; alerta de custo; resgate | Simule (níveis Médio e Difícil) |
 
 ### Testes realizados
-83 testes automáticos (`npm test`), conferidos contra gabarito independente; bateria de 50 (`npm run bateria`); 120 pessoas simuladas no Chrome (`npm run pessoas30`) e outras suítes de navegador (`tests/e2e_*.py`), todas rodando na integração contínua a cada mudança. Teste com pessoas reais: registrado aqui apenas se e quando acontecer.
+83 testes automáticos (`npm test`), conferidos contra gabarito independente; bateria de 50 (`npm run bateria`); 120 pessoas simuladas no Chrome (`npm run pessoas30`) e outras suítes de navegador (`tests/e2e_*.py`), todas rodando na integração contínua a cada mudança. As pessoas simuladas são roteiros automáticos que imitam o uso, não pessoas de verdade.
+
+**Retorno de pessoas reais** (pessoas que o autor convidou para olhar o site durante o desenvolvimento; conversas informais, relatadas pelo autor, sem roteiro formal nem contagem registrada):
+| O que disseram | O que mudou |
+|---|---|
+| Gostaram dos bonequinhos. | Mantidos; ganharam o botão Ajuda fixo no canto e um bonequinho em cada campo do Simule. |
+| Nas primeiras versões a cota era difícil de entender; com a explicação ficou melhor. | Caixa “O que é uma cota?”, glossário e bonequinho da dúvida. |
+| Na primeira versão o layout no celular era ruim; depois do ajuste, “ficou muito melhor”. | Menu e filtros compactos; saldo visível na primeira tela do celular. |
+| Perguntaram se dá para investir pelo site. | Nova pergunta no Início: “Posso investir por aqui?” (não; é demonstração). |
+| Perguntaram quem atualiza o extrato, se é a empresa responsável. | Nova pergunta no Início: “Quem atualiza o meu extrato?” |
+| Uma pessoa achou “massa, dá pra ganhar dinheiro”. | Sinal de que o site podia parecer promessa de ganho: nova pergunta “Dá para ganhar dinheiro com isso?”, que diz que o site não promete ganho e aponta um mês negativo. |
 
 ### Limitações
 Dados e regras inventados; não é recomendação de investimento e não mostra % de retorno de propósito. Sem servidor: o cofre não tem revogação à distância, e perder a senha e o código de recuperação perde os dados. Sem auditoria independente. Não testado com leitor de tela real nem em todos os celulares. Cotações diárias são fictícias. Não há “Pergunte ao extrato” com pergunta livre nem painel do assessor (itens opcionais do nível Difícil).

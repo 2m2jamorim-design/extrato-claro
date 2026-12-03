@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta name="description" content="Apresentação do Saldo Explicado (Hacklab Glina 2026, Desafio 3, time Radar M-GBI). Dados 100% fictícios.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5c63'/%3E%3Cpath d='M8 22V10h4v12zm6 0V14h4v8zm6 0V8h4v14z' fill='%23fff'/%3E%3C/svg%3E">
+<title>Saldo Explicado: apresentação (Hacklab Glina 2026)</title>
+<style>
+  :root { --marca: #0f5b5c; --escura: #0b3d3e; --papel: #fbfaf7; --suave: #5b6670; --verde: #1f7a52; --laranja: #b45309; }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: #e9eef0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif; color: #17222b; }
+  .slide { width: 1280px; height: 720px; margin: 24px auto; background: var(--papel); border-radius: 18px; box-shadow: 0 6px 24px rgba(0,0,0,.12);
+           padding: 56px 64px; display: grid; grid-template-columns: 1fr 330px; gap: 48px; align-items: center; overflow: hidden; position: relative; }
+  .slide.sem-img { grid-template-columns: 1fr; }
+  .slide .n { position: absolute; right: 28px; bottom: 18px; font-size: 14px; color: var(--suave); }
+  .slide .rodape { position: absolute; left: 64px; bottom: 18px; font-size: 14px; color: var(--suave); }
+  h1 { font-size: 64px; line-height: 1.05; margin: 0 0 18px; color: var(--escura); }
+  h2 { font-size: 40px; line-height: 1.1; margin: 0 0 22px; color: var(--escura); }
+  p, li { font-size: 23px; line-height: 1.42; margin: 0 0 12px; }
+  ul { padding-left: 26px; margin: 0; }
+  .grande { font-size: 30px; }
+  .rotulo { text-transform: uppercase; letter-spacing: .12em; font-size: 15px; font-weight: 700; color: var(--marca); margin-bottom: 14px; }
+  .tel { width: 330px; height: 600px; border-radius: 34px; border: 10px solid #1d2830; overflow: hidden; background: #fff; }
+  .tel img { width: 100%; display: block; }
+  .num { font-size: 48px; font-weight: 800; color: var(--marca); line-height: 1; }
+  .numeros { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; margin: 12px 0 20px; }
+  .numeros div { background: #eef4f4; border-radius: 14px; padding: 18px; }
+  .numeros span { display: block; font-size: 18px; color: var(--suave); margin-top: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: 18px; }
+  th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid #d7dee2; vertical-align: top; }
+  th { color: var(--marca); }
+  .destaque { background: #eef4f4; border-left: 6px solid var(--marca); padding: 14px 18px; border-radius: 10px; }
+  a { color: var(--marca); }
+  @media print {
+    @page { size: 1280px 720px; margin: 0; }
+    body { background: none; }
+    .slide { margin: 0; border-radius: 0; box-shadow: none; page-break-after: always; break-after: page; }
+  }
+  @media screen and (max-width: 1300px) { body { zoom: .75; } }
+  @media screen and (max-width: 980px) { body { zoom: .5; } }
+  @media screen and (max-width: 660px) { body { zoom: .3; } }
+</style>
+</head>
+<body>
+
+<section class="slide">
+  <div>
+    <div class="rotulo">Hacklab Glina 2026 · Desafio 3 · time Radar M-GBI</div>
+    <h1>Saldo Explicado</h1>
+    <p class="grande">Um extrato de investimento em cotas em dólar que qualquer pessoa entende, com o simulador do Desafio 2 integrado.</p>
+    <p>Demo, sem cadastro: <strong>2m2jamorim-design.github.io/saldo-explicado</strong><br>Código aberto: <strong>github.com/2m2jamorim-design/saldo-explicado</strong></p>
+    <p style="color:var(--suave)">Todos os dados são fictícios. Não é recomendação de investimento.</p>
+  </div>
+  <div class="tel"><img src="img/inicio.png" alt="Tela de início com os bonecos e as perguntas clicáveis"></div>
+  <span class="n">1/8</span>
+</section>
+
+<section class="slide sem-img">
+  <div>
+    <div class="rotulo">O problema</div>
+    <h2>O saldo muda por vários motivos ao mesmo tempo</h2>
+    <ul>
+      <li>O preço da cota sobe ou cai, o dólar sobe ou cai, a pessoa coloca e retira dinheiro, e há taxas.</li>
+      <li>O extrato comum mostra só o número final: a pessoa não sabe se ganhou, perdeu ou só retirou.</li>
+      <li>Custos ficam escondidos: a margem do câmbio (spread) não aparece como cobrança.</li>
+      <li>Palavras difíceis: cota, câmbio aplicado, custódia, reconciliação.</li>
+    </ul>
+    <p class="destaque" style="margin-top:22px">Pergunta do desafio: dá para responder em 30 segundos <strong>quanto eu tenho, o que mudou e por quê</strong>, com a conta fechando ao centavo?</p>
+  </div>
+  <span class="n">2/8</span>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="rotulo">Meu extrato</div>
+    <h2>Cinco respostas na primeira tela</h2>
+    <ul>
+      <li>Quanto eu tenho? · Quanto eu coloquei? · Quanto eu retirei? · O que mudou? · Quanto isso custou?</li>
+      <li>Saldo em reais e em dólar (cotas × preço da cota × dólar).</li>
+      <li>“O mês foi negativo”: dito em palavras, separando o efeito da cota, o do dólar e os custos.</li>
+      <li>Três investidores fictícios, 12 meses: quem aporta todo mês, quem só mantém e quem resgata.</li>
+    </ul>
+  </div>
+  <div class="tel"><img src="img/extrato.png" alt="Extrato da Ana em abril de 2025 com as cinco respostas"></div>
+  <span class="n">3/8</span>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="rotulo">Confiança nos números</div>
+    <h2>A conta fecha e cada número tem origem</h2>
+    <ul>
+      <li>Saldo inicial + colocou − retirou ± resultado = saldo final, nos 36 meses.</li>
+      <li>Cada frase mostra as linhas do extrato de onde veio (ex.: M-005, C-2025-04).</li>
+      <li>Faltou dado? O site diz “não foi possível calcular”. Nunca inventa valor.</li>
+      <li>Gráficos com tabela equivalente, legíveis num celular de 320 px.</li>
+    </ul>
+  </div>
+  <div class="tel"><img src="img/origem.png" alt="Tabela A conta de abril, mostrando que a conta fecha"></div>
+  <span class="n">4/8</span>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="rotulo">Simule (Desafio 2 integrado)</div>
+    <h2>Custo total sem esconder o spread</h2>
+    <ul>
+      <li>R$ 10.200 com dólar a R$ 5,00 → <strong>197 cotas</strong>; a R$ 5,50 → <strong>179 cotas</strong>, lado a lado.</li>
+      <li>Custo total R$ 350,00 (3,4%) = taxa R$ 102 + tarifa R$ 51 + margem do câmbio R$ 197.</li>
+      <li>Caminho do dinheiro, tabela de parâmetros, recibo por link, alerta de custo e resgate.</li>
+      <li>Documentos fictícios num checklist separado: pendência não é desconto.</li>
+      <li>“Ver como isso aparece no meu extrato”: a simulação vira extrato.</li>
+    </ul>
+  </div>
+  <div class="tel"><img src="img/simule.png" alt="Simule mostrando o custo total e o caminho do dinheiro"></div>
+  <span class="n">5/8</span>
+</section>
+
+<section class="slide">
+  <div>
+    <div class="rotulo">Ajuda que não atrapalha</div>
+    <h2>Bonequinhos que explicam</h2>
+    <ul>
+      <li>Boneco da dúvida ao lado de cada termo e de cada campo do Simule.</li>
+      <li>Boneco do gráfico explica o maior, o menor e a comparação com o mês anterior.</li>
+      <li>Boneco do dinheiro avalia só o custo da simulação, sem prometer rendimento.</li>
+      <li>Botão “Ajuda” fixo no canto, inclusive no celular. Letra maior, modo noite, teclado e leitor de tela.</li>
+    </ul>
+  </div>
+  <div class="tel"><img src="img/boneco.png" alt="Boneco do dinheiro explicando o custo da simulação"></div>
+  <span class="n">6/8</span>
+</section>
+
+<section class="slide sem-img">
+  <div>
+    <div class="rotulo">Validação</div>
+    <h2>Testado por fora e com gente</h2>
+    <div class="numeros">
+      <div><div class="num">83</div><span>testes automáticos, conferidos contra gabarito feito à parte</span></div>
+      <div><div class="num">120</div><span>pessoas simuladas no navegador (roteiros automáticos, não pessoas reais)</span></div>
+      <div><div class="num">0</div><span>diferenças entre o site e a conta independente</span></div>
+    </div>
+    <table>
+      <tr><th>Pessoas reais que olharam (relato do autor)</th><th>O que mudou</th></tr>
+      <tr><td>Gostaram dos bonequinhos</td><td>Viraram ajuda em cada campo e botão fixo</td></tr>
+      <tr><td>Cota difícil de entender nas primeiras versões</td><td>Explicação “O que é uma cota?”: ficou melhor</td></tr>
+      <tr><td>Layout ruim no celular na primeira versão</td><td>Ajustado: “ficou muito melhor”</td></tr>
+      <tr><td>“Posso investir por aqui?” · “Quem atualiza o extrato?”</td><td>Respostas novas no Início</td></tr>
+      <tr><td>“Dá pra ganhar dinheiro”</td><td>Nova resposta: o site não promete ganho e mostra mês negativo</td></tr>
+    </table>
+  </div>
+  <span class="n">7/8</span>
+</section>
+
+<section class="slide sem-img">
+  <div>
+    <div class="rotulo">Responsabilidade</div>
+    <h2>Simples por fora, cuidadoso por dentro</h2>
+    <ul>
+      <li>Sem login, sem cookies, sem rastreador: nada do usuário sai do aparelho.</li>
+      <li>Dados 100% fictícios; sem % de retorno e sem promessa de ganho; não é recomendação.</li>
+      <li>Site estático, sem dependências, código aberto (MIT), API de leitura aberta.</li>
+      <li>Uso de IA declarado (AI_USE.md), com revisão humana e testes em cada mudança.</li>
+      <li>Limites ditos claramente: sem auditoria independente; “Pergunte ao extrato” livre e painel do assessor ficam para depois.</li>
+    </ul>
+    <p class="destaque" style="margin-top:22px"><strong>Como testar em 3 minutos:</strong> abra a demo → Meu extrato (Ana, abril de 2025) → toque num bonequinho → Simule (R$ 10.200 → 197 cotas) → “Ver como isso aparece no meu extrato”.</p>
+  </div>
+  <span class="n">8/8</span>
+</section>
+
+</body>
+</html>

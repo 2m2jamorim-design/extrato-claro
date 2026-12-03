@@ -192,6 +192,19 @@ function perguntasInicio() {
       h("p", {}, "Porque o saldo é calculado todo mês com o preço da cota e o dólar daquele dia. Se a cota sobe, o saldo sobe. Se o dólar cai, o saldo em reais cai, mesmo com a cota parada."),
       h("p", {}, "O extrato mostra cada parte separada, para você saber o que foi do mercado e o que foi movimento seu.")],
       link: ["Ver o exemplo do Bruno, que só mantém", "#/extrato?perfil=bruno"] },
+    // As três abaixo vieram de perguntas de pessoas que olharam o site (03/12/2026).
+    { q: "Posso investir por aqui?", resp: [
+      h("p", {}, "Não. Este site não compra nem vende cotas, não pede conta e não recebe dinheiro. É uma demonstração com dados inventados."),
+      h("p", {}, "Ele mostra como um extrato pode explicar um investimento feito numa corretora: quanto você tem, o que mudou e por quê.")],
+      link: ["Ver um extrato de exemplo", "#/extrato"] },
+    { q: "Quem atualiza o meu extrato?", resp: [
+      h("p", {}, "Numa versão de verdade, quem manda os números é a instituição onde você investe: as compras, as retiradas, as taxas e as cotações. O extrato só organiza e explica, e mostra de qual linha veio cada número."),
+      h("p", {}, "Aqui os dados são fictícios e fixos: ninguém atualiza, e nada seu é enviado.")],
+      link: ["Ver de onde vem cada número", "#/extrato"] },
+    { q: "Dá para ganhar dinheiro com isso?", resp: [
+      h("p", {}, "O site não faz o dinheiro render e não promete ganho. Ele explica o que aconteceu com o dinheiro, mês a mês."),
+      h("p", {}, "Investimento em cotas em dólar pode subir e pode cair: nos exemplos há meses negativos, como abril de 2025 da Ana. Isto não é recomendação de investimento.")],
+      link: ["Ver um mês negativo explicado", "#/extrato?perfil=ana&mes=2025-04"] },
   ];
 }
 
