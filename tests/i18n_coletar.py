@@ -122,11 +122,11 @@ with sync_playwright() as p:
             b = pg.locator(".fala-linha .boneco-btn").first; b.click(timeout=800); pg.wait_for_timeout(120); colher("dinheiro"); b.click(timeout=800)
         except Exception: pass
     # modo noite ligado e letra no máximo
-    ir("#/extrato", 300); pg.click("#btn-tema"); pg.wait_for_timeout(100); colher("tema")
+    ir("#/extrato", 300); pg.clock.fast_forward(3000); pg.click("#btn-tema"); pg.wait_for_timeout(100); colher("tema")
     for _ in range(6):
         try: pg.click("#btn-letra-mais", timeout=500)
         except Exception: pass
-    colher("letra"); pg.click("#btn-tema"); pg.wait_for_timeout(100)
+    colher("letra"); pg.clock.fast_forward(3000); pg.click("#btn-tema"); pg.wait_for_timeout(100)
     # ajudante: pergunta e opções nas duas telas
     for rota in ("#/extrato?perfil=ana&mes=2025-04", "#/simule"):
         ir(rota, 400); pg.clock.fast_forward(14_000); pg.wait_for_timeout(300); colher("ajudante")

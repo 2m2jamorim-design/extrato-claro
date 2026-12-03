@@ -36,12 +36,16 @@ export function iniciarAparencia(lugar) {
   const menos = h("button", { type: "button", class: "ajuste", id: "btn-letra-menos", "aria-label": "Diminuir a letra" }, h("span", { "aria-hidden": "true" }, "A−"));
   const mais = h("button", { type: "button", class: "ajuste", id: "btn-letra-mais", "aria-label": "Aumentar a letra" }, h("span", { "aria-hidden": "true" }, "A+"));
   const nivel = h("span", { class: "nivel-letra", id: "nivel-letra", role: "status" });
+  let temaPintado = null; // só reescreve os textos do botão de tema quando o tema muda (o tradutor da tela não precisa refazer)
   function pintar() {
     const escuro = temaAtual() === "escuro";
     solEl.classList.toggle("ativo", !escuro); luaEl.classList.toggle("ativo", escuro);
+    if (temaPintado !== escuro) {
+    temaPintado = escuro;
     rotTema.textContent = escuro ? "Modo dia" : "Modo noite";
     btnTema.setAttribute("aria-label", escuro ? "Mudar para o modo dia (fundo claro)" : "Mudar para o modo noite (fundo escuro)");
     btnTema.setAttribute("title", escuro ? "Modo dia" : "Modo noite");
+    }
     const i = ESCALAS.indexOf(escalaAtual());
     menos.disabled = i <= 0; mais.disabled = i >= ESCALAS.length - 1;
     nivel.textContent = `Letra ${Math.round(escalaAtual() * 100)}%`;

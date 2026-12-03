@@ -48,6 +48,19 @@ with sync_playwright() as p:
         topos = pg.evaluate("[...document.querySelectorAll('#ajustes > *')].map(e => { const r = e.getBoundingClientRect(); return Math.round(r.top + r.height / 2); })")
         ok(max(topos) - min(topos) <= 6 and pg.evaluate("document.documentElement.scrollWidth <= innerWidth + 1"), f"{w} px: idioma, dia/noite e letra numa linha só, sem rolagem lateral ({topos})")
     ok(not erros, f"sem erro de JavaScript ({erros[:1]})")
+    # Tradução automática do navegador brigando com a nossa (o que travou a aba no Edge em 03/12): a página não pode travar.
+    ADV = """(() => { const volta = new Map([["How much do I have?","Quanto eu tenho?"],["My statement","Meu extrato"],["What changed?","O que mudou?"],["Help","Ajuda"]]);
+      window.__briga = 0; const ligar = () => new MutationObserver(l => { for (const m of l) { const lista = []; if (m.type === 'characterData') lista.push(m.target);
+        for (const n of m.addedNodes) { if (n.nodeType === 3) lista.push(n); else if (n.nodeType === 1) { const w = document.createTreeWalker(n, NodeFilter.SHOW_TEXT); let x; while ((x = w.nextNode())) lista.push(x); } }
+        for (const t of lista) { const v = volta.get((t.nodeValue || '').trim()); if (v) { window.__briga++; setTimeout(() => { t.nodeValue = v; }, 0); } } } })
+      .observe(document.documentElement, { subtree: true, childList: true, characterData: true });
+      if (document.documentElement) ligar(); else document.addEventListener('readystatechange', ligar, { once: true }); })();"""
+    c2 = br.new_context(viewport={"width": 1280, "height": 800}); c2.add_init_script("localStorage.setItem('saldo_idioma','en')"); c2.add_init_script(ADV)
+    p2 = c2.new_page(); p2.goto(B + "#/extrato?perfil=ana&mes=2025-04"); p2.wait_for_timeout(3000)
+    b1 = p2.evaluate("window.__briga"); p2.wait_for_timeout(2500); b2 = p2.evaluate("window.__briga")
+    ok(0 < b1 == b2 and b1 < 100, f"com um tradutor automático brigando, a troca para sozinha e a página não trava ({b1} → {b2})")
+    ok(p2.evaluate("document.documentElement.getAttribute('translate')") == "no", "em inglês a página pede ao navegador para não traduzir de novo")
+    c2.close()
     br.close()
 
 print("\nVarredura em inglês (todos os estados)...")

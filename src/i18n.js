@@ -46,6 +46,15 @@ export function modelar(texto) {
 }
 
 let DIC = null;
+// Trava contra ciclos: se outro programa (por exemplo, a tradução automática do navegador) desfizer a tradução, o mesmo
+// texto não é traduzido de novo sem parar. Cada nó e cada atributo pode ser trocado no máximo LIMITE vezes em JANELA_MS;
+// mudanças normais (como clicar no botão de tema várias vezes) continuam sendo traduzidas.
+const LIMITE = 4, JANELA_MS = 2000;
+const vezes = new WeakMap();
+const pode = (no, chave) => {
+  const agora = Date.now(), m = vezes.get(no) || {}, r = m[chave] && agora - m[chave].t0 < JANELA_MS ? m[chave] : { n: 0, t0: agora };
+  r.n += 1; m[chave] = r; vezes.set(no, m); return r.n <= LIMITE;
+};
 export function traduzirTexto(texto) {
   if (!DIC || !texto) return texto;
   const ini = texto.match(/^\s*/)[0], fim = texto.match(/\s*$/)[0];
@@ -65,14 +74,14 @@ function traduzirNo(no) {
     const p = no.parentNode;
     if (p && PULAR.has(p.nodeName)) return;
     const novo = traduzirTexto(no.nodeValue);
-    if (novo !== no.nodeValue) no.nodeValue = novo;
+    if (novo !== no.nodeValue && pode(no, "#t")) no.nodeValue = novo;
     return;
   }
   if (no.nodeType !== 1 || PULAR.has(no.nodeName) && no.nodeName !== "INPUT") {
     if (no.nodeType === 1 && no.nodeName === "INPUT") traduzirAtributos(no);
     return;
   }
-  if (no.closest && no.closest("[translate=no]")) return;
+  if (no.closest && no.closest("[data-sem-traducao]")) return;
   traduzirAtributos(no);
   const w = document.createTreeWalker(no, NodeFilter.SHOW_ELEMENT | NodeFilter.SHOW_TEXT);
   let n = w.nextNode();
@@ -85,7 +94,7 @@ function traduzirNo(no) {
 function traduzirAtributos(el) {
   for (const a of ATRIBUTOS) {
     const v = el.getAttribute && el.getAttribute(a);
-    if (v) { const t = traduzirTexto(v); if (t !== v) el.setAttribute(a, t); }
+    if (v) { const t = traduzirTexto(v); if (t !== v && pode(el, a)) el.setAttribute(a, t); }
   }
 }
 
@@ -94,6 +103,9 @@ export async function iniciarIdioma() {
   const l = idiomaAtual();
   document.documentElement.lang = l === "en" ? "en" : "pt-BR";
   if (l !== "en") return;
+  // Em inglês, pede ao navegador que não traduza a página de novo (a tradução automática desfaria a nossa e as duas brigariam).
+  document.documentElement.setAttribute("translate", "no");
+  const meta = document.createElement("meta"); meta.name = "google"; meta.content = "notranslate"; document.head.append(meta);
   try { DIC = (await import("./i18n-en.js")).default; } catch { DIC = null; return; }
   traduzirNo(document.documentElement);
   const faixa = document.querySelector(".faixa");
