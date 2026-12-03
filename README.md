@@ -9,7 +9,7 @@ Sem instalação de dependências. Precisa de Node 20+ (testes) e de qualquer se
 
 ```bash
 npm run serve          # abre em http://localhost:8000
-npm test               # 37 testes (motor, simulador, cofre) + confere se a API gerada está em dia
+npm test               # 81 testes (motor, simulador, períodos, cofre, auditoria) + confere se a API gerada está em dia
 npm run dados          # (opcional) regenera os CSVs fictícios e o gabarito (Python 3)
 npm run api            # regenera /api/v1 a partir de data/
 ```
