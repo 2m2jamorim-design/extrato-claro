@@ -616,11 +616,13 @@ function paginaSimule() {
     h("strong", {}, "O que é uma cota? "),
     "Uma fatia pequena do fundo, com preço em dólar. Você só compra cotas inteiras. ",
     valorDaCota);
+  // Cada campo tem o bonequinho da dúvida: ao tocar nele, ele explica o que o campo significa.
+  const campo = (rotulo, id, el, chave) => { const a = ajuda(chave); return h("div", { class: "campo" }, h("div", { class: "campo-cab" }, h("label", { for: id }, rotulo), a.btn), a.painel, el); };
   const avancados = h("div", { class: "grade-campos" },
-    h("div", { class: "campo" }, h("label", { for: "c-desc" }, "Taxa de entrada (%, como o IOF)"), campos.desc),
-    h("div", { class: "campo" }, h("label", { for: "c-margem" }, "Margem do câmbio (%, o spread)"), campos.margem),
-    h("div", { class: "campo" }, h("label", { for: "c-tarifa" }, "Tarifa fixa (US$)"), campos.tarifa),
-    h("div", { class: "campo" }, h("label", { for: "c-cota" }, "Preço da cota (US$)"), campos.cota));
+    campo("Taxa de entrada (%, como o IOF)", "c-desc", campos.desc, "taxa_entrada"),
+    campo("Margem do câmbio (%, o spread)", "c-margem", campos.margem, "margem_cambio"),
+    campo("Tarifa fixa (US$)", "c-tarifa", campos.tarifa, "tarifa_fixa"),
+    campo("Preço da cota (US$)", "c-cota", campos.cota, "preco_cota"));
   const fieldset = h("fieldset", { class: "segmentos" }, h("legend", {}, "Nível"),
     niveis.map(([v, rot]) => h("label", {}, h("input", { type: "radio", name: "nivel", value: v, checked: v === estado.nivel }), h("span", {}, rot))));
   const botaoB = h("button", { type: "button", class: "botao claro" }, "E se o câmbio fosse R$ 5,50?");
@@ -663,8 +665,8 @@ function paginaSimule() {
     caixaCota,
     fieldset,
     h("div", { class: "grade-campos" },
-      h("div", { class: "campo" }, h("label", { for: "c-valor" }, "Quanto você envia (R$)"), campos.valor),
-      h("div", { class: "campo" }, h("label", { for: "c-cambio" }, "Câmbio de referência (R$ por US$)"), campos.cambio)),
+      campo("Quanto você envia (R$)", "c-valor", campos.valor, "valor_enviado"),
+      campo("Câmbio de referência (R$ por US$)", "c-cambio", campos.cambio, "cambio_referencia")),
     avancados, h("div", { class: "acoes" }, botaoB), saida);
 }
 
@@ -946,6 +948,7 @@ function opcoesDoAjudante(nome) {
   ];
   if (nome === "simule") return [
     { rotulo: "Saber o que é uma cota", acao: () => irPara("#dica-cota") },
+    { rotulo: "Entender cada campo da simulação", acao: () => irPara("#c-valor", () => document.querySelector(".grade-campos .ajuda-btn")) },
     { rotulo: "Mudar o valor que eu envio", acao: () => irPara("#c-valor") },
     { rotulo: "Saber se a minha simulação está boa", acao: () => irPara(".resultado-grande", () => document.querySelector(".boneco-dinheiro")?.closest("button")) },
     { rotulo: "Ver para onde foi cada real", acao: () => irPara("table.passos") },

@@ -73,8 +73,8 @@
     },
     "taxa_entrada": {
       "titulo": "Taxa de entrada",
-      "curto": "1% sobre o valor enviado.",
-      "longo": "Um percentual descontado do valor antes de virar dólar. Funciona como o IOF que você vê em compras de dólar (aqui, com número inventado). Regra TAX-1.1."
+      "curto": "Um percentual descontado do valor que você envia.",
+      "longo": "Sai do valor antes de ele virar dólar. Funciona como o IOF que você vê ao comprar dólar (aqui, com número inventado). Regra TAX-1.1."
     },
     "vet": {
       "titulo": "Custo total (VET)",
@@ -90,6 +90,31 @@
       "titulo": "Risco",
       "curto": "As cotas podem valer menos amanhã.",
       "longo": "O preço da cota e o câmbio variam. Este projeto é uma demonstração com dados fictícios."
+    },
+    "valor_enviado": {
+      "titulo": "Quanto você envia",
+      "curto": "O total em reais que sai da sua conta.",
+      "longo": "É o único número que você precisa digitar. Desse total saem a taxa de entrada e a tarifa; o resto vira dólar e depois cotas inteiras. Se sobrar um troco que não completa uma cota, ele aparece como sobra."
+    },
+    "cambio_referencia": {
+      "titulo": "Câmbio de referência",
+      "curto": "Quantos reais vale 1 dólar no dia, sem a margem da corretora.",
+      "longo": "É a cotação de vitrine do dólar. O câmbio que você realmente paga é um pouco maior, porque a corretora soma a margem (o spread). Se o dólar sobe, o mesmo dinheiro compra menos cotas."
+    },
+    "margem_cambio": {
+      "titulo": "Margem do câmbio (spread)",
+      "curto": "O que a corretora soma ao dólar para fazer a conversão.",
+      "longo": "Com dólar de referência a R$ 5,00 e margem de 2%, você paga R$ 5,10. Esse acréscimo já vem embutido no câmbio aplicado; não aparece como uma cobrança separada. Margem maior deixa o dólar mais caro para você."
+    },
+    "tarifa_fixa": {
+      "titulo": "Tarifa fixa",
+      "curto": "Um valor fixo, em dólar, cobrado a cada aporte.",
+      "longo": "Não depende do tamanho do valor enviado: US$ 10 pesam mais num aporte pequeno do que num grande. É descontada dos dólares antes de comprar as cotas."
+    },
+    "preco_cota": {
+      "titulo": "Preço da cota",
+      "curto": "Quanto custa 1 cota, em dólar.",
+      "longo": "Só se compram cotas inteiras. Divide-se o dólar disponível por este preço e ignora-se a parte quebrada. Se o preço da cota muda, mudam o número de cotas e a sobra."
     }
   }
 }
