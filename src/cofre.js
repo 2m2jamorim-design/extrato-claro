@@ -5,7 +5,7 @@ import { h } from "./dom.js";
 import * as V from "./vault.js";
 import * as St from "./storage.js";
 import { persistir as persistirCore, gravarEstado } from "./persistencia.js";
-import { lerCSV, diagnosticarCSV, lerMovimentos, validarLivro, calcularExtrato, exportarCSV, COLUNAS_MOVIMENTOS, decimalParaInteiro, normalizarMovimentoImportado, normalizarNumero } from "./engine.js";
+import { lerCSV, diagnosticarCSV, lerMovimentos, validarLivro, calcularExtrato, exportarCSV, COLUNAS_MOVIMENTOS, decimalParaInteiro, normalizarMovimentoImportado, normalizarNumero, nomeMes, fmtUSD, fmtCambio } from "./engine.js";
 
 const S = {
   carregado: false, estado: null, sessao: null, chaveAparelho: null, pendente: null,
@@ -359,7 +359,7 @@ function vMovimentos() {
   const dicaCot = h("p", { class: "pequeno suave", id: "m-dica", "aria-live": "polite" }, "Escreva a data e mostro a cotação de referência do mês.");
   const atualizarDica = () => {
     const iso = normalizarData(val("m-data")); const c = iso && ctx.D.cotacoes.find((x) => x.mes === iso.slice(0, 7));
-    document.getElementById("m-dica").textContent = c ? `Cotação de referência do fim de ${iso.slice(0, 7)}: US$ ${(c.preco / 100).toFixed(2)} por cota, câmbio ${(c.cambio / 100).toFixed(2)}. Use os valores da sua nota, se tiver.` : "Sem cotação de referência para esta data.";
+    document.getElementById("m-dica").textContent = c ? `Cotação de referência do fim de ${nomeMes(iso.slice(0, 7))}: ${fmtUSD(c.preco)} por cota, dólar a R$ ${fmtCambio(c.cambio)}. Use os valores da sua nota, se tiver.` : "Sem cotação de referência para esta data.";
   };
   const campoData = campoTexto("m-data", "Data (dia/mês/ano)", { valor: "15/06/2025", dica: "Pode digitar 15/06/2025 ou 2025-06-15." });
   campoData.querySelector("input").addEventListener("input", atualizarDica);

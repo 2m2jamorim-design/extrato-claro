@@ -14,3 +14,24 @@ jobs:
           node-version: 22
       - name: Testes do motor e API em dia
         run: npm test
+  navegador:
+    # Testes de tela no Chrome de verdade (teclado, celular de 320 px, modo noite, bonecos, simulador, comparação de períodos).
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+      - name: Instalar o Playwright (usa o Chrome que já vem na máquina)
+        run: pip install playwright
+      - name: Servir o site
+        run: nohup python3 -m http.server 8000 > /tmp/servidor.log 2>&1 &
+      - name: Rodar os testes de tela
+        run: |
+          sleep 2
+          falhou=0
+          for t in tests/bateria50_browser.py tests/ui_check.py tests/e2e_*.py; do
+            echo "=== $t"
+            python3 "$t" || { echo "FALHOU: $t"; falhou=1; }
+          done
+          exit $falhou

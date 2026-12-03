@@ -297,8 +297,8 @@ function blocoCinco(m, ant) {
   const vs = (atual, antes, { pct = false, sinal = false } = {}) => {
     if (!ant) return "Primeiro mês do extrato: não há mês anterior para comparar.";
     const dif = atual - antes;
-    const parte = dif === 0 ? "igual" : `${brl(dif, { sinal: true })}${pct ? ` (${fmtDecimosPct(variacaoDecimos(atual, antes))})` : ""}`;
-    void sinal;
+    const parte = dif === 0 ? "igual" : brl(dif, { sinal: true });
+    void pct; void sinal;
     return `Mês anterior: ${brl(antes)} · ${parte}`;
   };
   const a = ant?.exibicao;
@@ -309,7 +309,7 @@ function blocoCinco(m, ant) {
       cartao("Quanto eu tenho?", "saldo_final", brl(e.saldoFinal), `${nCotas(m.qtdFinal)} × ${fmtUSD(m.precoFim)} = ${fmtUSD(m.qtdFinal * m.precoFim)}, a R$ ${fmtCambio(m.cambioFim)} por dólar (cotação do fim do mês)`, "", { serie: "saldo", delta: vs(e.saldoFinal, a?.saldoFinal, { pct: true }) }),
       cartao("Quanto eu coloquei?", "aporte", brl(e.entradas), m.ids.aportes.length || e.custosEntrada ? `${brl(e.aportes)} em cotas + ${brl(e.custosEntrada)} de custos` : "Nenhum aporte neste mês", "", { serie: "colocou", delta: vs(e.entradas, a?.entradas) }),
       cartao("Quanto eu retirei?", "resgate", brl(e.saidas), m.ids.resgates.length ? `${brl(e.resgatesBrutos)} em cotas − ${brl(e.custosSaida)} de tarifa` : "Nenhum resgate neste mês", "", { serie: "retirou", delta: vs(e.saidas, a?.saidas) }),
-      cartao("O que mudou?", "resultado_liquido", brl(e.resultadoLiquido, { sinal: true }), `Ativo ${brl(e.efeitoAtivo, { sinal: true })} · câmbio ${brl(e.efeitoCambio, { sinal: true })} · custos − ${brl(e.custos)}`, sinalClasse(e.resultadoLiquido), { serie: "resultado", delta: vs(e.resultadoLiquido, a?.resultadoLiquido) }),
+      cartao("O que mudou?", "resultado_liquido", brl(e.resultadoLiquido, { sinal: true }), `Cota ${brl(e.efeitoAtivo, { sinal: true })} · dólar ${brl(e.efeitoCambio, { sinal: true })} · custos − ${brl(e.custos)}`, sinalClasse(e.resultadoLiquido), { serie: "resultado", delta: vs(e.resultadoLiquido, a?.resultadoLiquido) }),
       cartao("Quanto isso custou?", "custos", brl(e.custos), e.custos ? "Tarifas e taxas do mês" : "Sem custos neste mês", "", { serie: "custos", delta: vs(e.custos, a?.custos) })));
 }
 
@@ -479,7 +479,7 @@ function blocoPeriodo(meses) {
       item("Você retirou", brl(e.saidas), e.saidas ? "Somando os meses com resgate" : "Nenhum resgate no período"),
       item("Resultado do período", brl(resultado, { sinal: true }), `Cota ${brl(e.ativo, { sinal: true })} · dólar ${brl(e.cambio, { sinal: true })} · custos − ${brl(e.custos)}`, sinalClasse(resultado)),
       item("Custos do período", brl(e.custos), custoPor100 === null ? "Sem aportes no período" : `Cerca de ${brl(custoPor100)} para cada R$ 100,00 colocados`),
-      item("Saldo no fim", brl(e.saldoFinal), `Variou ${brl(variacao, { sinal: true })} desde ${brl(e.saldoInicial)}${e.saldoInicial ? ` (${fmtDecimosPct(variacaoDecimos(e.saldoFinal, e.saldoInicial))})` : ""}. Inclui o que você colocou: não é rentabilidade.`)));
+      item("Saldo no fim", brl(e.saldoFinal), `Variou ${brl(variacao, { sinal: true })} desde ${brl(e.saldoInicial)}. Inclui o que você colocou: não é rentabilidade.`)));
 }
 
 function blocoComposicao(meses) {
@@ -524,7 +524,7 @@ function blocoComposicao(meses) {
 }
 
 function blocoTabela(meses) {
-  const cab = ["Mês", "Saldo inicial", "Colocou", "Retirou", "Ativo", "Câmbio", "Custos", "Resultado", "Saldo final"];
+  const cab = ["Mês", "Saldo inicial", "Colocou", "Retirou", "Cota", "Dólar", "Custos", "Resultado", "Saldo final"];
   const linhas = meses.map((m) => {
     const e = m.exibicao;
     const cel = [nomeMes(m.mes), brl(e.saldoInicial), brl(e.entradas), brl(e.saidas), brl(e.efeitoAtivo, { sinal: true }), brl(e.efeitoCambio, { sinal: true }), brl(e.custos), brl(e.resultadoLiquido, { sinal: true }), brl(e.saldoFinal)];
@@ -563,7 +563,7 @@ function blocoConta(m) {
   return h("details", {}, h("summary", {}, "Mostre a conta deste mês"),
     h("p", { class: "pequeno suave" }, "Cada linha mostra a multiplicação feita. Os centavos de cada parcela são arredondados só na hora de mostrar."),
     g("O que você colocou", m.passos.aportes, false), g("O que você retirou", m.passos.resgates, false),
-    g("Custos", m.passos.custos, false), g("Efeito do ativo", m.passos.ativo, true), g("Efeito do câmbio", m.passos.cambio, true));
+    g("Custos", m.passos.custos, false), g("Efeito da cota", m.passos.ativo, true), g("Efeito do dólar", m.passos.cambio, true));
 }
 
 function blocoLinhas(m) {

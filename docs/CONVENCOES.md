@@ -51,3 +51,9 @@ Regra REG-RET-1: o extrato mostra valores em reais, nunca "rentabilidade %".
 - **Ajudante do canto** (`src/ajudante.js`): só em Meu extrato e Simule; aparece depois de 60 a 120 s; não aparece com a aba escondida, com a pessoa digitando num campo ou com uma explicação de boneco aberta (tenta de novo em 8 s); some sozinho em 25 s sem resposta (60 s com as opções abertas); “Agora não” volta no ciclo seguinte; “Não aparecer mais” grava uma marca só na aba (`sessionStorage`). Nunca muda o foco ao aparecer.
 - **Visual**: cartões com cantos de 16 a 22 px e sombra suave, tabelas com cantos arredondados, filtros em lista (Investidor, Mês).
 - Testes: `tests/e2e_aparencia.py` (tema, letra, 320 px com letra 175%, contraste, ajudante com relógio simulado) e `tests/e2e_inicio.py`.
+
+## Linguagem para quem não é do mercado (revisão de 03/12/2026)
+- Na tela, usamos "cota" e "dólar" em vez de "ativo" e "câmbio" para dizer de onde veio a variação do saldo (nomes internos do código e das colunas do CSV exportado continuam `efeito_ativo` e `efeito_cambio`).
+- Concordância automática: `nCotas(n)` ("1 cota", "2 cotas") e verbos no singular/plural nas frases de contagem ("1 de 12 meses deu ganho").
+- Nada de percentual de variação do saldo na tela (REG-RET-1): só reais. O percentual que sobra é o do CUSTO da simulação (custo ÷ valor enviado), que não é retorno.
+- Números sempre no padrão brasileiro (vírgula decimal, ponto de milhar), inclusive nas dicas do cofre.

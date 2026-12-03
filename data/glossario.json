@@ -22,19 +22,19 @@
       "longo": "É o valor das cotas vendidas, já descontada a tarifa. Diminui o saldo, mas não é perda."
     },
     "resultado_ativo": {
-      "titulo": "Resultado do ativo",
+      "titulo": "Resultado da cota",
       "curto": "O quanto a cota subiu ou caiu, em reais.",
       "longo": "Variação do preço da cota em dólar, vezes a quantidade, convertida pelo câmbio de quando você comprou."
     },
     "efeito_cambio": {
-      "titulo": "Efeito do câmbio",
+      "titulo": "Efeito do dólar",
       "curto": "O quanto o dólar subiu ou caiu, em reais.",
       "longo": "Mesmo que a cota não mude, se o dólar cair o seu saldo em reais cai. Este efeito mostra só essa parte."
     },
     "resultado_liquido": {
       "titulo": "Resultado líquido",
       "curto": "O que o mês deu de verdade, depois dos custos.",
-      "longo": "Efeito do ativo mais efeito do câmbio, menos os custos. Não inclui aportes nem resgates."
+      "longo": "O efeito da cota mais o efeito do dólar, menos os custos. Não inclui aportes nem resgates."
     },
     "custos": {
       "titulo": "Custos",

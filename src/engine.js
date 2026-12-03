@@ -444,7 +444,7 @@ export function gerarFrases(m) {
   if (m.ids.resgates.length) {
     f.push({ id: "saida", texto: `Você recebeu ${fmtCentavosBRL(e.saidas)} de resgates (${fmtCentavosBRL(e.resgatesBrutos)} em cotas menos ${fmtCentavosBRL(e.custosSaida)} de tarifa).`, fontes: [...m.ids.resgates] });
   }
-  f.push({ id: "mudou", texto: `O efeito do ativo foi ${fmtCentavosBRL(e.efeitoAtivo, { sinal: true })} e o do câmbio foi ${fmtCentavosBRL(e.efeitoCambio, { sinal: true })}.`, fontes: [...idsPosicao, ...m.ids.aportes, ...m.ids.resgates] });
+  f.push({ id: "mudou", texto: `O efeito da cota foi ${fmtCentavosBRL(e.efeitoAtivo, { sinal: true })} e o do dólar foi ${fmtCentavosBRL(e.efeitoCambio, { sinal: true })}.`, fontes: [...idsPosicao, ...m.ids.aportes, ...m.ids.resgates] });
   if (e.custos) f.push({ id: "custos", texto: `Os custos do mês somaram ${fmtCentavosBRL(e.custos)}.`, fontes: [...new Set(m.ids.custos)] });
   const explic = e.variacaoSaldo !== e.resultadoLiquido
     ? ` O saldo variou ${fmtCentavosBRL(e.variacaoSaldo, { sinal: true })}, mas só ${fmtCentavosBRL(e.resultadoLiquido, { sinal: true })} é resultado: o resto veio de aportes e resgates.`

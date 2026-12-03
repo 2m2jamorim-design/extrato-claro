@@ -120,7 +120,7 @@ function explicarAnalise(ctx, lista, S, visao, total) {
   else partes.push(h("p", {}, `O maior valor foi em ${maior.p.rotulo} (${S.fmt(maior.v)}) e o menor em ${menor.p.rotulo} (${S.fmt(menor.v)}).`));
   if (S === SERIES_P.resultado) {
     const pos = valores.filter((x) => x.v > 0).length, neg = valores.filter((x) => x.v < 0).length;
-    partes.push(h("p", {}, `${pos} de ${valores.length} ${NOME_PL[visao]} deram ganho, ${neg} deram perda${valores.length - pos - neg ? ` e ${valores.length - pos - neg} ficaram sem resultado` : ""}.`));
+    partes.push(h("p", {}, `${pos} de ${valores.length} ${NOME_PL[visao]} ${pos === 1 ? "deu" : "deram"} ganho, ${neg} ${neg === 1 ? "deu" : "deram"} perda${valores.length - pos - neg ? ` e ${valores.length - pos - neg} ${valores.length - pos - neg === 1 ? "ficou" : "ficaram"} sem resultado` : ""}.`));
   }
   if (total) {
     if (S.aditivo) partes.push(h("p", {}, `Somando tudo o que o gráfico mostra (de ${total.ini.split("-").reverse().join("/")} a ${total.fim.split("-").reverse().join("/")}): ${S.fmt(S.v(total))}.`));

@@ -46,7 +46,7 @@
           "linhas_fonte": []
         },
         {
-          "texto": "O efeito do ativo foi + R$ 250,00 e o do câmbio foi + R$ 255,00.",
+          "texto": "O efeito da cota foi + R$ 250,00 e o do dólar foi + R$ 255,00.",
           "linhas_fonte": [
             "M-016",
             "C-2024-12",
@@ -105,7 +105,7 @@
           "linhas_fonte": []
         },
         {
-          "texto": "O efeito do ativo foi + R$ 191,25 e o do câmbio foi − R$ 129,38.",
+          "texto": "O efeito da cota foi + R$ 191,25 e o do dólar foi − R$ 129,38.",
           "linhas_fonte": [
             "M-016",
             "C-2025-01",
@@ -164,7 +164,7 @@
           "linhas_fonte": []
         },
         {
-          "texto": "O efeito do ativo foi − R$ 694,38 e o do câmbio foi + R$ 612,50.",
+          "texto": "O efeito da cota foi − R$ 694,38 e o do dólar foi + R$ 612,50.",
           "linhas_fonte": [
             "M-016",
             "C-2025-02",
@@ -223,7 +223,7 @@
           "linhas_fonte": []
         },
         {
-          "texto": "O efeito do ativo foi − R$ 265,00 e o do câmbio foi − R$ 240,00.",
+          "texto": "O efeito da cota foi − R$ 265,00 e o do dólar foi − R$ 240,00.",
           "linhas_fonte": [
             "M-016",
             "C-2025-03",
@@ -282,7 +282,7 @@
           "linhas_fonte": []
         },
         {
-          "texto": "O efeito do ativo foi + R$ 650,00 e o do câmbio foi − R$ 505,00.",
+          "texto": "O efeito da cota foi + R$ 650,00 e o do dólar foi − R$ 505,00.",
           "linhas_fonte": [
             "M-016",
             "C-2025-04",
@@ -343,7 +343,7 @@
           ]
         },
         {
-          "texto": "O efeito do ativo foi + R$ 500,00 e o do câmbio foi − R$ 525,00.",
+          "texto": "O efeito da cota foi + R$ 500,00 e o do dólar foi − R$ 525,00.",
           "linhas_fonte": [
             "M-016",
             "C-2025-05",
@@ -409,7 +409,7 @@
           "linhas_fonte": []
         },
         {
-          "texto": "O efeito do ativo foi R$ 0,00 e o do câmbio foi R$ 0,00.",
+          "texto": "O efeito da cota foi R$ 0,00 e o do dólar foi R$ 0,00.",
           "linhas_fonte": [
             "M-016",
             "M-017",
@@ -470,7 +470,7 @@
           "linhas_fonte": []
         },
         {
-          "texto": "O efeito do ativo foi + R$ 240,00 e o do câmbio foi + R$ 267,50.",
+          "texto": "O efeito da cota foi + R$ 240,00 e o do dólar foi + R$ 267,50.",
           "linhas_fonte": [
             "M-016",
             "M-017",
@@ -531,7 +531,7 @@
           "linhas_fonte": []
         },
         {
-          "texto": "O efeito do ativo foi − R$ 490,00 e o do câmbio foi + R$ 643,75.",
+          "texto": "O efeito da cota foi − R$ 490,00 e o do dólar foi + R$ 643,75.",
           "linhas_fonte": [
             "M-016",
             "M-017",
@@ -592,7 +592,7 @@
           "linhas_fonte": []
         },
         {
-          "texto": "O efeito do ativo foi + R$ 450,63 e o do câmbio foi − R$ 399,38.",
+          "texto": "O efeito da cota foi + R$ 450,63 e o do dólar foi − R$ 399,38.",
           "linhas_fonte": [
             "M-016",
             "M-017",
@@ -653,7 +653,7 @@
           "linhas_fonte": []
         },
         {
-          "texto": "O efeito do ativo foi + R$ 437,50 e o do câmbio foi − R$ 137,50.",
+          "texto": "O efeito da cota foi + R$ 437,50 e o do dólar foi − R$ 137,50.",
           "linhas_fonte": [
             "M-016",
             "M-017",
@@ -716,7 +716,7 @@
           ]
         },
         {
-          "texto": "O efeito do ativo foi + R$ 247,50 e o do câmbio foi + R$ 420,00.",
+          "texto": "O efeito da cota foi + R$ 247,50 e o do dólar foi + R$ 420,00.",
           "linhas_fonte": [
             "M-016",
             "M-017",
