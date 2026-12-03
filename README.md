@@ -6,7 +6,7 @@ Um extrato de investimento internacional (cotas em dólar, aportes em reais) que
 
 ## Para quem avalia (resumo do edital, item 9.2)
 - **Demo, sem cadastro nem instalação:** https://2m2jamorim-design.github.io/saldo-explicado/
-- **Apresentação (slides, no lugar do vídeo):** https://2m2jamorim-design.github.io/saldo-explicado/apresentacao/ · PDF: https://2m2jamorim-design.github.io/saldo-explicado/apresentacao/Saldo-Explicado-apresentacao.pdf
+- **Vídeo (1:55, sem som, uma pessoa usando o site) e apresentação:** https://2m2jamorim-design.github.io/saldo-explicado/apresentacao/ · PDF: https://2m2jamorim-design.github.io/saldo-explicado/apresentacao/Saldo-Explicado-apresentacao.pdf · MP4: https://2m2jamorim-design.github.io/saldo-explicado/apresentacao/Saldo-Explicado-video-demonstracao.mp4
 - **Como testar em 3 minutos:** (1) *Meu extrato*: escolha o investidor e o mês; leia as cinco respostas e toque num bonequinho “?”. (2) Role até “De onde vem o seu saldo?” e veja um mês negativo explicado. (3) *Simule*: o valor de exemplo (R$ 10.200) dá 197 cotas; troque o dólar para 5,50 e veja 179; abra “Ver como isso aparece no meu extrato”.
 - **O que faz:** Desafio 3 (extrato de 12 meses para 3 investidores fictícios: aporta todo mês, só mantém, resgate parcial) com o simulador do Desafio 2 integrado.
 - **Tecnologias:** HTML, CSS e JavaScript puros (módulos ES), sem dependências em execução, sem servidor; contas em números inteiros; GitHub Pages; testes em Node (`node:test`) e no Chrome (Playwright).

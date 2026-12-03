@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; media-src 'self'; style-src 'self' 'unsafe-inline'; base-uri 'none'; form-action 'none'">
 <meta name="description" content="Apresentação do Saldo Explicado (Hacklab Glina 2026, Desafio 3, time Radar M-GBI). Dados 100% fictícios.">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%230b5c63'/%3E%3Cpath d='M8 22V10h4v12zm6 0V14h4v8zm6 0V8h4v14z' fill='%23fff'/%3E%3C/svg%3E">
 <title>Saldo Explicado: apresentação (Hacklab Glina 2026)</title>
@@ -33,6 +33,15 @@
   th { color: var(--marca); }
   .destaque { background: #eef4f4; border-left: 6px solid var(--marca); padding: 14px 18px; border-radius: 10px; }
   a { color: var(--marca); }
+  .topo-midia { max-width: 1280px; margin: 24px auto 8px; background: var(--papel); border-radius: 18px; box-shadow: 0 6px 24px rgba(0,0,0,.12); padding: 28px 32px; }
+  .topo-midia h1 { font-size: 34px; margin: 0 0 6px; }
+  .topo-midia p { font-size: 18px; margin: 0 0 14px; }
+  .topo-midia video { width: 100%; height: auto; border-radius: 12px; background: #000; display: block; }
+  .acoes-midia { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
+  .acoes-midia a { display: inline-block; padding: 12px 20px; border-radius: 999px; border: 2px solid var(--marca); color: var(--marca); font-weight: 700; font-size: 18px; text-decoration: none; }
+  .acoes-midia a.cheio { background: var(--marca); color: #fff; }
+  .titulo-slides { max-width: 1280px; margin: 28px auto 0; font-size: 22px; color: var(--escura); padding: 0 8px; }
+  @media print { .topo-midia, .titulo-slides { display: none; } }
   @media print {
     @page { size: 1280px 720px; margin: 0; }
     body { background: none; }
@@ -44,6 +53,21 @@
 </style>
 </head>
 <body>
+
+<section class="topo-midia" aria-labelledby="t-midia">
+  <h1 id="t-midia">Saldo Explicado: vídeo e apresentação</h1>
+  <p>Vídeo de 1 minuto e 55 segundos, sem som: uma pessoa usando o site (extratos, bonequinhos, gráficos e simulação de cotas). Dados 100% fictícios.</p>
+  <video controls preload="metadata" playsinline poster="img/video-capa.jpg" aria-label="Vídeo: uma pessoa usando o Saldo Explicado, sem som">
+    <source src="Saldo-Explicado-video-demonstracao.mp4" type="video/mp4">
+    Seu navegador não toca este vídeo. <a href="Saldo-Explicado-video-demonstracao.mp4">Baixe o vídeo (MP4)</a>.
+  </video>
+  <div class="acoes-midia">
+    <a class="cheio" href="Saldo-Explicado-apresentacao.pdf">Abrir a apresentação em PDF</a>
+    <a href="Saldo-Explicado-video-demonstracao.mp4" download>Baixar o vídeo (MP4)</a>
+    <a href="../">Abrir o site</a>
+  </div>
+</section>
+<h2 class="titulo-slides">Apresentação (os mesmos slides do PDF)</h2>
 
 <section class="slide">
   <div>
