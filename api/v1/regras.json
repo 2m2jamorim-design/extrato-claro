@@ -34,8 +34,8 @@
     },
     {
       "id": "TAX-3.1",
-      "titulo": "Custódia semestral",
-      "texto": "Uma taxa de custódia de R$ 25,00 é cobrada em junho e dezembro, registrada como linha do tipo taxa."
+      "titulo": "Taxa semestral de guarda das cotas (custódia)",
+      "texto": "Uma taxa de R$ 25,00 pela guarda das cotas (a custódia) é cobrada em junho e dezembro, registrada como linha do tipo taxa."
     },
     {
       "id": "REG-7.2",

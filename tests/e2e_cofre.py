@@ -53,7 +53,7 @@ with sync_playwright() as p:
     m.screenshot(path="/tmp/shots/extrato_privado.png", full_page=True)
 
     print("3) celular pede autorização")
-    d.goto(B + "#/cofre?extras=1"); d.wait_for_timeout(600); d.click("text=Pedir autorização"); d.fill("#p-nome", "Celular do Marcos"); d.click("text=Gerar pedido"); d.wait_for_selector("#ped-texto")
+    d.goto(B + "#/cofre?extras=1"); d.wait_for_timeout(600); d.click("text=Pedir autorização"); d.fill("#p-nome", "Celular de teste"); d.click("text=Gerar pedido"); d.wait_for_selector("#ped-texto")
     pedido = d.input_value("#ped-texto"); conf_d = d.inner_text(".codigo-grande"); ok(pedido.startswith("EC1."), "pedido gerado; conferência no celular: " + conf_d)
     d.screenshot(path="/tmp/shots/cofre_celular_pedido.png", full_page=True)
 
@@ -86,7 +86,7 @@ with sync_playwright() as p:
     print("7) nada legível guardado e nada enviado")
     for nome, pg in (("master", m), ("celular", d)):
         dump = pg.evaluate(DUMP)
-        ok(len(dump) > 500 and "ZZ-SEGREDO" not in dump and SENHA not in dump and CODIGO_APARELHO not in dump and rec not in dump and "Celular do Marcos" not in dump and "Notebook" not in dump, f"IndexedDB do {nome} sem nenhum dado legível ({len(dump)} bytes cifrados)")
+        ok(len(dump) > 500 and "ZZ-SEGREDO" not in dump and SENHA not in dump and CODIGO_APARELHO not in dump and rec not in dump and "Celular de teste" not in dump and "Notebook" not in dump, f"IndexedDB do {nome} sem nenhum dado legível ({len(dump)} bytes cifrados)")
     ok(all(r[1] == "GET" for r in reqs), "todas as requisições foram GET (nenhum envio de dados)")
     ok(all(r[2].startswith(B) or r[2].startswith("data:") for r in reqs), "todas as requisições foram para o próprio site (" + str(len(reqs)) + " no total)")
 

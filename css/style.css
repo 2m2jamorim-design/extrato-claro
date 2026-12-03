@@ -461,3 +461,13 @@ select { padding-right: 1.6rem; }
   .ajudante-btn { width: min(100%, 5.4rem); min-height: 6rem; }
   .ajudante-btn .boneco { width: 4.3rem; height: 4.8rem; }
 }
+
+/* Celular: o saldo tem de aparecer na primeira tela (Desafio 3: "entender em 30 segundos").
+   Menu em uma linha, Investidor e Mês lado a lado, texto e botões mais compactos. */
+@media (max-width: 30rem) {
+  .topo nav { flex-wrap: nowrap; width: 100%; justify-content: space-between; gap: .15rem; }
+  .topo nav a { flex: 1 1 auto; justify-content: center; text-align: center; padding: 0 .3rem; font-size: .92rem; line-height: 1.1; }
+  .controles.filtros { flex-wrap: nowrap; gap: .5rem; margin: .5rem 0; }
+  .controles.filtros > * { flex: 1 1 0; }
+  .controles.filtros select { padding-left: .5rem; padding-right: .3rem; }
+}

@@ -309,7 +309,7 @@ function blocoCinco(m, ant) {
       cartao("Quanto eu tenho?", "saldo_final", brl(e.saldoFinal), `${nCotas(m.qtdFinal)} × ${fmtUSD(m.precoFim)} = ${fmtUSD(m.qtdFinal * m.precoFim)}, a R$ ${fmtCambio(m.cambioFim)} por dólar (cotação do fim do mês)`, "", { serie: "saldo", delta: vs(e.saldoFinal, a?.saldoFinal, { pct: true }) }),
       cartao("Quanto eu coloquei?", "aporte", brl(e.entradas), m.ids.aportes.length || e.custosEntrada ? `${brl(e.aportes)} em cotas + ${brl(e.custosEntrada)} de custos` : "Nenhum aporte neste mês", "", { serie: "colocou", delta: vs(e.entradas, a?.entradas) }),
       cartao("Quanto eu retirei?", "resgate", brl(e.saidas), m.ids.resgates.length ? `${brl(e.resgatesBrutos)} em cotas − ${brl(e.custosSaida)} de tarifa` : "Nenhum resgate neste mês", "", { serie: "retirou", delta: vs(e.saidas, a?.saidas) }),
-      cartao("O que mudou?", "resultado_liquido", brl(e.resultadoLiquido, { sinal: true }), `Cota ${brl(e.efeitoAtivo, { sinal: true })} · dólar ${brl(e.efeitoCambio, { sinal: true })} · custos − ${brl(e.custos)}`, sinalClasse(e.resultadoLiquido), { serie: "resultado", delta: vs(e.resultadoLiquido, a?.resultadoLiquido) }),
+      cartao("O que mudou?", "resultado_liquido", brl(e.resultadoLiquido, { sinal: true }), `${e.resultadoLiquido > 0 ? "O mês foi positivo" : e.resultadoLiquido < 0 ? "O mês foi negativo" : "O mês ficou no zero a zero"}, sem contar o que você colocou ou retirou. Cota ${brl(e.efeitoAtivo, { sinal: true })} · dólar ${brl(e.efeitoCambio, { sinal: true })} · custos − ${brl(e.custos)}`, sinalClasse(e.resultadoLiquido), { serie: "resultado", delta: vs(e.resultadoLiquido, a?.resultadoLiquido) }),
       cartao("Quanto isso custou?", "custos", brl(e.custos), e.custos ? "Tarifas e taxas do mês" : "Sem custos neste mês", "", { serie: "custos", delta: vs(e.custos, a?.custos) })));
 }
 
@@ -320,7 +320,7 @@ function blocoReconciliacao(m) {
     h("h2", { id: "h-rec" }, "A conta fecha?"),
     h("p", { class: "suave" }, "Antes de qualquer gráfico, conferimos que o saldo inicial, o que entrou, o que saiu e o resultado levam exatamente ao saldo final."),
     h("table", { class: "recon" },
-      h("caption", {}, `Reconciliação de ${nomeMes(m.mes)} (em reais)`),
+      h("caption", {}, `A conta de ${nomeMes(m.mes)} (em reais)`),
       h("tbody", {},
         linha("Saldo no início do mês", brl(e.saldoInicial), "saldo_inicial"),
         linha("+ O que você colocou", brl(e.entradas), "aporte"),
@@ -479,7 +479,7 @@ function blocoPeriodo(meses) {
       item("Você retirou", brl(e.saidas), e.saidas ? "Somando os meses com resgate" : "Nenhum resgate no período"),
       item("Resultado do período", brl(resultado, { sinal: true }), `Cota ${brl(e.ativo, { sinal: true })} · dólar ${brl(e.cambio, { sinal: true })} · custos − ${brl(e.custos)}`, sinalClasse(resultado)),
       item("Custos do período", brl(e.custos), custoPor100 === null ? "Sem aportes no período" : `Cerca de ${brl(custoPor100)} para cada R$ 100,00 colocados`),
-      item("Saldo no fim", brl(e.saldoFinal), `Variou ${brl(variacao, { sinal: true })} desde ${brl(e.saldoInicial)}. Inclui o que você colocou: não é rentabilidade.`)));
+      item("Saldo no fim", brl(e.saldoFinal), `Variou ${brl(variacao, { sinal: true })} desde ${brl(e.saldoInicial)}. Inclui o que você colocou: não é ganho.`)));
 }
 
 function blocoComposicao(meses) {
@@ -617,8 +617,8 @@ function paginaSimule() {
     "Uma fatia pequena do fundo, com preço em dólar. Você só compra cotas inteiras. ",
     valorDaCota);
   const avancados = h("div", { class: "grade-campos" },
-    h("div", { class: "campo" }, h("label", { for: "c-desc" }, "Taxa de entrada (%)"), campos.desc),
-    h("div", { class: "campo" }, h("label", { for: "c-margem" }, "Margem do câmbio (%)"), campos.margem),
+    h("div", { class: "campo" }, h("label", { for: "c-desc" }, "Taxa de entrada (%, como o IOF)"), campos.desc),
+    h("div", { class: "campo" }, h("label", { for: "c-margem" }, "Margem do câmbio (%, o spread)"), campos.margem),
     h("div", { class: "campo" }, h("label", { for: "c-tarifa" }, "Tarifa fixa (US$)"), campos.tarifa),
     h("div", { class: "campo" }, h("label", { for: "c-cota" }, "Preço da cota (US$)"), campos.cota));
   const fieldset = h("fieldset", { class: "segmentos" }, h("legend", {}, "Nível"),
@@ -652,7 +652,7 @@ function paginaSimule() {
     });
     const r = problemas.length ? { ok: false, erro: problemas.slice(0, 2).join(" ") } : simular(v);
     if (!r.ok) { saida.replaceChildren(h("div", { class: "caixa-erro", role: "alert" }, r.erro)); return; }
-    saida.replaceChildren(resultadoSimulacao(r));
+    saida.replaceChildren(resultadoSimulacao(r, v));
   };
   fieldset.addEventListener("change", calcular);
   for (const c of Object.values(campos)) c.addEventListener("input", calcular);
@@ -668,7 +668,30 @@ function paginaSimule() {
     avancados, h("div", { class: "acoes" }, botaoB), saida);
 }
 
-function resultadoSimulacao(r) {
+/** Dois cenários de câmbio lado a lado (Desafio 2: comparar pelo menos dois cenários). O B é o dólar a R$ 5,50 (ou R$ 5,00 se o A já for 5,50). */
+function comparacaoCenarios(v, rA) {
+  const cambioB = v.cambioRef === 550 ? 500 : 550;
+  const rB = simular({ ...v, cambioRef: cambioB });
+  if (!rB.ok) return h("p", { class: "pequeno suave" }, `Com o câmbio a R$ ${fmtCambio(cambioB)} não dá para comparar: ${rB.erro}`);
+  const dif = rB.cotas - rA.cotas;
+  const frase = dif === 0 ? "Nos dois cenários você leva o mesmo número de cotas."
+    : `Com o dólar a R$ ${fmtCambio(cambioB)} em vez de R$ ${fmtCambio(v.cambioRef)}, você leva ${nCotas(Math.abs(dif))} ${dif < 0 ? "a menos" : "a mais"}: o dólar mais ${dif < 0 ? "caro" : "barato"} compra menos cotas com o mesmo dinheiro.`;
+  const linha = (rot, a, b) => h("tr", {}, h("th", { scope: "row" }, rot), h("td", {}, a), h("td", {}, b));
+  return h("section", { "aria-labelledby": "h-cenarios" },
+    h("h2", { id: "h-cenarios" }, "Dois cenários lado a lado"),
+    h("p", { class: "pequeno suave" }, "Mesmo valor enviado, só muda o dólar. Assim dá para ver quanto o câmbio pesa."),
+    h("div", { class: "rolagem" }, h("table", { class: "passos" },
+      h("caption", {}, `Comparação para ${brl(rA.entrada.valorBRL)} enviados`),
+      h("thead", {}, h("tr", {}, h("th", { scope: "col" }, "Item"), h("th", { scope: "col" }, `Cenário A: dólar a R$ ${fmtCambio(v.cambioRef)}`), h("th", { scope: "col" }, `Cenário B: dólar a R$ ${fmtCambio(cambioB)}`))),
+      h("tbody", {},
+        linha("Câmbio aplicado (com margem)", `R$ ${fmtCambio(rA.cambioAplicado)}`, `R$ ${fmtCambio(rB.cambioAplicado)}`),
+        linha("Cotas que você leva", nCotas(rA.cotas), nCotas(rB.cotas)),
+        linha("Custos (taxa de entrada e tarifa)", brl(rA.custoEfetivoBRL), brl(rB.custoEfetivoBRL)),
+        linha("Sobra (não vira cota)", brl(rA.sobraBRL), brl(rB.sobraBRL))))),
+    h("p", {}, frase));
+}
+
+function resultadoSimulacao(r, v) {
   const brl_ = (c) => brl(c);
   const linhaP = (rot, v, classe = "") => h("tr", { class: classe }, h("th", { scope: "row" }, rot), h("td", {}, v));
   const partes = [
@@ -681,11 +704,11 @@ function resultadoSimulacao(r) {
       h("caption", {}, "Para onde foi cada real enviado"),
       h("tbody", {},
         linhaP(`${nCotas(r.cotas)}`, brl_(r.valorCotasBRL)),
-        linhaP("Taxa de entrada", brl_(r.taxaEntrada)),
+        linhaP("Taxa de entrada (como o IOF)", brl_(r.taxaEntrada)),
         linhaP(`Tarifa fixa (${fmtUSD(r.entrada.tarifaUsd)} no câmbio aplicado)`, brl_(r.tarifaBRL)),
         h("tr", {}, h("th", { scope: "row" }, termoComAjuda("Sobra", "sobra"), ` (${fmtUSD(r.sobraUsd)}): não vira cota`), h("td", {}, brl_(r.sobraBRL))),
         linhaP("Total enviado", brl_(r.entrada.valorBRL), "total")))),
-    h("p", { class: "pequeno suave" }, `A margem do câmbio já está dentro dos valores acima: o câmbio aplicado foi R$ ${fmtCambio(r.cambioAplicado)} e não R$ ${fmtCambio(r.entrada.cambioRef)}, o que custou cerca de ${brl_(r.margemBRL)} na conversão.`),
+    h("p", { class: "pequeno suave" }, `A margem do câmbio (o spread) já está dentro dos valores acima: o câmbio aplicado foi R$ ${fmtCambio(r.cambioAplicado)} e não R$ ${fmtCambio(r.entrada.cambioRef)}, o que custou cerca de ${brl_(r.margemBRL)} na conversão.`),
   ];
   if (estado.nivel !== "facil") {
     partes.push(h("div", { class: "rolagem" }, h("table", { class: "passos" },
@@ -696,6 +719,7 @@ function resultadoSimulacao(r) {
     partes.push(h("details", {}, h("summary", {}, "Mostre a conta"), h("ol", {}, r.passos.map((p) => h("li", {}, `${p.titulo}: ${p.conta} = ${p.resultado}`)))));
   }
   partes.push(h("p", { class: "pequeno suave" }, "Simulação com regras fictícias da demonstração (veja a lista em Confiança). Não é uma oferta nem recomendação."));
+  if (v) partes.push(comparacaoCenarios(v, r));
   partes.push(verNoExtrato(r));
   return h("div", {}, partes);
 }
@@ -731,6 +755,14 @@ function blocoPonteRecibo(r) {
 function verNoExtrato(r) {
   const area = h("div", {});
   const botao = h("button", { type: "button", class: "botao" }, "Ver como isso aparece no meu extrato");
+  let empurrou = false;
+  // O botão Voltar do navegador (e do celular) fecha o extrato simulado e volta ao Simule, em vez de sair do site.
+  const aoVoltar = () => {
+    if (!area.isConnected) { window.removeEventListener("popstate", aoVoltar); return; }
+    if (history.state?.simExt) return;
+    area.replaceChildren(); empurrou = false; window.removeEventListener("popstate", aoVoltar);
+    botao.focus();
+  };
   botao.addEventListener("click", () => {
     const linhas = reciboParaLinhas(r);
     const ext = calcularExtrato(linhas, D.cotacoes);
@@ -744,6 +776,7 @@ function verNoExtrato(r) {
       blocoCinco(m), blocoReconciliacao(m), blocoPonteRecibo(r));
     area.querySelector("h2").setAttribute("tabindex", "-1");
     area.querySelector("h2").focus();
+    if (!empurrou) { try { history.pushState({ simExt: true }, "", location.href); empurrou = true; window.addEventListener("popstate", aoVoltar); } catch { /* sem histórico: segue sem o Voltar */ } }
   });
   return h("div", {}, h("div", { class: "acoes" }, botao), area);
 }
@@ -786,7 +819,7 @@ function paginaConfianca() {
     h("ul", { class: "razoes" },
       razao("Não pede nada de você.", "Não tem cadastro, CPF, e-mail nem senha. O site não usa cookies e não rastreia quem entra."),
       razao("Calcula tudo no seu aparelho.", "As contas acontecem no seu navegador. Nenhum dado seu é enviado a lugar nenhum."),
-      razao("Tudo é aberto para conferir.", "O código pode ser lido por qualquer pessoa e os dados estão em arquivo aberto. ", h("a", { href: "https://github.com/2m2jamorim-design/saldo-explicado", rel: "noopener" }, "Ver o código"), " · ", h("a", { href: "api/index.json" }, "Ver os dados")),
+            razao("Dá para conferir.", "Os dados do exemplo ficam em arquivos simples e o programa foi escrito para ser lido por quem quiser conferir as contas. Para quem avalia ou desenvolve, o caminho está no README do projeto."),
       razao("Dados 100% inventados.", "Os três investidores são fictícios. Aqui ninguém vende produto, recomenda investimento ou promete retorno.")),
     h("p", { class: "aviso" }, "Nenhum sistema é 100% seguro. Esta é uma demonstração e não mexe com dinheiro de verdade. Um produto real precisaria de login, controles no servidor e revisão jurídica."),
     h("details", {},

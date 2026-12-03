@@ -39,7 +39,7 @@
     "custos": {
       "titulo": "Custos",
       "curto": "Tudo que você pagou em taxas e tarifas.",
-      "longo": "Tarifas fixas dos aportes e resgates e taxas avulsas, como a custódia."
+      "longo": "Tarifas fixas dos aportes e resgates e taxas avulsas, como a taxa semestral de guarda das cotas."
     },
     "cota": {
       "titulo": "Cota",
@@ -74,12 +74,12 @@
     "taxa_entrada": {
       "titulo": "Taxa de entrada",
       "curto": "1% sobre o valor enviado.",
-      "longo": "Descontada antes da conversão para dólar (regra TAX-1.1)."
+      "longo": "Um percentual descontado do valor antes de virar dólar. Funciona como o IOF que você vê em compras de dólar (aqui, com número inventado). Regra TAX-1.1."
     },
     "vet": {
       "titulo": "Custo total (VET)",
       "curto": "Quanto custou, no total, para entrar.",
-      "longo": "Soma do que a operação cobra: taxa de entrada, tarifa e a margem do câmbio (que já vem embutida no câmbio aplicado). A sobra que não completa uma cota não é custo: é dinheiro seu que fica fora das cotas."
+      "longo": "Soma do que a operação cobra: taxa de entrada (como o IOF), tarifa e a margem do câmbio, também chamada de spread (já embutida no câmbio aplicado). A sobra que não completa uma cota não é custo: é dinheiro seu que fica fora das cotas."
     },
     "kyc": {
       "titulo": "KYC",

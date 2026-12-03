@@ -13,7 +13,7 @@ with sync_playwright() as p:
     pg.goto(B + "#/extrato?perfil=ana&mes=2025-12"); pg.wait_for_selector("#col-2025-04")
     pg.click("#col-2025-04"); pg.wait_for_timeout(200)
     ok("abril de 2025" in pg.inner_text("#h-cinco").lower() and "mes=2025-04" in pg.url, "clicar numa coluna do gráfico troca o mês em toda a página e na URL")
-    ok("conciliação de abril de 2025" in pg.inner_text("main").lower().replace("reconciliação","conciliação"), "a conciliação também mudou para abril")
+    ok("a conta de abril de 2025" in pg.inner_text("main").lower(), "a tabela da conta também mudou para abril")
     # teclado
     pg.focus("#col-2025-06"); pg.keyboard.press("Enter"); pg.wait_for_timeout(200)
     ok("junho de 2025" in pg.inner_text("#h-cinco").lower() and pg.evaluate("document.activeElement.id") == "col-2025-06", "teclado: Enter numa coluna seleciona o mês e o foco continua nela")

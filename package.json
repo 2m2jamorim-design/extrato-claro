@@ -15,7 +15,8 @@
     "inicio": "python3 tests/e2e_inicio.py",
     "analise": "python3 tests/e2e_analise.py",
     "aparencia": "python3 tests/e2e_aparencia.py",
-    "estresse": "python3 tests/e2e_estresse.py"
+    "estresse": "python3 tests/e2e_estresse.py",
+    "pessoas30": "python3 tests/e2e_30pessoas.py"
   },
   "engines": {
     "node": ">=20"

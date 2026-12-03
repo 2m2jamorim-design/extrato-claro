@@ -142,7 +142,7 @@ function contaDoPeriodo(p) {
     h("h3", { id: "h-conta-per", tabindex: "-1" }, `A conta de ${p.rotulo}${/\d{4}/.test(p.rotulo) ? "" : ` de ${ano}`}`),
     p.semMovimentos ? h("p", { class: "pequeno suave" }, "Neste período você não colocou nem retirou nada: só o mercado mexeu.") : null,
     h("table", { class: "recon" },
-      h("caption", {}, `Reconciliação de ${p.rotulo} (em reais)`),
+      h("caption", {}, `A conta de ${p.rotulo} (em reais)`),
       h("tbody", {},
         linha("Saldo no início", brl(e.saldoInicial)),
         linha("+ O que você colocou", brl(e.entradas)),
