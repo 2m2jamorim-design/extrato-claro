@@ -8,6 +8,8 @@
 // Convenções (ordem da decomposição, momento dos movimentos, custos): docs/CONVENCOES.md
 
 export const U = 10000;
+/** "1 cota" / "2 cotas": o texto concorda com o número. */
+export const nCotas = (n) => `${n} ${n === 1 ? "cota" : "cotas"}`;
 const TIPOS = new Set(["abertura", "aporte", "resgate", "taxa"]);
 const MOEDAS = new Set(["USD", "BRL"]);
 export const COLUNAS_MOVIMENTOS = ["id", "perfil", "data", "tipo", "quantidade", "preco_unitario", "moeda", "cambio_aplicado", "tarifa"];
@@ -339,13 +341,13 @@ export function calcularExtrato(linhasPerfil, cotacoes, { carenciaDias = 30 } = 
       if (l.tipo === "aporte") {
         const v = l.quantidade * l.preco * l.cambio;
         aportes += v; ids.aportes.push(l.id);
-        passos.aportes.push({ id: l.id, texto: `${l.quantidade} cotas × ${fmtUSD(l.preco)} × câmbio ${fmtCambio(l.cambio)}`, valor: v });
+        passos.aportes.push({ id: l.id, texto: `${nCotas(l.quantidade)} × ${fmtUSD(l.preco)} × câmbio ${fmtCambio(l.cambio)}`, valor: v });
         if (valorTarifa) { custosEntrada += valorTarifa; ids.custos.push(l.id); passos.custos.push({ id: l.id, texto: `tarifa fixa ${fmtUSD(l.tarifa)} × câmbio ${fmtCambio(l.cambio)}`, valor: valorTarifa }); }
         lotes.push({ qtd: l.quantidade, preco: l.preco, cambio: l.cambio, data: l.data, id: l.id });
       } else if (l.tipo === "resgate") {
         const v = l.quantidade * l.preco * l.cambio;
         resgatesBrutos += v; ids.resgates.push(l.id);
-        passos.resgates.push({ id: l.id, texto: `${l.quantidade} cotas × ${fmtUSD(l.preco)} × câmbio ${fmtCambio(l.cambio)}`, valor: v });
+        passos.resgates.push({ id: l.id, texto: `${nCotas(l.quantidade)} × ${fmtUSD(l.preco)} × câmbio ${fmtCambio(l.cambio)}`, valor: v });
         if (valorTarifa) { custosSaida += valorTarifa; ids.custos.push(l.id); passos.custos.push({ id: l.id, texto: `tarifa fixa ${fmtUSD(l.tarifa)} × câmbio ${fmtCambio(l.cambio)} (descontada do valor recebido)`, valor: valorTarifa }); }
         let falta = l.quantidade;
         for (const lote of lotes) {
@@ -358,8 +360,8 @@ export function calcularExtrato(linhasPerfil, cotacoes, { carenciaDias = 30 } = 
           const dA = usa * (l.preco - lote.preco) * lote.cambio;
           const dC = usa * l.preco * (l.cambio - lote.cambio);
           efAtivo += dA; efCambio += dC;
-          passos.ativo.push({ id: l.id, texto: `${usa} cotas vendidas: (${fmtUSD(l.preco)} − ${fmtUSD(lote.preco)}) × câmbio base ${fmtCambio(lote.cambio)}`, valor: dA });
-          passos.cambio.push({ id: l.id, texto: `${usa} cotas vendidas: ${fmtUSD(l.preco)} × (${fmtCambio(l.cambio)} − ${fmtCambio(lote.cambio)})`, valor: dC });
+          passos.ativo.push({ id: l.id, texto: `${nCotas(usa)} vendida${usa === 1 ? "" : "s"}: (${fmtUSD(l.preco)} − ${fmtUSD(lote.preco)}) × câmbio base ${fmtCambio(lote.cambio)}`, valor: dA });
+          passos.cambio.push({ id: l.id, texto: `${nCotas(usa)} vendida${usa === 1 ? "" : "s"}: ${fmtUSD(l.preco)} × (${fmtCambio(l.cambio)} − ${fmtCambio(lote.cambio)})`, valor: dC });
           lote.qtd -= usa; falta -= usa;
         }
         if (falta) return { ok: false, erro: `O resgate ${l.id} pede mais cotas do que existem na posição.` };
@@ -378,12 +380,12 @@ export function calcularExtrato(linhasPerfil, cotacoes, { carenciaDias = 30 } = 
       const dC = lote.qtd * atu.preco * (atu.cambio - lote.cambio);
       efAtivo += dA; efCambio += dC;
       if (lote.herdado) { hQtd += lote.qtd; hA += dA; hC += dC; hId = hId || lote.id; hLotes++; continue; }
-      passos.ativo.push({ id: lote.id, texto: `${lote.qtd} cotas (compra ${lote.id}): (${fmtUSD(atu.preco)} − ${fmtUSD(lote.preco)}) × câmbio base ${fmtCambio(lote.cambio)}`, valor: dA });
-      passos.cambio.push({ id: lote.id, texto: `${lote.qtd} cotas (compra ${lote.id}): ${fmtUSD(atu.preco)} × (${fmtCambio(atu.cambio)} − ${fmtCambio(lote.cambio)})`, valor: dC });
+      passos.ativo.push({ id: lote.id, texto: `${nCotas(lote.qtd)} (compra ${lote.id}): (${fmtUSD(atu.preco)} − ${fmtUSD(lote.preco)}) × câmbio base ${fmtCambio(lote.cambio)}`, valor: dA });
+      passos.cambio.push({ id: lote.id, texto: `${nCotas(lote.qtd)} (compra ${lote.id}): ${fmtUSD(atu.preco)} × (${fmtCambio(atu.cambio)} − ${fmtCambio(lote.cambio)})`, valor: dC });
     }
     if (hQtd) {
-      passos.ativo.unshift({ id: hId, texto: `${hQtd} cotas (posição do início do mês): (${fmtUSD(atu.preco)} − ${fmtUSD(ant.preco)}) × câmbio base ${fmtCambio(ant.cambio)}`, valor: hA });
-      passos.cambio.unshift({ id: hId, texto: `${hQtd} cotas (posição do início do mês): ${fmtUSD(atu.preco)} × (${fmtCambio(atu.cambio)} − ${fmtCambio(ant.cambio)})`, valor: hC });
+      passos.ativo.unshift({ id: hId, texto: `${nCotas(hQtd)} (posição do início do mês): (${fmtUSD(atu.preco)} − ${fmtUSD(ant.preco)}) × câmbio base ${fmtCambio(ant.cambio)}`, valor: hA });
+      passos.cambio.unshift({ id: hId, texto: `${nCotas(hQtd)} (posição do início do mês): ${fmtUSD(atu.preco)} × (${fmtCambio(atu.cambio)} − ${fmtCambio(ant.cambio)})`, valor: hC });
     }
     const qtdFinal = lotes.reduce((s, l) => s + l.qtd, 0);
     const saldoInicial = qtd * ant.preco * ant.cambio;
@@ -431,7 +433,7 @@ export function gerarFrases(m) {
   const e = m.exibicao;
   const f = [];
   const idsPosicao = [...(m.idAbertura ? [m.idAbertura] : []), ...m.idsAnteriores, ...m.idsCotacao];
-  f.push({ id: "saldo", texto: `No fim de ${nomeMes(m.mes)} você tem ${fmtCentavosBRL(e.saldoFinal)} (${m.qtdFinal} cotas).`, fontes: [...new Set([...(m.idAbertura ? [m.idAbertura] : []), ...m.idsAnterioresQtd, ...m.ids.aportes, ...m.ids.resgates, m.idsCotacao[1]])] });
+  f.push({ id: "saldo", texto: `No fim de ${nomeMes(m.mes)} você tem ${fmtCentavosBRL(e.saldoFinal)} (${nCotas(m.qtdFinal)}).`, fontes: [...new Set([...(m.idAbertura ? [m.idAbertura] : []), ...m.idsAnterioresQtd, ...m.ids.aportes, ...m.ids.resgates, m.idsCotacao[1]])] });
   if (m.semMovimentos) {
     f.push({ id: "entrada", texto: "Neste mês você não aportou nem resgatou: nenhuma linha em movimentos.csv.", fontes: [] , semLinhas: true });
   }
@@ -557,7 +559,7 @@ export function simular({ valorBRL, cambioRef, descontoBp = 100, margemBp = 200,
     { n: 4, titulo: "Câmbio aplicado (com margem)", conta: `${fmtCambio(cambioRef)} × ${(10000 + margemBp) / 10000}`.replace(".", ","), resultado: fmtCambio(cambioAplicado), regra: "CAM-1" },
     { n: 5, titulo: "Conversão para dólar", conta: `${fmtCentavosBRL(liquido)} ÷ ${fmtCambio(cambioAplicado)}`, resultado: fmtUSD(usd), regra: "CAM-2" },
     { n: 6, titulo: "Tarifa fixa", conta: `${fmtUSD(usd)} − ${fmtUSD(tarifaUsd)}`, resultado: fmtUSD(usdInvestivel), regra: "TAX-2.1" },
-    { n: 7, titulo: "Cotas compradas", conta: `${fmtUSD(usdInvestivel)} ÷ ${fmtUSD(precoCota)} (só cotas inteiras)`, resultado: `${cotas} cotas`, regra: "SIM-2" },
+    { n: 7, titulo: "Cotas compradas", conta: `${fmtUSD(usdInvestivel)} ÷ ${fmtUSD(precoCota)} (só cotas inteiras)`, resultado: `${nCotas(cotas)}`, regra: "SIM-2" },
     { n: 8, titulo: "Sobra (não vira cota, não é custo)", conta: `${fmtUSD(usdInvestivel)} − ${cotas} × ${fmtUSD(precoCota)}`, resultado: `${fmtUSD(sobraUsd)} (${fmtCentavosBRL(sobraBRL)})`, regra: "SIM-2" },
   ];
   return { ok: true, entrada: { valorBRL, cambioRef, descontoBp, margemBp, tarifaUsd, precoCota }, taxaEntrada, liquido, cambioAplicado, usd, usdInvestivel, cotas, sobraUsd, passos,

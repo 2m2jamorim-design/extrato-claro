@@ -3,7 +3,7 @@
 import {
   lerCotacoes, lerMovimentos, validarLivro, calcularExtrato, gerarFrases, verificarRastro, idsConhecidosDe,
   simular, reciboParaLinhas, reciboReconciliacao, composicaoSaldo, frasesComposicao, PARAMETROS_PADRAO, decimalParaInteiro,
-  fmtCentavosBRL, fmtUSD, fmtCambio, nomeMes, exportarCSV, COLUNAS_MOVIMENTOS, variacaoDecimos, fmtDecimosPct, avaliarSimulacao, REGUA,
+  fmtCentavosBRL, fmtUSD, fmtCambio, nomeMes, exportarCSV, COLUNAS_MOVIMENTOS, variacaoDecimos, fmtDecimosPct, nCotas, avaliarSimulacao, REGUA,
 } from "./engine.js";
 
 import { h } from "./dom.js";
@@ -306,7 +306,7 @@ function blocoCinco(m, ant) {
     h("h2", { id: "h-cinco" }, `${nomeMes(m.mes)[0].toUpperCase() + nomeMes(m.mes).slice(1)} em cinco respostas`),
     h("p", { class: "pequeno suave" }, "Toque em “Ver no gráfico” para acompanhar qualquer um destes números mês a mês."),
     h("div", { class: "cartoes cinco" },
-      cartao("Quanto eu tenho?", "saldo_final", brl(e.saldoFinal), `${m.qtdFinal} cotas × ${fmtUSD(m.precoFim)} = ${fmtUSD(m.qtdFinal * m.precoFim)}, a R$ ${fmtCambio(m.cambioFim)} por dólar (cotação do fim do mês)`, "", { serie: "saldo", delta: vs(e.saldoFinal, a?.saldoFinal, { pct: true }) }),
+      cartao("Quanto eu tenho?", "saldo_final", brl(e.saldoFinal), `${nCotas(m.qtdFinal)} × ${fmtUSD(m.precoFim)} = ${fmtUSD(m.qtdFinal * m.precoFim)}, a R$ ${fmtCambio(m.cambioFim)} por dólar (cotação do fim do mês)`, "", { serie: "saldo", delta: vs(e.saldoFinal, a?.saldoFinal, { pct: true }) }),
       cartao("Quanto eu coloquei?", "aporte", brl(e.entradas), m.ids.aportes.length || e.custosEntrada ? `${brl(e.aportes)} em cotas + ${brl(e.custosEntrada)} de custos` : "Nenhum aporte neste mês", "", { serie: "colocou", delta: vs(e.entradas, a?.entradas) }),
       cartao("Quanto eu retirei?", "resgate", brl(e.saidas), m.ids.resgates.length ? `${brl(e.resgatesBrutos)} em cotas − ${brl(e.custosSaida)} de tarifa` : "Nenhum resgate neste mês", "", { serie: "retirou", delta: vs(e.saidas, a?.saidas) }),
       cartao("O que mudou?", "resultado_liquido", brl(e.resultadoLiquido, { sinal: true }), `Ativo ${brl(e.efeitoAtivo, { sinal: true })} · câmbio ${brl(e.efeitoCambio, { sinal: true })} · custos − ${brl(e.custos)}`, sinalClasse(e.resultadoLiquido), { serie: "resultado", delta: vs(e.resultadoLiquido, a?.resultadoLiquido) }),
@@ -672,7 +672,7 @@ function resultadoSimulacao(r) {
   const brl_ = (c) => brl(c);
   const linhaP = (rot, v, classe = "") => h("tr", { class: classe }, h("th", { scope: "row" }, rot), h("td", {}, v));
   const partes = [
-    h("p", { class: "resultado-grande", role: "status" }, `Você leva ${r.cotas} cotas.`),
+    h("p", { class: "resultado-grande", role: "status" }, `Você leva ${nCotas(r.cotas)}.`),
     linhaDoBoneco({ tipo: "dinheiro", rotulo: "Boneco do dinheiro: toque para saber se esta simulação está boa", convite: "Toque em mim: eu digo se esta simulação está boa e explico por quê.", conteudo: () => falaDoDinheiro(r), humor: () => ({ bom: "feliz", medio: "medio", alto: "triste" })[avaliarSimulacao(r).nivel] }),
     h("p", {}, r.sobraBRL > 0
       ? `De ${brl_(r.entrada.valorBRL)} enviados, ${brl_(r.valorCotasBRL)} viram cotas, ${brl_(r.custoEfetivoBRL)} são custos (taxa de entrada e tarifa) e ${brl_(r.sobraBRL)} ficam de sobra: não viram cota, mas também não são custo.`
@@ -680,7 +680,7 @@ function resultadoSimulacao(r) {
     h("div", { class: "rolagem" }, h("table", { class: "passos" },
       h("caption", {}, "Para onde foi cada real enviado"),
       h("tbody", {},
-        linhaP(`${r.cotas} cotas`, brl_(r.valorCotasBRL)),
+        linhaP(`${nCotas(r.cotas)}`, brl_(r.valorCotasBRL)),
         linhaP("Taxa de entrada", brl_(r.taxaEntrada)),
         linhaP(`Tarifa fixa (${fmtUSD(r.entrada.tarifaUsd)} no câmbio aplicado)`, brl_(r.tarifaBRL)),
         h("tr", {}, h("th", { scope: "row" }, termoComAjuda("Sobra", "sobra"), ` (${fmtUSD(r.sobraUsd)}): não vira cota`), h("td", {}, brl_(r.sobraBRL))),
@@ -712,7 +712,7 @@ function falaDoDinheiro(r) {
     : `Sobram ${brl(r.sobraBRL)} (${pct(a.sobraDecimos)}), que não completam uma cota. É pouco.`));
   if (a.nivel !== "bom") {
     partes.push(h("p", {}, "A tarifa fixa é a mesma para qualquer valor, por isso pesa mais quando o valor enviado é pequeno."));
-    if (a.comDobro) partes.push(h("p", {}, `Com o dobro (${brl(a.comDobro.valorBRL)}), o custo cairia para ${pct(a.comDobro.custoDecimos)} e você levaria ${a.comDobro.cotas} cotas.`));
+    if (a.comDobro) partes.push(h("p", {}, `Com o dobro (${brl(a.comDobro.valorBRL)}), o custo cairia para ${pct(a.comDobro.custoDecimos)} e você levaria ${nCotas(a.comDobro.cotas)}.`));
   }
   partes.push(h("p", { class: "pequeno suave" }, `Minha régua nesta demonstração: custo até ${pct(REGUA.custoBomAte)} é baixo, até ${pct(REGUA.custoMedioAte)} é médio e acima disso é alto; sobra acima de ${pct(REGUA.sobraGrandeAcima)} também pede atenção. Eu avalio só o custo e o aproveitamento do dinheiro desta simulação. Não sei se o investimento vai render, e isto não é recomendação.`));
   return partes;

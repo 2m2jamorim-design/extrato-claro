@@ -3,7 +3,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import {
   lerMovimentos, lerCotacoes, lerCSV, calcularExtrato, validarLivro, gerarFrases, verificarRastro, idsConhecidosDe,
-  simular, PARAMETROS_PADRAO, reciboParaLinhas, composicaoSaldo, frasesComposicao, fmtBRL, fmtCentavosBRL, decimalParaInteiro, arredondarCentavos,
+  simular, PARAMETROS_PADRAO, reciboParaLinhas, composicaoSaldo, frasesComposicao, fmtBRL, fmtCentavosBRL, decimalParaInteiro, arredondarCentavos, nCotas,
 } from "../src/engine.js";
 
 const ler = (p) => readFileSync(new URL("../" + p, import.meta.url), "utf8");
@@ -263,4 +263,15 @@ test("avaliarSimulacao: régua só de custo e sobra, e o dobro melhora o custo",
   assert.equal(pequeno.nivel, "alto"); assert.equal(pequeno.custoDecimos, 180); assert.ok(pequeno.sobraGrande);
   assert.ok(pequeno.comDobro.custoDecimos < pequeno.custoDecimos, "com o dobro o custo percentual cai (tarifa fixa)");
   assert.equal(avaliarSimulacao({ ok: false }), null);
+});
+
+test("texto concorda com o número: 1 cota, 2 cotas (achado das 30 simulações)", () => {
+  assert.equal(nCotas(1), "1 cota");
+  assert.equal(nCotas(2), "2 cotas");
+  assert.equal(nCotas(0), "0 cotas");
+  const uma = simular({ valorBRL: 300000, cambioRef: 500, precoCota: 50000 });
+  assert.equal(uma.cotas, 1);
+  assert.equal(uma.passos[6].resultado, "1 cota");
+  const varias = simular({ valorBRL: 1020000, cambioRef: 500 });
+  assert.equal(varias.passos[6].resultado, "197 cotas");
 });

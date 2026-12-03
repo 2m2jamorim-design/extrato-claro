@@ -2,7 +2,7 @@
 // Toda conta vem de periodos.js (que fecha ao u e é conferido contra um gabarito independente). Aqui só se escolhe, se mostra e se explica.
 // Regras: texto sempre por textContent (h()), sem estilo inline (CSP), nada de recomendação e nada de % de retorno: só reais.
 import { h } from "./dom.js";
-import { fmtCentavosBRL, fmtUSD, fmtCambio, nomeMes } from "./engine.js";
+import { fmtCentavosBRL, fmtUSD, fmtCambio, nomeMes, nCotas } from "./engine.js";
 import { VISOES, janelaDaVisao, calcularPeriodos, analisarIntervalo, compararPeriodos } from "./periodos.js";
 import { linhaDoBoneco } from "./bonecos.js";
 
@@ -152,7 +152,7 @@ function contaDoPeriodo(p) {
         e.ajuste !== 0 ? linha("± Ajuste de arredondamento", brl(e.ajuste, { sinal: true })) : null,
         linha("= Saldo no fim", brl(e.saldoFinal), "total"))),
     h("p", { class: "selo-ok", role: "status" }, "✓ A conta fecha", e.ajuste !== 0 ? ` (com ${brl(Math.abs(e.ajuste))} de ajuste de arredondamento, mostrado acima)` : " ao centavo"),
-    h("p", { class: "pequeno suave" }, `Mercado neste período: a cota foi de ${fmtUSD(p.precoIni)} para ${fmtUSD(p.precoFim)} e o dólar de R$ ${fmtCambio(p.cambioIni)} para R$ ${fmtCambio(p.cambioFim)}. Você tinha ${p.qtdInicial} cotas no começo e ${p.qtdFinal} no fim. O começo é medido na cotação do dia anterior ao primeiro dia do período.`),
+    h("p", { class: "pequeno suave" }, `Mercado neste período: a cota foi de ${fmtUSD(p.precoIni)} para ${fmtUSD(p.precoFim)} e o dólar de R$ ${fmtCambio(p.cambioIni)} para R$ ${fmtCambio(p.cambioFim)}. Você tinha ${nCotas(p.qtdInicial)} no começo e ${p.qtdFinal} no fim. O começo é medido na cotação do dia anterior ao primeiro dia do período.`),
     h("p", { class: "pequeno suave" }, "Resultado, colocou, retirou e custos somam de um período para o outro. A divisão “da cota / do dólar” vale só para este período, porque cada um mede a partir do seu próprio começo."));
 }
 
