@@ -66,6 +66,7 @@ with sync_playwright() as p:
     t = pg.inner_text("main").replace("\n", " ")
     ok("R$ 979,20" in t and "R$ 40,80" in t and "R$ 1.020,00" in t, "a ponte mostra R$ 979,20 no extrato + R$ 40,80 de sobra = R$ 1.020,00")
     ok("979,20 no extrato + R$ 40,80 de sobra = R$ 1.020,00 enviados" in t, "e a soma fecha de forma escrita")
+    ok("cotação do fim de janeiro da demonstração" in t and "não é ganho nem perda de verdade" in t, "o extrato da simulação avisa que o resultado do mês mistura os números simulados com a cotação da demonstração")
 
     print("3) primeiro cartão: patrimônio em reais e em dólares")
     pg.goto(B + "#/extrato?perfil=ana&mes=2025-12"); pg.wait_for_selector(".cartoes")
