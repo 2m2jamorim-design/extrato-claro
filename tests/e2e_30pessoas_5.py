@@ -56,7 +56,7 @@ with sync_playwright() as p:
         ok(pg.get_attribute("#lang-pt", "aria-pressed") == "true" and pg.evaluate("document.documentElement.lang") == "pt-BR", "BR marcado, lang pt-BR")
     pessoa(1, "Usou ontem e ficou 'en' guardado do jeito antigo", t1)
 
-    # 2 — navegador do gringo em inglês: ainda abre em português (decisão do Marcos: padrão BR)
+    # 2 — navegador do gringo em inglês: ainda abre em português (decisão do projeto: padrão BR)
     def t2(pg, c):
         ir(pg, "")
         ok(pg.get_attribute("#lang-pt", "aria-pressed") == "true", "mesmo com navegador em inglês, abre em BR")

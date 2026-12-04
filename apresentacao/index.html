@@ -37,6 +37,14 @@
   .topo-midia h1 { font-size: 34px; margin: 0 0 6px; }
   .topo-midia p { font-size: 18px; margin: 0 0 14px; }
   .topo-midia video { width: 100%; height: auto; border-radius: 12px; background: #000; display: block; }
+  .pitch30 { background: #eef4f4; border-left: 6px solid var(--marca); border-radius: 12px; padding: 16px 22px; margin: 10px 0 18px; }
+  .pitch30 h2 { font-size: 24px; margin: 0 0 10px; }
+  .pitch30 p { font-size: 18px; line-height: 1.45; margin: 0 0 8px; }
+  .pitch30 p:last-child { margin-bottom: 0; }
+  .passos-video { margin: 22px 0 0; }
+  .passos-video h2 { font-size: 24px; margin: 0 0 10px; }
+  .passos-video ol { margin: 0; padding-left: 26px; }
+  .passos-video li { font-size: 18px; line-height: 1.45; margin: 0 0 6px; }
   .acoes-midia { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 16px; }
   .acoes-midia a { display: inline-block; padding: 12px 20px; border-radius: 999px; border: 2px solid var(--marca); color: var(--marca); font-weight: 700; font-size: 18px; text-decoration: none; }
   .acoes-midia a.cheio { background: var(--marca); color: #fff; }
@@ -56,11 +64,33 @@
 
 <section class="topo-midia" aria-labelledby="t-midia">
   <h1 id="t-midia">Saldo Explicado: vídeo e apresentação</h1>
+  <div class="pitch30">
+    <h2>O pitch em 30 segundos</h2>
+    <p><strong>O problema.</strong> Quem investe em cotas em dólar recebe um extrato com um número só. O saldo muda por vários motivos ao mesmo tempo (preço da cota, dólar, aportes, resgates e taxas) e o custo do câmbio fica escondido. A pessoa não sabe se ganhou, perdeu ou só retirou.</p>
+    <p><strong>A solução.</strong> O Saldo Explicado responde em cinco perguntas na primeira tela (quanto eu tenho, quanto coloquei, quanto retirei, o que mudou, quanto custou), separa cada mês em efeitos, mostra de onde veio cada número e fecha a conta ao centavo. O Simule mostra o custo total de enviar dinheiro, com o spread à vista. Bonequinhos explicam cada palavra difícil.</p>
+    <p><strong>A prova.</strong> 84 testes automáticos conferidos contra um gabarito feito à parte, bateria de 50 testes e 138 pessoas simuladas (roteiros automáticos, não pessoas de verdade). Algumas pessoas reais que não investem também usaram e deram retorno, mas sem teste formal.</p>
+    <p><strong>Por que importa.</strong> Quem entende o próprio extrato decide com mais calma e desconfia menos, sem que o site prometa ganho nem recomende investimento. Limites: dados 100% fictícios, sem “Pergunte ao extrato” e sem painel do assessor (nível difícil do desafio).</p>
+  </div>
   <p>Vídeo de 1 minuto e 55 segundos, sem som: uma pessoa usando o site (extratos, bonequinhos, gráficos e simulação de cotas). Dados 100% fictícios.</p>
   <video controls preload="metadata" playsinline poster="img/video-capa.jpg" aria-label="Vídeo: uma pessoa usando o Saldo Explicado, sem som">
     <source src="Saldo-Explicado-video-demonstracao.mp4" type="video/mp4">
     Seu navegador não toca este vídeo. <a href="Saldo-Explicado-video-demonstracao.mp4">Baixe o vídeo (MP4)</a>.
   </video>
+  <div class="passos-video">
+    <h2>O que o vídeo mostra, passo a passo</h2>
+    <ol>
+      <li>Início: os bonequinhos e as perguntas clicáveis.</li>
+      <li>Meu extrato da Ana em abril de 2025, um mês negativo: as cinco respostas da primeira tela, com o bonequinho explicando “quanto eu tenho” e “o que mudou”.</li>
+      <li>A conta fecha e cada número mostra a linha do extrato de onde veio.</li>
+      <li>O gráfico: clicar numa coluna troca o mês, e dá para ver o dólar e o saldo.</li>
+      <li>“De onde vem o seu saldo”: a análise por período.</li>
+      <li>A Carla em junho de 2025, mês em que ela faz um resgate e o saldo cai sem ser perda.</li>
+      <li>Simule: R$ 10.200 viram 197 cotas, com o custo total (taxa, tarifa e margem do câmbio) e o bonequinho do dinheiro avaliando só o custo.</li>
+      <li>Os cenários A e B lado a lado, e o que muda ao trocar o câmbio.</li>
+      <li>Como a simulação aparece no extrato.</li>
+      <li>O botão Ajuda do canto explica o que é uma cota. O vídeo volta ao Início e fecha com o link do site e do código aberto.</li>
+    </ol>
+  </div>
   <div class="acoes-midia">
     <a class="cheio" href="Saldo-Explicado-apresentacao.pdf">Abrir a apresentação em PDF</a>
     <a href="Saldo-Explicado-video-demonstracao.mp4" download>Baixar o vídeo (MP4)</a>
